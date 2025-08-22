@@ -1,0 +1,837 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>ClipsTrust: Verified Business Listing Site with Video Reviews</title>
+    <meta name="description" content="Get genuine reviews from customers in visual format to enhance business growth. ClipsTrust is a verified business listing submission website.">
+    <meta name="keywords" content="verified customer reviews, video reviews, visual format, verify business listing, business listing submission sites">
+    <link rel="canonical" href="https://clipstrust.com//lp/video-business-listing-platform.html">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="ClipsTrust">
+    <meta name="copyright" content="ClipsTrust">
+    <link rel="icon" href="../static/img/favicon.png">
+    <link href="../static/css/category.css" rel="stylesheet" />
+    <link href="../static/css/styles.css" rel="stylesheet" />
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../static/owlcarousel/assets/owl.carousel.css" media="all">
+    <link rel="stylesheet" href="../static/owlcarousel/assets/owl.theme.default.min.css" media="all">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <style>
+        @@media(max-width:996px) {
+            .msg-img {
+                width: 20px;
+                height: 20px;
+            }
+
+            .msger {
+                right: 0px;
+                width: 95vw;
+            }
+
+            .fixed_chat {
+                z-index: 784643 !important;
+            }
+        }
+
+        main .menu {
+            margin-bottom: 20px;
+            margin-top: 20px;
+            text-align: center
+        }
+
+            main .menu .button {
+                -webkit-transition: all 0.3s ease;
+                transition: all 0.3s ease;
+                cursor: pointer;
+                display: inline-block;
+                padding: 15px;
+                color: #fff;
+                font-family: sans-serif;
+                margin-right: 10px;
+                margin-left: 10px;
+                background-color: #000;
+                border-radius: 4px;
+            }
+
+                main .menu .button.selected {
+                    background-color: #00c441;
+                    color: #000000;
+                    border-radius: 4px;
+                }
+
+        @@media (min-width: 650px) {
+            main .menu .button:hover {
+                background-color: #56d42d;
+                color: #000
+            }
+
+            .my-link {
+                display: block;
+                /* padding: 3px; */
+                border: 2px solid #04da8d;
+                border-radius: 4px;
+                margin-right: 10px;
+            }
+
+            .new-block-menu {
+                display: none;
+            }
+        }
+
+        @@media (max-width: 650px) {
+            main .menu .button {
+                display: block;
+            }
+
+            .my-link {
+                display: none;
+            }
+
+            .no-view {
+                display: none;
+            }
+
+            .new-block-menu {
+                display: block;
+            }
+
+            .new-link {
+                display: flex;
+            }
+
+                .new-link .nav-link {
+                    border: 1px solid rgb(4 218 141);
+                    font-weight: 500 !important;
+                    padding: 4px;
+                    border-radius: 4px;
+                }
+
+            .green-change {
+                color: #04da8d !important;
+            }
+        }
+
+        .name_chat_p p {
+            margin-bottom: 0px;
+            font-size: 13px;
+        }
+
+        .msg-notifi {
+            position: fixed;
+            bottom: 95px;
+            right: 0px;
+            background: red;
+            min-width: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 12px;
+            border-radius: 5px;
+            width: auto;
+        }
+
+        .half-half {
+            width: 50%;
+        }
+
+        .green-change {
+            color: #fff;
+        }
+        /*-----------------Footer Styling----------------*/
+        .listing-footer_flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .listing-footer_flex li {
+                list-style: none;
+            }
+
+        .footer-icon-call {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+            .footer-icon-call i {
+                width: 40px;
+                height: 40px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 16px;
+                background: #fff;
+                color: #000 !important;
+                border-radius: 5px;
+            }
+
+        .footer-call-cont {
+            font-weight: 300;
+            font-size: 11px;
+        }
+
+
+
+        .business-flexing {
+            display: flex;
+            gap: 10px;
+        }
+
+
+
+            .business-flexing .first_bussiness {
+                width: 40%;
+            }
+
+        .secont_bussiness {
+            width: 19%;
+        }
+
+            .secont_bussiness ul.same_ul {
+                padding-left: 20px;
+            }
+
+        .social_bussiness {
+            gap: 15px;
+            padding-left: 0px;
+        }
+
+            .social_bussiness li {
+                gap: 15px;
+                list-style: none;
+            }
+
+                .social_bussiness li a i {
+                    width: 35px;
+                    height: 35px;
+                    border-radius: 50%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    color: #fff;
+                    background: #f0432c;
+                    font-size: 21px;
+                }
+
+        .last-flexing {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .last_bussiness {
+            width: 100%;
+        }
+
+        .copyright_style {
+            padding: 10px 0px 0px 0px;
+            font-size: 16px;
+            color: #fff;
+        }
+
+            .copyright_style a {
+                text-decoration: none;
+                font-weight: 500;
+                color: #fff;
+            }
+
+        @@media (max-width:996px) {
+            .listing-footer_flex {
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                padding-left: 0px;
+                margin-bottom: 0px;
+            }
+
+            .business-flexing {
+                flex-wrap: wrap;
+            }
+
+            .footer-add {
+                font-size: 9px;
+            }
+
+            .footer-call-cont {
+                font-size: 10px;
+            }
+
+            .first_bussiness {
+                width: 100% !important;
+            }
+
+            .secont_bussiness {
+                width: 48.6%;
+            }
+
+            .last-flexing {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: initial;
+                flex-wrap: wrap;
+            }
+
+                .last-flexing .same_ul {
+                    width: 50%;
+                    padding-left: 10px;
+                }
+
+            .same_ul:nth-child(1) {
+                padding-left: 10px;
+            }
+
+            .social_bussiness li a i {
+                background: #04da8d;
+            }
+        }
+
+        .main-banner-img .card.card-padding {
+            border-radius: 50px 0px 0px 50px;
+            padding: 15px;
+            margin: 50px;
+        }
+
+        .overflow-hidden {
+            overflow: hidden !important;
+            background: linear-gradient(90deg, rgb(33 37 41) 50%, rgb(33 37 41) 50%);
+        }
+
+        .form-group {
+            margin: 10px 0px;
+        }
+
+        label.label-info {
+            font-family: 'Barlow';
+            font-weight: bold;
+            font-size: 14px;
+            color: #212529;
+            margin-bottom: 5px;
+        }
+
+        @media(max-width:996px) {
+            .main-banner-img .card.card-padding {
+                border-radius: 50px 0px 0px 50px;
+                padding: 15px;
+                margin: 0;
+                margin-bottom: 50px;
+            }
+
+            .main-banner-img {
+                padding: 0;
+                background: none;
+                margin-top: 30px;
+            }
+
+            .no-view {
+                display: block !important;
+            }
+
+            .mt-display-none {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="https://clipstrust.com/">
+                <img src="../static/img/logo.png" alt="Logo" width="150" class="img-fluid">
+            </a>
+        </div>
+    </nav>
+    <div class="bg-red-300img overflow-hidden slider-videos no-view">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mt-display-none" style="background: #212529; padding: 50px; border: 1px solid #ffffff3b; border-top: 0px; border-bottom: 0px;">
+                    <label class="banner-label">For Verification</label>
+
+                    <ul class="list-movie-info fadeIn animated" data-caption-animate="fadeIn" data-caption-delay="50" style="padding:0">
+                        <li>Business Listing</li>
+                        <li>Video Reviews</li>
+                        <li>Global Presence</li>
+                    </ul>
+                    <h1 class="fw-boldtext-edit text-white">
+                        List Your Business.<br />
+                        Get Video Reviews.<br />
+                        <span class="banner-text">
+                            Increase Your Trust.
+                        </span>
+                    </h1>
+                    <p class="text_banner_flow">
+                        Enhance your business' online presence and get verified across the globe by getting genuine video reviews. Amplify your reach worldwide, all business categories are welcome!
+                    </p>
+                </div>
+                <div class="col-md-6 position-relative">
+                    <div class="main-banner-img">
+                        <div class="card card-padding">
+                            <div class="card-header">
+                                <h3>Contact Us</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label class="label-info">Full Name</label>
+                                    <input class="form-control" placeholder="Full Name" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-info">Email</label>
+                                    <input class="form-control" placeholder="Email" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-info">Phone number</label>
+                                    <input class="form-control" placeholder="Phone number" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="label-info" for="phone_number ">Company Address</label><br>
+                                    <textarea class="form-control" name="Messagaef" id="Messagaef" maxlength="420" rows="3" required="required"></textarea>
+                                </div>
+                                <div class="btn-wrap">
+                                    <button type="submit" class="btn btn-primary new-btn-dstl new-btn-dst2 w-100"> Submit </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid mt-3 mb-3 searching-power">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-11">
+                    <div class="input-search_box_mob">
+                        <div class="search-icon">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <input type="text" class="input-search_box" placeholder="Search in Noida" />
+                        <div class="mic-goggle">
+                            <img src="~/static/img/google-voice.png" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid new-container overflow-hidden no-view">
+        <div class="container container-new-width">
+            <div class="row align-items-center">
+                <div class="col-md-4">
+                    <div class="card card-green">
+                        <div class="card-header">
+                            <h2 class="h3 text-white">Digital Marketing Agency</h2>
+                        </div>
+                        <div class="card-body" style=" z-index: 3; padding: 25px; background: none; border-top: 1px solid #0000001a; border-bottom: 1px solid #0000001a;">
+                            <div class="youtube-container">
+                                <img src="https://img.youtube.com/vi/vzc8VEBsqVU/hqdefault.jpg" alt="Video Thumbnail" style="width:100%" onclick="loadYouTubeVideo(this)" />
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 new-container2">
+                    <div class="banner-text-bold row">
+                        <div class="col-md-12 text-end">
+                            <p class="banner-text-bold1 h1">Engage Customers</p>
+                        </div>
+                        <div class="col-md-12 text-end">
+                            <p class="banner-text-bold2 h1">on Your Business<samp></samp></p>
+                        </div>
+                        <div class="col-md-12 text-end">
+                            <p class="banner-text-bold3 h1">with Video Reviews</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 padding-left">
+                    <div class="row">
+                        <div class="col-md-12 mt-3">
+                            <div class="card overflow-hidden">
+                                <div class="d-flex">
+                                    <!--<img src="https://clipstrust.com/static/img/svg/card-img1.png" class="img-fluid" width="75" />-->
+                                    <img src="https://img.youtube.com/vi/vzc8VEBsqVU/hqdefault.jpg" alt="Video Thumbnail" style="width:100%" onclick="loadYouTubeVideo(this)" />
+                                    <h2 class="h5 m-3">
+                                        List Your Business on ClipsTrust
+                                    </h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <div class="card overflow-hidden">
+                                <div class="d-flex">
+                                    <!--<img src="https://clipstrust.com/static/img/svg/card-img2.png" class="img-fluid" width="75" />-->
+                                    <img src="https://img.youtube.com/vi/vzc8VEBsqVU/hqdefault.jpg" alt="Video Thumbnail" style="width:100%" onclick="loadYouTubeVideo(this)" />
+                                    <h3 class="h5 m-3">
+                                        Verify Through Authentic Video Reviews
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            <div class="card overflow-hidden">
+                                <div class="d-flex">
+                                    <!-- <img src="https://clipstrust.com/static/img/svg/card-img3.png" class="img-fluid" width="75" />-->
+                                    <img src="https://img.youtube.com/vi/vzc8VEBsqVU/hqdefault.jpg" alt="Video Thumbnail" style="width:100%" onclick="loadYouTubeVideo(this)" />
+                                    <h3 class="h5 m-3">
+                                        Increase Customer’s Trust on Business
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="container-fluid mb-3 searching-power">
+        <div class="container">
+            <div class="p-3 mainbottom-banner">
+                <div class="d-flex align-items-center">
+                    <div class="half-half-1">
+                        <div class="grow_heading">
+                            <div class="h3">
+                                Want to Grow Your Business
+                            </div>
+                        </div>
+                        <div class="growing_para">
+                            Add Your Complete Business Detail
+                            and Rank Higher in Search
+                        </div>
+                        <div class="growing_btn">
+                            <button>Get More Leads</button>
+                        </div>
+                    </div>
+                    <div class="half-half-2">
+                        <div class="full_img">
+                            <img src="~/static/img/lead.png" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container p-4 card border.5 monile-margin">
+        <div class="row align-items-center mb-3">
+            <div class="col-md-9">
+                <h4 class="card-heading new-center h5 fw-bold">Recent Video <span class="red-text-span">Reviews</span></h4>
+                <p class="sub-card-heading">
+                    Featuring Genuine Visual Format Reviews from Customers to Verify Businesses
+                </p>
+            </div>
+            <div class="col-md-3">
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <div class="owl-carousel owl-theme swipper_button" id="owl-reviews">
+                    <div class="item">
+                        <div class="youtube-container m-2">
+                            <img height="255" id="https://img.youtube.com/vi/8IgafCvx228/hqdefault.jpg" src="https://img.youtube.com/vi/8IgafCvx228/hqdefault.jpg" alt="Video Thumbnail" onclick="loadVideo(this)" />
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="youtube-container m-2">
+                            <img height="255" id="https://img.youtube.com/vi/I2pneJKFva0/hqdefault.jpg" src="https://img.youtube.com/vi/I2pneJKFva0/hqdefault.jpg" alt="Video Thumbnail" onclick="loadVideo(this)" />
+                        </div>
+                    </div>
+                    <div class="item">
+                        <div class="youtube-container m-2">
+                            <img height="255" id="https://img.youtube.com/vi/H3Vir3E5Tm4/hqdefault.jpg" src="https://img.youtube.com/vi/H3Vir3E5Tm4/hqdefault.jpg" alt="Video Thumbnail" onclick="loadVideo(this)" />
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr class="mb-5 new-hr" style="color: #ababab " />
+    <div class="text-center mb-3 mobile-view"><h4 class="card-heading h5 fw-bold">Promote <span class="red-text-span">Yourself</span></h4></div>
+
+
+    <div class="green-bg-contaier py-3 ">
+        <div class="container-fluid">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4 class="d-flex align-items-center justify-content-md-start start-text h1">
+                            Highlighting Businesses
+                            <div class="star m-lg-3">
+                                <svg width="102" height="94" viewBox="0 0 102 94" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#04da8d;transform:rotate(-16deg)" class="styles_star__zugOD"><path fill-rule="evenodd" clip-rule="evenodd" d="M62.5164 35.7675H101.231L70.0485 57.9374L50.7663 71.535L19.4328 93.7049L31.3335 57.9374L0 35.7675H38.715L50.6157 0L62.5164 35.7675ZM72.6089 66.2137L50.6152 71.6823L81.7981 94L72.6089 66.2137Z" fill="currentColor"></path></svg>
+                            </div>
+                        </h4>
+                        <p class="start-p-text">
+                            ClipsTrust is a platform that bridges the gap between businesses and customers. Offering verified and engaging video reviews help consumers search for the desired services and find your business.
+                        </p>
+                        <button class="btn primary-btn-edit">Know More About Us</button>
+                    </div>
+                    <div class="col-md-6 position-relative">
+                        <div class="card green-card">
+                            <div class="card-body p-5">
+                                <h4 class=" start-text side-card-text text-black">
+                                    Our Team is Always On-the-Go for You <svg width="30" height="30" viewBox="0 0 102 94" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:#000;transform:rotate(-16deg)" class="styles_star__zugOD"><path fill-rule="evenodd" clip-rule="evenodd" d="M62.5164 35.7675H101.231L70.0485 57.9374L50.7663 71.535L19.4328 93.7049L31.3335 57.9374L0 35.7675H38.715L50.6157 0L62.5164 35.7675ZM72.6089 66.2137L50.6152 71.6823L81.7981 94L72.6089 66.2137Z" fill="currentColor"></path></svg>
+                                </h4>
+                                <p class="text-black">We have a team of experts that is always available to respond to any queries or issues that users have and resolve them in a quick minute.</p>
+                                <button class="btn primary-btn-edit2">Talk to Our Experts</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container card card-body border.5 mb-4 mt-5">
+        <div class="cardd-header faq-header">
+            <label class="faq-label">Questions Customers Often  <b>Ask</b></label>
+        </div>
+        <div class="accordion accordion" id="accordionFlush">
+            <div class="accordion-item">
+                <p class="accordion-header h5" id="headingOne"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">Can I get my business listed on your website? And what type of reviews do you provide?</button></p>
+                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne">
+                    <div class="accordion-body">
+                        <p class="text-justify">You can easily get your business listed on our website by putting in a submission. Our team will get your business listed and verified with genuine reviews. These reviews are of two types, videos and written.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <p class="accordion-header h5" id="headingTwo"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">The reviews that you provide, are they 100% genuine?</button></p>
+                <div id="collapseTwo" class="accordion-collapse collapse show" aria-labelledby="headingTwo">
+                    <div class="accordion-body">
+                        <p class="text-justify">Definitely! All the reviews that we offer to the businesses are generated from real and genuine customers who create the visual format reviews and share it.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <p class="accordion-header h5" id="headingThree"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">Will these video reviews help in enhancing my business’ online presence?</button></p>
+                <div id="collapseThree" class="accordion-collapse collapse show" aria-labelledby="headingThree">
+                    <div class="accordion-body">
+                        <p class="text-justify">
+                            Yes, these reviews can play a major role in increasing the online visibility for your business. They can attract customers to your business and enhance engagement.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <p class="accordion-header h5" id="headingFour"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">How do you verify our business?</button></p>
+                <div id="collapseFour" class="accordion-collapse collapse show" aria-labelledby="headingFour">
+                    <div class="accordion-body">
+                        <p class="text-justify">We share your business with customers who might be interested in your products or services and get reviews from them. </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="container-fluid">
+            <div class="container">
+                <div class="footer-flexing">
+                    <ul class="listing-footer_flex">
+                        <li>
+                            <a href="tel:+91 844 7664 666" class="text-center">
+                                <div class="footer-icon-call">
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                </div>
+                                <div class="footer-call-cont">
+                                    +91-8447664666
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="" class="text-center">
+                                <div class="footer-icon-call">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div class="footer-add">
+                                    ClipTrust - Verify Your Business & Get Review
+                                </div>
+                                <div class="footer-call-cont">
+                                    C-21, Fourth Floor, Sector-2, Noida-201301
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="" class="text-center">
+                                <div class="footer-icon-call">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div class="footer-call-cont">
+                                    3 Years
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <hr />
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="container">
+                <div class="text-center">
+                    <p class="copyright_style">
+                        Copyright &#169; 2024 <a href="https://clipstrust.com/">ClipTrust</a> | All Rights Reserved
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="../static/owlcarousel/owl.carousel.min.js"></script>
+
+    <script src="../static/js/jquery.min.js"></script>
+    <script src="../static/js/bootstrap.bundle.min.js"></script>
+    <script src="../static/owlcarousel/owl.carousel.min.js"></script>
+    <script src="../static/js/custom.js"></script>
+    <script>
+        $('#owl-reviews').owlCarousel({
+            loop: true,
+            margin: 10,
+            responsiveClass: true,
+            autoplay: true,
+            autoplayTimeout: 3000,
+            autoplayHoverPause: true,
+            dots: false,
+            loop: false,
+            responsive: {
+                0: {
+                    items: 1,
+                    nav: true,
+                },
+                568: {
+                    items: 2,
+                },
+                992: {
+                    items: 3,
+                    nav: true,
+                }
+            }
+        });
+    </script>
+    <script>
+        let isExpanded = false;
+
+        function toggleCards() {
+            const cards = document.querySelectorAll('.new-show-more:not(#toggle-button)');
+            const button = document.getElementById('toggle-button-show');
+
+            if (isExpanded) {
+                // Collapse view to show only the first 7 cards
+                cards.forEach((card, index) => {
+                    if (index >= 7) card.classList.add('hidden');
+                });
+                button.innerHTML = "<i class='fa-solid fa-chevron-down'></i><span>Show More</span>";
+                button.style.transform = "translateX(0)";
+            } else {
+                // Expand view to show all cards
+                cards.forEach(card => card.classList.remove('hidden'));
+                button.innerHTML = "<i class='fa-solid fa-chevron-up'></i><span>Show Less</span>";
+                button.style.transform = `translateX(${(cards.length - 8) * 1}%)`;
+            }
+
+            isExpanded = !isExpanded;
+        }
+
+        // Initial setup to hide cards beyond the 7th
+        document.addEventListener("DOMContentLoaded", () => {
+            const cards = document.querySelectorAll('.new-show-more:not(#toggle-button-show)');
+
+            if (cards.length <= 8) {
+                document.getElementById('toggle-button-show').style.display = 'none'; // Hide button if 8 or fewer cards
+            } else {
+                cards.forEach((card, index) => {
+                    if (index >= 7) card.classList.add('hidden'); // Hide all cards beyond the 7th
+                });
+            }
+        });
+
+    </script>
+    <script>
+        let isExpanded1 = false;
+
+        function toggleCardsn() {
+            const cards = document.querySelectorAll('.new-show-more-3:not(#toggle-button-show-3)');
+            const button = document.getElementById('toggle-button-show-3'); // Correct button ID
+
+            if (!button) {
+                console.error("Toggle button with ID 'toggle-button-show-3' not found!");
+                return;
+            }
+
+            if (isExpanded1) {
+                // Collapse view to show only the first 7 cards
+                cards.forEach((card, index) => {
+                    if (index >= 7) card.classList.add('hidden');
+                });
+                button.innerHTML = "<i class='fa-solid fa-chevron-down'></i><span>Show More</span>";
+                button.style.transform = "translateX(0)";
+            } else {
+                // Expand view to show all cards
+                cards.forEach(card => card.classList.remove('hidden'));
+                button.innerHTML = "<i class='fa-solid fa-chevron-up'></i><span>Show Less</span>";
+                button.style.transform = `translateX(${(cards.length - 8) * 1}%)`;
+            }
+
+            isExpanded1 = !isExpanded1;
+        }
+
+        // Initial setup to hide cards beyond the 7th
+        document.addEventListener("DOMContentLoaded", () => {
+            const cards = document.querySelectorAll('.new-show-more-3:not(#toggle-button-show-3)');
+            const button = document.getElementById('toggle-button-show-3');
+
+            if (!button) {
+                console.error("Toggle button with ID 'toggle-button-show-3' not found during initial setup!");
+                return;
+            }
+
+            if (cards.length <= 8) {
+                button.style.display = 'none'; // Hide button if 8 or fewer cards
+            } else {
+                cards.forEach((card, index) => {
+                    if (index >= 7) card.classList.add('hidden'); // Hide all cards beyond the 7th
+                });
+            }
+        });
+
+
+    </script>
+    <script>
+        function loadYouTubeVideo(el) {
+            var iframe = document.createElement("iframe");
+            iframe.setAttribute("src", "https://www.youtube.com/embed/vzc8VEBsqVU?si=sd59xD5ncoZCTDSg");
+            iframe.setAttribute("width", "auto");
+            iframe.setAttribute("height", "auto");
+            iframe.setAttribute("frameborder", "0");
+            iframe.setAttribute("allow", "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture");
+            iframe.setAttribute("allowfullscreen", "true");
+            el.parentNode.replaceChild(iframe, el);
+        }
+        function loadVideo(el) {
+            var iframe = document.createElement("iframe");
+            iframe.setAttribute("src", el.id);
+            iframe.setAttribute("width", "100%");
+            iframe.setAttribute("height", "255");
+            iframe.setAttribute("frameborder", "0");
+            iframe.setAttribute("allow", "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture");
+            iframe.setAttribute("allowfullscreen", "true");
+            el.parentNode.replaceChild(iframe, el);
+        }
+    </script>
+</body>
+</html>

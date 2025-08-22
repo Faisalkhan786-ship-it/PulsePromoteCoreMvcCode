@@ -1,0 +1,1056 @@
+﻿@{
+    ViewData["Title"] = "Youtube";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/user-panel/assets/css/css-js/style.css" rel="stylesheet" />
+<style>
+
+    main .content {
+        background-color: #fff;
+        border-radius: 0px 0px 5px 5px;
+        padding: 25px 34px 10px;
+        position: relative;
+        overflow: auto;
+        height: 140px;
+    }
+
+        main .content .line {
+            position: absolute;
+            top: 0;
+            left: 21px;
+            width: 3px;
+            height: 100%;
+            background-color: #ebebeb;
+        }
+
+        main .content .box:nth-child(3) {
+            margin: 30px 0;
+        }
+
+        main .content .box {
+            transition: 0.2s;
+        }
+
+            main .content .box:hover {
+                color: #5f98cd;
+                cursor: pointer;
+            }
+
+            main .content .box .circle {
+                width: 11px;
+                height: 11px;
+                border-radius: 50%;
+                border: 2px solid #5f98cd;
+                z-index: 2;
+                background-color: #fff;
+                position: absolute;
+                left: 17px;
+                box-shadow: 0 0 0 3px #fff;
+            }
+
+            main .content .box .info time {
+                display: block;
+                font-size: 11px;
+                margin-bottom: 3px;
+            }
+
+    .menu-list {
+        position: absolute;
+        top: 50%;
+        transform: translate(30px, -50%);
+        background-color: #43627d;
+        width: 200px;
+        height: calc(298.8px - 25px);
+        color: #93b2cd;
+        padding: 13px 0;
+        z-index: -1;
+        border-radius: 5px;
+        pointer-events: none;
+        opacity: 0;
+        transition: 0.6s;
+    }
+
+        .menu-list.active {
+            transform: translate(-10px, -50%);
+            box-shadow: 7px 7px 10px rgb(0 0 0 / 20%);
+            pointer-events: all;
+            opacity: 1;
+        }
+
+        .menu-list ul li {
+            font-size: 14px;
+            padding: 16px;
+            Upload Command letter-spacing: 1px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+            .menu-list ul li i {
+                width: 20px;
+            }
+
+            .menu-list ul li:hover {
+                color: #fff;
+                background: #385269;
+            }
+
+
+
+    .iconshere {
+        padding: 10px;
+        background: #007bff;
+        border-radius: 4px;
+        margin-right: 4px;
+        margin-left: 5px;
+        color: #fff;
+    }
+
+
+    .star-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(180deg);
+        margin-top: 10px;
+    }
+
+    .star-check {
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        -o-appearance: none !important;
+        -ms-appearance: none !important;
+        appearance: none !important;
+        width: 24px;
+        height: 24px;
+        background-image: url('https://www.worthschools.net/userfiles/197/my%20files/4-stars.jpg?id=29736');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: right 0;
+        cursor: pointer;
+        outline: 0;
+        transform: rotate(180deg);
+    }
+
+        .star-check:checked, .star-check:checked ~ input {
+            background-position: left 0;
+        }
+</style>
+<style>
+    #playerContainer {
+        position: relative;
+        pointer-events: none;
+    }
+
+    #overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1;
+        pointer-events: auto;
+        display: none;
+    }
+</style>
+<style>
+    .cta span,
+    .contact p {
+        margin-top: 20px;
+    }
+
+    .theme-container .contact-con {
+        margin: 50px auto;
+    }
+
+    .bs-example {
+        margin: 20px;
+    }
+
+    .dark-skin .modal-content {
+        background-color: #fff;
+    }
+
+    .modal-open .modal {
+        opacity: 1;
+    }
+
+    .modal-confirm {
+        color: #636363;
+        width: 100%;
+    }
+
+        .modal-confirm .modal-content {
+            padding: 20px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .modal-confirm .modal-header {
+            border-bottom: none;
+            position: relative;
+        }
+
+        .modal-confirm h4 {
+            text-align: center;
+            font-size: 26px;
+            margin: 30px 0 -15px;
+        }
+
+        .modal-confirm .form-control, .modal-confirm .btn {
+            min-height: 40px;
+            border-radius: 3px;
+        }
+
+        .modal-confirm .close {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        .modal-confirm .modal-footer {
+            border: none;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .modal-confirm .icon-box {
+            color: #fff;
+            position: absolute;
+            margin: 0 auto;
+            left: 0;
+            right: 0;
+            top: -70px;
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            z-index: 9;
+            background: #f1f4fb;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);
+        }
+
+            .modal-confirm .icon-box i {
+                font-size: 58px;
+                position: relative;
+                top: 3px;
+            }
+
+        /*  .modal-confirm .icon-box img {
+                                        display: block;
+                                        margin-bottom: 10px;
+                                    }*/
+
+        .modal-confirm.modal-dialog {
+            margin-top: 80px;
+        }
+
+        .modal-confirm .btn {
+            color: #fff;
+            border-radius: 4px;
+            background: #1b55e2;
+            text-decoration: none;
+            transition: all 0.4s;
+            line-height: normal;
+            border: none;
+        }
+
+            .modal-confirm .btn:hover, .modal-confirm .btn:focus {
+                background: #e2ca1b;
+                outline: none;
+            }
+
+    .trigger-btn {
+        display: inline-block;
+        margin: 100px auto;
+    }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<div class="content-page">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between">
+                        <div class="header-title">
+                            <h4 class="card-title">
+                                <i class="fa-brands fa-youtube" style="color: #CD201F;"></i> Task Tracker
+                            </h4>
+
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <section class="video-setion">
+                                    <div class="contents">
+                                        <div id="all">
+                                            @if (ViewBag.viewyoutubestatus == "0")
+                                            {
+                                                <a id="play-video" class="play-button" onclick="fnShowYouTubeModel()" data-toggle="modal" data-target="#myModal"><img src="~/user-panel/assets/images/video-play.png" /></a>
+
+                                            }
+                                            else if (ViewBag.viewyoutubestatus == "1")
+                                            {
+                                                <a id="play-video" class="play-button" onclick="fnShowYouTubeModel2()" data-toggle="modal" data-target="#myModal2"><img src="~/user-panel/assets/images/video-play.png" /></a>
+                                            }
+                                        </div>
+                                        <img src="~/user-panel/assets/images/veiw-videos-img.jpg" />
+
+                                    </div>
+                                    <div class="card p-4" style="border-radius:0px; text-align:center;">
+                                        <div class="row">
+
+                                            <p>your minimum watching 2 videos in one day one day your maximum 10 video watching</p>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-4"><p style="margin: 0 auto; font-weight: bold; ">Total Views  @ViewBag.viewCount</p></div>
+                                            <div class="col-lg-4"><p style="margin: 0 auto; font-weight: bold; ">Total Likes  @ViewBag.likeCount</p></div>
+                                            <div class="col-lg-4"><p style="margin: 0 auto; font-weight: bold; ">Total Comments  @ViewBag.commentCount</p></div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-4"><button type="button" class="btn btn-primary" onclick="fnGenerateuserCodeForLike()">Like Video</button></div>
+                                            <div class="col-lg-4"><button type="button" class="btn btn-danger" onclick="fnGenerateuserCodeForSubscription()">Subscribe </button></div>
+                                            <div class="col-lg-4"><button type="button" class="btn btn-danger" onclick="fnGenerateuserCodeForComment()">Comment </button></div>
+
+                                        </div>
+                                        <div class="row">
+ 
+
+                                        </div>
+                                    </div>
+                            </div>
+                            </section>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card" style=" box-shadow: 0 16px 40px 0 rgb(0 0 0 / 12%);">
+                                <div class="card-block card-stretch card-height">
+                                    <div class="card-header d-flex justify-content-between" style="background: #00000014;">
+                                        <div class="header-title">
+                                            <h4 class="card-title">More Benefits</h4>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <ul class="list-inline p-0 m-0">
+                                            <li class="d-flex align-items-center justify-content-between pb-3 ">
+                                                <div class="button">
+                                                    <div class="icon">
+                                                        <i class="fa-solid fa-copy"></i>
+                                                    </div>
+                                                    <span>Copy This Link</span>
+                                                </div>
+                                                <div class="event-info ml-3">
+                                                    <input type="text" value="@ViewBag.VideoUrl" id="myInput" style="width:90%; border: 0; font-family: Roboto,sans-serif; font-weight: 500; margin: 0; line-height: 1.5; color: #303030; font-size: 1.1em;">
+                                                </div>
+                                                <div class="d-flex align-items-center font-size-18">
+                                                    <span><a href="#" onclick="myFunction()"><i class="fa-solid fa-copy"></i></a></span>
+                                                </div>
+                                            </li>
+                                            <li class="d-flex align-items-center justify-content-between pb-3 ">
+                                                <div class="button">
+                                                    <div class="icon">
+                                                        <i class="fa-solid fa-share-from-square"></i>
+                                                    </div>
+                                                    <span>share This</span>
+                                                </div>
+                                                <div class="event-info ml-3">
+                                                    <h5 style="">Share This Link</h5>
+                                                </div>
+                                                <div class="d-flex align-items-center font-size-18">
+                                                    <span><a href="@ViewBag.VideoUrl"><i class="fa-solid fa-share-from-square"></i></a></span>
+                                                </div>
+                                            </li>
+                                            <li class="d-flex align-items-center justify-content-between pb-3 ">
+
+                                                <div class="event-info">
+                                                    <input type="text" class="form-control" />
+                                                </div>
+                                                <div class="d-flex align-items-center font-size-18 ">
+                                                    <i class="fa-brands fa-facebook-f iconshere"></i><i class="fa-brands fa-instagram iconshere"></i><i class="fa-brands fa-youtube iconshere"></i>
+                                                </div>
+                                            </li>
+
+
+                                            <li class="d-flex align-items-center justify-content-between pb-3  ">
+                                                @if (Convert.ToInt32(@Model.CompleteTask) != Convert.ToInt32(@Model.AssignTask))
+                                                {
+
+                                                    <button type="button" value="submit" Style="background-color: #0047d8;" onclick="fnForTransferFund()" class="btn btn-success">Submit</button>
+                                                }
+                                                else @if (Convert.ToInt32(@Model.viewyoutubestatus) == 0 && Convert.ToInt32(@Model.CompleteTask) == Convert.ToInt32(@Model.AssignTask))
+                                                {
+                                                    <h5 style="color:orangered">Media posting task is completed, Please review youtube video</h5>
+                                                }
+                                                else
+                                                {
+                                                    <h5 style="color:orangered">Thank you !,today your task is completed</h5>
+                                                }
+                                                &nbsp;
+                                                <input type="button" name="btncancel" value="Refresh" id="btncancel" onclick=" fnRefereshPage()" class="btn btn-danger">
+                                            </li>
+                                            @*   <li class="d-flex align-items-center justify-content-between pb-3  ">
+                                            <div class="button">
+                                            <div class="icon">
+                                            <i class="fab fa-youtube"></i>
+                                            </div>
+                                            <span>More videos</span>
+                                            </div>
+                                            <div class="event-info ml-3">
+                                            <h5>You Watch More Videos</h5>
+                                            </div>
+                                            <div class="d-flex align-items-center font-size-18">
+                                            <span><a href="@ViewBag.VideoUrl"><i class="fab fa-youtube"></i></a></span>
+                                            </div>
+                                            </li> *@
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="containers">
+                                <div class="row" style="flex-wrap: nowrap !important; width: 100%;">
+                                    <div class="col-md-4">
+                                        <div class="box">
+                                            <i class="fa fa-thumbs-up" id="likes"></i>
+                                            <span id="like-counter">0</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="box">
+                                            <i class="fa fa-share" id="loves"></i>
+                                            <span id="love-counter">0</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="box">
+                                            <i class="fa fa-comment"></i>
+                                            <span id="comment-counter">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="box responsive-box mt-3">
+                                    <p class="m-0" style=" font-size: 15px; margin-bottom: 5px !important;">Upload Command</p>
+                                    <div class="d-flex">
+                                        <input type="file" placeholder="add any comment..." id="comment">
+                                        <button id="add-comment">Add comment</button>
+                                    </div>
+                                </div>
+                                <section class="comments" id="comments-container">
+                                </section>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between" style="background: #00000014;">
+                                    <div class="header-title">
+                                        <h4 class="card-title">Copy Comment</h4>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <main>
+                                        <div class="content">
+                                            <div class="line"></div>
+                                            <div class="box">
+                                                <div class="circle"></div>
+                                                <div class="info">
+                                                    <time datetime="9:24">9:24 AM</time>
+                                                    <p><Strong>Jhon Walker</Strong> posted a photo on your wall</p>
+                                                </div>
+                                            </div>
+                                            <div class="box">
+                                                <div class="circle"></div>
+                                                <div class="info">
+                                                    <time datetime="8:29">8:29 AM</time>
+                                                    <p><Strong>Alice Parker</Strong> commented on your last post</p>
+                                                </div>
+                                            </div>
+                                            <div class="box">
+                                                <div class="circle"></div>
+                                                <div class="info">
+                                                    <time datetime="">Yesterday</time>
+                                                    <p><Strong>Habib Noori</Strong> added you as friend</p>
+                                                </div>
+                                            </div>
+                                            <div class="box">
+                                                <div class="circle"></div>
+                                                <div class="info">
+                                                    <time datetime="9:24">9:24 AM</time>
+                                                    <p><Strong>Jhon Walker</Strong> posted a photo on your wall</p>
+                                                </div>
+                                            </div>
+                                            <div class="box">
+                                                <div class="circle"></div>
+                                                <div class="info">
+                                                    <time datetime="8:29">8:29 AM</time>
+                                                    <p><Strong>Alice Parker</Strong> commented on your last post</p>
+                                                </div>
+                                            </div>
+                                            <div class="box">
+                                                <div class="circle"></div>
+                                                <div class="info">
+                                                    <time datetime="">Yesterday</time>
+                                                    <p><Strong>Habib Noori</Strong> added you as friend</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </main>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="border-top: 1px solid #80808052;">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover" id="dataTables-example" style="width:100%">
+
+                                    <thead>
+                                        <tr>
+                                            <th style="font-size: 12pt; width: 30px;">
+                                                S.No.
+                                            </th>
+                                            <th scope="col">Date</th>
+                                            <th scope="col">Package</th>
+                                            <th scope="col">URL</th>
+                                            <th scope="col">Task Amount</th>
+                                            <th scope="col">Status</th>
+                                        </tr>
+                                    </thead>
+
+
+                                    <tbody>
+                                        @{
+                                            int a = 1;
+                                        }
+                                        @if (Model.tasklist != null)
+                                        {
+                                            foreach (var item in Model.tasklist)
+                                            {
+                                                <tr class="input_noborder">
+                                                    <td>
+                                                        @a
+                                                    </td>
+                                                    <td align="left">
+                                                        @item.Date
+                                                    </td>
+                                                    <td align="left">
+                                                        @item.PackagName
+                                                    </td>
+                                                    <td align="left">
+                                                        @item.Taskurl
+                                                    </td>
+                                                    <td align="center">
+                                                        @item.TaskAmount
+                                                    </td>
+                                                    <td align="center">
+                                                        <b style="color:darkgreen">Completed</b>
+                                                    </td>
+
+                                                </tr>
+                                                a = a + 1;
+                                            }
+                                        }
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    
+</script>
+@if (TempData["Message"] != null)
+{
+    <script>
+        $(document).ready(function () {
+            $("#myModal2").modal('show');
+        });
+    </script>
+}
+<div id="myModal2" class="modal fade" tabindex="-1">
+    <div class="modal-dialog modal-confirm  text-center">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="icon-box" style="height: 100px; width: 100px;">
+
+
+                    <img alt="logo" src="~/user-panel/assets/images/logo-blk.png" style="width: 100%;">
+                </div>
+            </div>
+            <div>
+                <div class="layout-spacing">
+                    <div class="widget widget-activity-three" style="padding: 0 10px; margin-top: 20px;">
+                        <div class="widget-heading">
+                            <label id="lblmessageInfo2" style=" font-size: 20px; color: #3131bb;" class="text-center">@TempData["Message"]</label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer" style="margin-top: 20px; padding: 0;">
+                <button style="margin: 0 auto; width: 219px; background-color: #1b55e2;"
+                        class="btn btn-info btn-block" data-dismiss="modal">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade youtube-video" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="background:#fff !important;">
+            <div class="modal-body">
+                <div id="video-container" class="video-container">
+                    <div id="playerContainer">
+                        <div id="player"></div>
+                        <div id="overlay" style="display:none"></div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <h6 id="hdngCountdown" style="color:blue;display:none;">Plese wait for <span id="countdown" style="color:rebeccapurple">10</span> Seconds.</h6>
+                <input type="button" id="playButton" class="btn btn-primary" value="Play Video" onclick="return playVideo();">
+
+                <input type="hidden" id="hdnurl" value="@ViewBag.VideoUrl" />
+                <input type="hidden" id="hdnvideoId" value="@ViewBag.VideoId" />
+               
+                <button id="close-video" type="button" class="button btn btn-default" data-dismiss="modal"><i class="fas fa-times" aria-hidden="true" '></i></button>
+                <div class="ratings-container">
+
+                    <div class="modal-footer" style="margin: 0 auto;">
+                        <h6 id="lblmessage" style="color:orange"></h6>
+                        <div id="divreviewnclose" style="display:none">
+                            <label for="one-star">How many stars do you give to this product?</label>
+
+                            <div class="star-container">
+
+                                <input type="radio" name="star-check" onclick="fnUpdateRating(5)" id="one-star" class="star-check" title="5">
+                                <input type="radio" name="star-check" onclick="fnUpdateRating(4)" id="two-star" class="star-check" title="4">
+                                <input type="radio" name="star-check" onclick="fnUpdateRating(3)" id="three-star" class="star-check" title="3">
+                                <input type="radio" name="star-check" onclick="fnUpdateRating(2)" id="four-star" class="star-check" title="2">
+                                <input type="radio" name="star-check" onclick="fnUpdateRating(1)" id="five-star" class="star-check" title="1">
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <br />
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.slim.js" integrity="sha256-UgvvN8vBkgO0luPSUl2s8TIlOSYRoGFAX4jlCIm9Adc=" crossorigin="anonymous"></script>
+<script>
+    function fnShowYouTubeModel() {
+        $("#myModal").modal('show');
+        //var time = '@ViewBag.VSeconds'
+        //var newTime = parseInt(time) * parseInt(1000);
+        //setTimeout(function () {
+        //    $('#divSpinner').css('display', 'none');
+        //    $('#divreviewnclose').css('display', 'block');
+        //}, newTime);
+    }
+</script>
+<script>
+    function fnShowYouTubeModel2() {
+        $("#myModal2").modal('show');
+        $("#lblmessageInfo2").html("You have already rated current video ,Please wait for next task.");
+    }
+</script>
+<script>
+    $(document).ready(function () {
+        $('.vid-slider .vid').on('click', function () {
+            // get required DOM Elements
+            var iframe_src = $(this).children('iframe').attr('src'),
+                iframe = $('.video-popup'),
+                iframe_video = $('.video-popup iframe'),
+                close_btn = $('.close-video');
+            iframe_src = iframe_src + '?autoplay=1&rel=0'; // for autoplaying the popup video
+
+            // change the video source with the clicked one
+            $(iframe_video).attr('src', iframe_src);
+            $(iframe).fadeIn().addClass('show-video');
+
+            // remove the video overlay when clicking outside the video
+            $(document).on('click', function (e) {
+                if ($(iframe).is(e.target) || $(close_btn).is(e.target)) {
+                    $(iframe).removeClass('show-video');
+                    $(iframe_video).attr('src', '');
+                }
+            });
+
+        });
+
+    });
+</script>
+<script>
+    function fnUpdateRating(rating) {
+        var videourl = $("#hdnurl").val();
+        var objRegisterRequest = {};
+        objRegisterRequest.UID = rating;
+        objRegisterRequest.kid = "1";
+        objRegisterRequest.RAddress = videourl;
+
+        jQuery.ajax({
+            type: "POST",
+            url: "/Member/ProcessUpdateRating",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+                debugger;
+                var result = Result;
+                if (result.status == 'success') {
+                    $('#playButton').show();
+                    $("#hdngCountdown").hide();
+                    $("#divreviewnclose").hide();
+                    //$("#myModal3").modal('hide');
+                    //$("#myModal").modal('show');
+                    $("#lblmessage").html("Rating updated successfully.");
+                    window.location.href = "/Member/Youtube";
+                }
+                else {
+                    $('#playButton').show();
+                    $("#hdngCountdown").hide();
+                    $("#divreviewnclose").hide();
+                    //$("#myModal3").modal('hide');
+                    //$("#myModal").modal('show');
+                    $("#lblmessage").html("You have already rated,Please try another.");
+
+                    /* alert("Server error to approve request.");*/
+                }
+            },
+            error: function (d) {
+            }
+        });
+        return false;
+    }
+</script>
+<script>
+    function myFunction() {
+        // Get the text field
+        var copyText = document.getElementById("myInput");
+
+        // Select the text field
+        copyText.select();
+        copyText.setSelectionRange(0, 99999); // For mobile devices
+
+        // Copy the text inside the text field
+        navigator.clipboard.writeText(copyText.value);
+
+        // Alert the copied text
+        alert("Copied the text: " + copyText.value);
+    }
+</script>
+<script>
+    var likeIcon = document.getElementById("likes"),
+        likeCounter = likeIcon.nextElementSibling,
+        loveIcon = document.getElementById("loves"),
+        loveCounter = loveIcon.nextElementSibling,
+        comment = document.getElementById("comment"),
+        addComment = comment.nextElementSibling,
+        commentsContainer = document.getElementById("comments-container"),
+        commentCounter = document.getElementById("comment-counter");
+
+    likeIcon.addEventListener("click", function () {
+        this.classList.toggle("likes");
+        var numberOfLikes = Number(likeCounter.textContent);
+        if (this.classList.contains("likes")) {
+            numberOfLikes++;
+            likeCounter.textContent = numberOfLikes;
+        } else {
+            numberOfLikes--;
+            likeCounter.textContent = numberOfLikes;
+        }
+    });
+
+    loveIcon.addEventListener("click", function () {
+        this.classList.toggle("loves");
+        var numberOfLoves = Number(loveCounter.textContent);
+        if (this.classList.contains("loves")) {
+            numberOfLoves++;
+            loveCounter.textContent = numberOfLoves;
+        } else {
+            numberOfLoves--;
+            loveCounter.textContent = numberOfLoves;
+        }
+    });
+
+    addComment.addEventListener("click", function () {
+        var numberOfComments = Number(commentCounter.textContent),
+            date = new Date();
+        numberOfComments++;
+        commentCounter.textContent = numberOfComments;
+        commentsContainer.style.display = "block";
+        commentsContainer.innerHTML +=
+            <a>Deepak < /a>
+            < div > ${ comment.value }
+        <span>${ date.toLocaleTimeString() } - ${ date.toLocaleDateString() } </span>
+            < img src = "https://w7.pngwing.com/pngs/886/300/png-transparent-user-other-furniture-child.png" />
+                </ div> `;
+        comment.value = "";
+        var deleteIcons = document.querySelectorAll(".container .comments div i");
+        for (let i = 0; i < deleteIcons.length; i++) {
+            deleteIcons[i].addEventListener("click", function () {
+                this.parentElement.style.display = "none";
+                numberOfComments--;
+                commentCounter.textContent = numberOfComments;
+            });
+        }
+    });
+
+
+</script>
+<script>
+    $('iframe#your_video')[0].contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+</script>
+
+
+
+<script type="text/javascript">
+
+    var player;
+    var duration = '@ViewBag.VSeconds';
+    var playDuration = '@ViewBag.VSeconds'; // Set the duration in seconds before the video becomes clickable again
+
+    // Function to disable right-click
+    function disableRightClick(event) {
+        if (event.button == 2) { // 2 represents the right mouse button
+            event.preventDefault();
+            return false;
+        }
+    }
+
+
+    document.addEventListener('contextmenu', disableRightClick);
+
+
+    function disableWebsiteInteraction(duration) {
+        document.getElementById('playButton').disabled = true;
+        document.getElementById('pauseButton').disabled = true;
+
+        setTimeout(function () {
+            document.getElementById('playButton').disabled = false;
+            document.getElementById('pauseButton').disabled = false;
+        }, duration * 1000);
+    }
+
+    // Function to play the YouTube video
+    function playVideo() {
+
+        disableClicksAllClicks();
+        fnChekTimer();
+        var videoId = '@ViewBag.VideoId'; // Replace with your YouTube video ID
+        var playerVars = {
+            controls: 0, // Disable YouTube controls
+            disablekb: 1, // Disable keyboard controls
+            iv_load_policy: 3 // Hide video annotations
+        };
+        player.loadVideoById(videoId, 0, 'default');
+        player.playVideo();
+        disableInteraction();
+        document.getElementById('playButton').disabled = true; // Disable the "Play" button after video starts playing
+
+        return false;
+    }
+
+    // Function to pause the YouTube video
+    function pauseVideo() {
+        player.pauseVideo();
+        enableInteraction();
+        return false;
+    }
+
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+            height: '360',
+            width: '640',
+            videoId: '', // Leave this empty, the video will be loaded when the "Play" button is clicked
+            playerVars: {
+                controls: 0, // Disable YouTube controls
+                disablekb: 1, // Disable keyboard controls
+                iv_load_policy: 3 // Hide video annotations
+            },
+            events: {
+                'onReady': onPlayerReady,
+                'onStateChange': onPlayerStateChange
+            }
+        });
+    }
+
+    function onPlayerReady(event) {
+        // Player is ready to receive commands, but we don't want it to start playing yet
+        disableInteraction();
+    }
+
+    function onPlayerStateChange(event) {
+        if (event.data === YT.PlayerState.ENDED) {
+            enableInteraction();
+            document.getElementById('playButton').disabled = false; // Enable the "Play" button after video ends
+        }
+    }
+
+    function disableInteraction() {
+        document.getElementById('overlay').style.display = 'block';
+        setTimeout(enableInteraction, playDuration * 1000);
+    }
+
+    function enableInteraction() {
+        document.getElementById('overlay').style.display = 'none';
+    }
+</script>
+<script>
+    let freezeClic = false;
+    var timeinec = '@ViewBag.VSeconds'
+    document.addEventListener("click", freezeClicFn, true);
+
+    function freezeClicFn(e) {
+        if (freezeClic) {
+            e.stopPropagation();
+            e.preventDefault();
+        }
+    }
+
+    function disableClicksAllClicks() {
+        debugger;
+        freezeClic = true;
+        setTimeout(() => {
+
+            freezeClic = false;
+        }, timeinec * 1000);
+
+    }
+
+</script>
+
+<script>
+    function fnChekTimer() {
+
+        var timeleft = '@ViewBag.VSeconds';
+        var downloadTimer = setInterval(function () {
+            if (timeleft <= 0) {
+                clearInterval(downloadTimer);
+                $("#hdngCountdown").hide();
+
+                document.getElementById("countdown").innerHTML = "0";
+                $("#divreviewnclose").show();
+            } else {
+
+                $('#playButton').hide();
+                $("#hdngCountdown").show();
+                // $("#divreviewnclose").show();
+                document.getElementById("countdown").innerHTML = timeleft;
+            }
+            timeleft -= 1;
+        }, 1000);
+    }
+
+</script>
+
+<script>
+    function fnGenerateuserCodeForLike() {
+        var refferalId = "like"; 
+        var videourl = $("#hdnurl").val();
+        var videoid = $("#hdnvideoId").val();
+
+        var objRegisterRequest = {};
+        objRegisterRequest.RAddress = refferalId;
+        objRegisterRequest.videourl = videourl;
+        objRegisterRequest.videoid = videoid;
+        jQuery.ajax({
+            type: "POST",
+            url: "/Member/GenerateuserCodeForLike",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+                
+                window.location.href = Result.message;
+
+            },
+            error: function (d) {
+            }
+        });
+        return false;
+    }
+</script>
+
+<script>
+    function fnGenerateuserCodeForSubscription() {
+        var refferalId = "subscribe"; //$("#UserId").val();
+        var videourl = $("#hdnurl").val();
+        var videoid = "UCjJKg01HAP01xCLVhDmnLhw"; //$("#hdnvideoId").val();
+        var objRegisterRequest = {};
+        objRegisterRequest.RAddress = refferalId;
+        var videourl = $("#hdnurl").val();
+        var videoid = $("#hdnvideoId").val();
+        jQuery.ajax({
+            type: "POST",
+            url: "/Member/GenerateuserCodeForSubscription",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+                //alert(Result.message);
+                window.location.href=Result.message;
+               // window.location.href = "https://accounts.google.com/o/oauth2/v2/auth/oauthchooseaccount?client_id=901161717544-u4go0g71lgvmt0jej5hjqvalsfjggif9.apps.googleusercontent.com&redirect_uri=https%3A%2F%2Fpulsepromote.com&response_type=code&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fyoutube&service=lso&o2v=2&flowName=GeneralOAuthFlow";
+
+                //var newContainer = document.createElement('div');
+                //newContainer.insertAdjacentHTML('beforeend', Result.message);
+
+                //var oldContainer = document.getElementById('olddiv');
+                //oldContainer.parentNode.replaceChild(newContainer, oldContainer);
+
+            },
+            error: function (d) {
+            }
+        });
+        return false;
+    }
+
+    function fnGenerateuserCodeForComment() {
+        var refferalId = "comment"; //$("#UserId").val();
+        var objRegisterRequest = {};
+        objRegisterRequest.RAddress = refferalId;
+        jQuery.ajax({
+            type: "POST",
+            url: "/Member/GenerateuserCodeForComment",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+                
+                window.location.href = "https://accounts.google.com/o/oauth2/v2/auth?client_id=357069194593-alqhfcs572c71bs4qrcodatqbbkq8fm4.apps.googleusercontent.com&redirect_uri=https://pulsepromote.com&response_type=code&scope=https://www.googleapis.com/auth/youtube.force-ssl";
+
+
+            },
+            error: function (d) {
+            }
+        });
+        return false;
+    }
+</script>

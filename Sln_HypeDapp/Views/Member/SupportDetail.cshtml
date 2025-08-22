@@ -1,0 +1,183 @@
+﻿@model BussinessLogicLayer.UserModels.SupportModel
+@{
+    ViewData["Title"] = "SupportDetail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script type="text/javascript" charset="utf-8">
+    $(document).ready(function () {
+        var table = $('#example').DataTable({
+            rowReorder: {
+                selector: 'td:nth-child(0)'
+            },
+            responsive: true
+        });
+    });
+</script>
+<style>
+    .cards {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+        padding: 15px;
+        background: #d5d5d547;
+        border-radius: 4px;
+    }
+
+    .item-flexing {
+        margin-top: 10px;
+    }
+</style>
+
+<div class="content-page">
+    <div class="container-fluid">
+        @*<ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-6320732434042461"
+             data-ad-slot="5938833134"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>*@
+        <div class="page-title-box">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <ol class="breadcrumb ">
+                        <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="#">Help Desk</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Ticket History</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Ticket Detail</h4>
+                        <a class="btn btn-primary mb-2" href="../Member/Support"><i class="fa fa-list"></i>New Ticket</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            @{ int a = 1;}
+                            @if (Model.list != null)
+                            {
+                                foreach (var item in Model.list)
+                                {
+                                    <div class="col-md-12">
+                                        @*<div class="wat">
+                                                <div class="t-name">
+                                                    <h4 style="color:#000;"><b> @item.TicketId</b> <small> </small></h4>
+                                                </div>
+                                                <div class="t-name">
+                                                    <h4 style="color:#000; float:right"><b> @item.Status</b> <small> </small></h4>
+                                                </div>
+                                            </div>*@
+
+                                        <div class="cards">
+                                            <div class="">
+                                                <h3><i class="fa fa-user-md" aria-hidden="true"></i></h3>
+                                                <div class="item-flexing">
+                                                    <span>@item.CatName</span>
+                                                </div>
+                                            </div>
+                                            <div class=" ">
+                                                <h3><i class="fa-solid fa-calendar-days"></i></h3>
+                                                <div class="item-flexing">
+                                                    <span>@item.EntryDate</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="">
+                                                <h3><i class="fa-solid fa-flask-vial"></i></h3>
+                                                <div class="item-flexing">
+                                                    <span>@item.Subject</span>
+                                                </div>
+                                            </div>
+
+
+                                            <a href='/Member/SupportOpen?id=@item.TicketId' class='btn btn-warning  btn-sm'><i class="fa-solid fa-street-view"></i> View</a>
+                                        </div>
+
+                                    </div>
+                                    a = a + 1;
+                                }
+                            }
+                        </div>
+                        @*<div class="col-md-4">
+                                <div class="card" style="background: #ffffff;box-shadow: 3px 4px 13px 0px #d0d0d0;">
+                                    <div class="card-body">
+                                        @{ int a = 1;}
+                                        @if (Model.list != null)
+                                        {
+                                            foreach (var item in Model.list)
+                                            {
+                                                <ul>
+                                                    <li style="border-bottom: 1px solid #c2c2c2;display: flex;justify-content: space-between;align-items: center;margin-bottom: 10px;"><h4>@item.TicketId</h4><h4>@item.Status</h4></li>
+                                                    <li style="display: flex;justify-content: space-between;align-items: center;"><h4> <img width="25" height="25" src="https://img.icons8.com/glyph-neue/25/000000/categorize.png" alt="categorize">Category</h4><p>@item.CatName</p></li>
+                                                    <li style="display: flex;justify-content: space-between;align-items: center;">
+                                                        <h4>
+                                                            <img width="25" height="25" src="https://img.icons8.com/glyph-neue/25/000000/categorize.png" alt="categorize" style="MARGIN-RIGHT: 5PX;">Date
+                                                        </h4><p>@item.EntryDate</p>
+                                                    </li>
+                                                    <li style="display: flex;justify-content: space-between;align-items: center;">
+                                                        <h4>
+                                                            <img width="25" height="25" src="https://img.icons8.com/glyph-neue/25/000000/categorize.png" alt="categorize" style="MARGIN-RIGHT: 5PX;">Subject
+                                                        </h4><p>@item.Subject</p>
+                                                    </li>
+                                                    <li style="display: flex;justify-content: space-between;align-items: center;">
+                                                        <h4>
+                                                            <img width="25" height="25" src="https://img.icons8.com/glyph-neue/25/000000/categorize.png" alt="categorize" style="MARGIN-RIGHT: 5PX;">Action
+                                                        </h4><a href='/Member/SupportOpen?id=@item.TicketId' class='btn btn-warning  btn-sm'>View</a>
+                                                    </li>
+                                                </ul>
+                                                a = a + 1;
+                                            }
+                                        }
+                                            </div>
+                                </div>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+        @*<ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-6320732434042461"
+             data-ad-slot="5938833134"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>*@
+    </div>
+</div>
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content" id='basicmodal'>
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title"></h4>
+            </div>
+            <div class="modal-body">
+                <div class="te">Please wait, loading...</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button> <a class="btn btn-primary mb-2" href="../Member/Support"><i class="fa fa-list"></i>New Ticket</a>
+            </div>
+        </div>
+    </div>
+</div>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6320732434042461"
+        crossorigin="anonymous"></script>
+<!-- PP Horizontal -->
+
+<!--<script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6320732434042461"
+        crossorigin="anonymous"></script>-->
+<!-- PP Horizontal -->
+
+<!--<script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+</script>-->

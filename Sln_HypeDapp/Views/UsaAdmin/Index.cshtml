@@ -1,0 +1,187 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+
+
+
+<div class="content-wrapper" style="height:1000px"> 
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <form action="#" method="get" class="sidebar-form search-box pull-right hidden-md hidden-lg hidden-sm">
+            <div class="input-group">
+                <input type="text" name="q" class="form-control" placeholder="Search...">
+                <span class="input-group-btn">
+                    <button type="submit" name="search" id="search-btn" class="btn"><i class="fa fa-search"></i></button>
+                </span>
+            </div>
+        </form>
+        <div class="header-icon">
+            <i class="fa fa-tachometer"></i>
+        </div>
+        <div class="header-title">
+            <h1> Dashboard</h1>
+            <small> Dashboard features</small>
+            <ol class="breadcrumb hidden-xs">
+                <li><a href="index.html"><i class="pe-7s-home"></i> Home</a></li>
+                <li class="active">Dashboard</li>
+            </ol>
+        </div>
+    </section>
+    <!-- Main content -->
+    <section class="content" style="display:none">
+        <div class="row">
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-3">
+                <a href="@Url.Action("TaskHistory","Task")">
+                    <div class="panel panel-bd cardbox">
+                        <div class="panel-body">
+                            <div class="statistic-box">
+                                <h2>
+                                    <span class="count-number">@ViewBag.TotalTask</span>
+                                </h2>
+                            </div>
+                            <div class="items pull-left">
+                                <i class="fa fa-users fa-2x"></i>
+                                <h4>Total Users </h4>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-3">
+                <a href="@Url.Action("TaskHistory","Task")">
+                    <div class="panel panel-bd cardbox">
+                        <div class="panel-body">
+                            <div class="statistic-box">
+                                <h2>
+                                    <span class="count-number">@ViewBag.CompletedTask</span>
+                                </h2>
+                            </div>
+                            <div class="items pull-left">
+                                <i class="fa fa-users fa-2x"></i>
+                                <h4>Total Paid User</h4>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-3">
+                <a href="@Url.Action("TaskHistory","Task")">
+                    <div class="panel panel-bd cardbox">
+                        <div class="panel-body">
+                            <div class="statistic-box">
+                                <h2>
+                                    <span class="count-number">@ViewBag.PendingTask</span>
+                                </h2>
+                            </div>
+                            <div class="items pull-left">
+                                <i class="fa fa-user-circle fa-2x"></i>
+                                <h4>Total Free User</h4>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-3">
+                <a href="@Url.Action("ManageNewIdeas","NewIdeas")">
+                    <div class="panel panel-bd cardbox">
+                        <div class="panel-body">
+                            <div class="statistic-box">
+                                <h2>
+                                    <span class="count-number">@ViewBag.NewIdeasCount</span>
+                                </h2>
+                            </div>
+                            <div class="items pull-left">
+                                <i class="fa fa-users fa-2x"></i>
+                                <h4>Total Sold token</h4>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-3">
+                <a href="@Url.Action("ManageNewIdeas","NewIdeas")">
+                    <div class="panel panel-bd cardbox">
+                        <div class="panel-body">
+                            <div class="statistic-box">
+                                <h2>
+                                    <span class="count-number">@ViewBag.NewIdeasCount</span>
+                                </h2>
+                            </div>
+                            <div class="items pull-left">
+                                <i class="fa fa-users fa-2x"></i>
+                                <h4>Total Withdrawal Token</h4>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-3">
+                <a href="@Url.Action("ManageNewIdeas","NewIdeas")">
+                    <div class="panel panel-bd cardbox">
+                        <div class="panel-body">
+                            <div class="statistic-box">
+                                <h2>
+                                    <span class="count-number">@ViewBag.NewIdeasCount</span>
+                                </h2>
+                            </div>
+                            <div class="items pull-left">
+                                <i class="fa fa-users fa-2x"></i>
+                                <h4> Withdrawal Request</h4>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-3">
+                <a href="@Url.Action("ManageNewIdeas","NewIdeas")">
+                    <div class="panel panel-bd cardbox">
+                        <div class="panel-body">
+                            <div class="statistic-box">
+                                <h2>
+                                    <span class="count-number">@ViewBag.NewIdeasCount</span>
+                                </h2>
+                            </div>
+                            <div class="items pull-left">
+                                <i class="fa fa-users fa-2x"></i>
+                                <h4>Total Approved Token</h4>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+        <br />
+        <br />
+        <div class="row">
+
+        </div> <!-- /.row -->
+    </section> <!-- /.content -->
+
+
+    
+</div>
+

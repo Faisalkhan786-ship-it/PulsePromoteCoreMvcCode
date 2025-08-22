@@ -1,0 +1,105 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "Rejesttasklist";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+<div class="content-wrapper">
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                <div class="panel panel-bd lobidrag">
+                    <div class="col-xs-12 col-sm-12">
+                        <div class="box box-primary">
+                            <div class="panel-body">
+                                <div class="panel-heading">
+                                    <div class="panel-title">
+                                        <h4>Reject task List </h4>
+                                    </div>
+                                </div>
+                                <div class="panel-body" style="overflow:auto;">
+                                    <table class="table table-bordered table-hover" id="dataTables-example" style="width:100%">
+                                        <thead>
+                                            <tr style="white-space: nowrap; ">
+                                                <th>S.No.</th>
+                                                <th>Pacakage Name</th>
+                                                <th scope="col">Name</th>
+                                                <th scope="col">Loginid</th>
+                                                <th scope="col">Taskurl</th>
+                                                <th scope="col">Image</th>
+                                            </tr>
+                                        </thead>
+
+
+                                        <tbody>
+                                            @{
+                                                int a = 1;
+                                            }
+                                            @if (Model.list != null)
+                                            {
+                                                foreach (var item in Model.list)
+                                                {
+                                            <tr class="input_noborder" style="white-space: nowrap;">
+                                                <td align="left">
+                                                    <a href="#">@a</a>
+                                                </td>
+                                                <td align="left">
+                                                    @item.pacakagename
+                                                </td>
+                                                <td align="left">
+                                                    @item.Name
+                                                </td>
+                                                <td align="left">
+                                                    @item.LoginID
+                                                </td>
+                                                <td align="left">
+                                                    @item.Taskurl
+                                                </td>
+
+                                                <td style="text-align:center">
+                                                    @if (item.Image == "")
+                                                    {
+                                                        <b style="color:orangered">No Image</b>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a href="/YoutubeFbInstaCaptimg/@item.Image" target="_blank">
+                                                            <img src="/YoutubeFbInstaCaptimg/@item.Image" alt="Comment Image" style=" height: 100px; width: 100px;">
+                                                        </a>
+                                                    }
+                                                    <input type="hidden" id="hdnUserId_@item.UserId" value="@item.Name">
+                                                </td>
+
+
+                                            </tr>
+                                                    a = a + 1;
+                                                }
+                                            }
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

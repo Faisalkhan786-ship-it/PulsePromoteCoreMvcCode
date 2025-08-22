@@ -1,0 +1,371 @@
+﻿@model IEnumerable<FXTCoreDApp.Models.WithdrawalModel>
+@{
+    ViewData["Title"] = "WithdrawalRequest";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+<div id="exampleModal2" class="modal" tabindex="-1" role="dialog">
+
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="hidden" id="hdnRegNoa" />
+                    <input type="hidden" id="hdnReqIda" />
+                    @*<label>UTR No :</label>
+                        <input type="text" id="AdminRemark2" class="form-control" />*@
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" onclick="return fnProcessAprrovedContinue()" class="btn btn-primary">Submit</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .bs-example {
+        margin: 20px;
+    }
+
+    .dark-skin .modal-content {
+        background-color: #fff;
+    }
+
+    .modal-open .modal {
+        opacity: 1;
+    }
+    table.my-table thead tr th {
+        /* color: #fff !important; */
+        color: #374767 !important;
+    }
+    .modal-confirm {
+        color: #636363;
+        width: 100%;
+    }
+
+        .modal-confirm .modal-content {
+            padding: 20px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .modal-confirm .modal-header {
+            border-bottom: none;
+            position: relative;
+        }
+
+        .modal-confirm h4 {
+            text-align: center;
+            font-size: 26px;
+            margin: 30px 0 -15px;
+        }
+
+        .modal-confirm .form-control, .modal-confirm .btn {
+            min-height: 40px;
+            border-radius: 3px;
+        }
+
+        .modal-confirm .close {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        .modal-confirm .modal-footer {
+            border: none;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .modal-confirm .icon-box {
+            color: #fff;
+            position: absolute;
+            margin: 0 auto;
+            left: 0;
+            right: 0;
+            top: -70px;
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            z-index: 9;
+            background: #f1f4fb;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);
+        }
+
+            .modal-confirm .icon-box i {
+                font-size: 58px;
+                position: relative;
+                top: 3px;
+            }
+
+            .modal-confirm .icon-box img {
+                display: block;
+                margin-bottom: 10px;
+            }
+
+        .modal-confirm.modal-dialog {
+            margin-top: 80px;
+        }
+
+        .modal-confirm .btn {
+            color: #fff;
+            border-radius: 4px;
+            background: #1b55e2;
+            text-decoration: none;
+            transition: all 0.4s;
+            line-height: normal;
+            border: none;
+        }
+
+            .modal-confirm .btn:hover, .modal-confirm .btn:focus {
+                background: #e2ca1b;
+                outline: none;
+            }
+
+    .trigger-btn {
+        display: inline-block;
+        margin: 100px auto;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+
+
+<div class="content-wrapper">
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                <div class="panel panel-bd lobidrag">
+                    <div class="col-xs-12 col-sm-12">
+                        <div class="panel panel-bd lobidrag">
+                            <div class="panel-heading">
+                                <div class="panel-title">
+                                    <h4>Withdrawal Requests</h4>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <a class="btn btn-success" href="@Url.Action("WithdrawalExporttoexcelAproveTask","UsaAdmin")">Export TO Excell</a>
+                                        <button onclick="fnClickOnApproved()" type="button" class="btn btn-primary"
+                                                style="" id="btnwithdrawal">
+                                            Approved Selected Task
+                                        </button>
+                                        <a href="~/UsaAdmin/WithdrawalRequest" class="btn btn-info">Refresh</a>
+                                        <button type="button" style="height:34px;" class="btn-microsoft btn-warning">Total Amount = @ViewBag.WorkingIncomeBalance</button>
+                                        <a class="btn btn-success" href="@Url.Action("WithdrawalExporttoexcelAproveTaskbank","UsaAdmin")">Export TO Excell Bank Formate</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+      
+            <div class="row">
+
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <div class="row">
+                                    <div class="col-lg-7">
+                                        <h4> Withdrawal Requests </h4>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="panel-body" style="overflow:auto;">
+                                    <table class="table table-bordered my-table" id="dataTables-example" style="overflow:auto;width:100%">
+                                        <thead>
+                                            <tr>
+                                                <th>S.No.</th>
+                                                @*<th>Action </th>*@
+                                                <th style="text-align:center">
+                                                    <input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /> Select All
+                                                </th>
+                                                <th>Name</th>
+                                                <th>A/C No</th>
+                                                <th>IFSC Code</th>
+                                                <th>Total Amount</th>
+                                                <th>LoginId</th>
+                                                <th>Mobile No</th>
+                                                <th>Total pts</th>
+                                                <th>Charges pts(2%)</th>
+                                                <th>Release pts</th>
+                                                <th>Point Values</th>
+                                                <th>Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{ int a = 1;}
+                                            @if (Model != null)
+                                            {
+                                                @foreach (var item in Model)
+                                                {
+                                                    <tr>
+                                                        <td>
+                                                            <input type="hidden" id="hdnregno_@item.ACID" value="@item.userid" />
+                                                            <input type="hidden" id="hdnReqId_@item.ACID" value="@item.ACID" />
+                                                            <label>@a</label>
+                                                        </td>
+                                                        <td style="text-align:center"><input type="checkbox" name="singleCheck" value="@item.ACID" id="@item.ACID" class="chkres" /></td>
+                                                        <td>@item.Name</td>
+                                                        <td>@item.Accountno</td>
+                                                        <td>@item.ifscCode</td>
+                                                        <td>@item.TotalTokenValue</td>
+                                                        <td>
+                                                            <input type="hidden" id="hdnRegNo" class="hdnRegNoc" />
+                                                            @item.LoginID
+                                                        </td>
+                                                        <td>@item.mobile</td>
+                                                        <td>@item.FundRequest</td>
+                                                        <td>@item.Charges</td>
+                                                        <td>@item.Release</td>
+                                                        <td>@item.PointValue</td>
+                                                        <td>@item.Date</td>
+                                                    </tr>
+                                                    a = a + 1;
+                                                }
+                                            }
+
+                                        </tbody>
+                                    </table>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- /.row -->
+            </div>      
+    </section>
+</div>
+
+
+ <script>
+
+     function fnClickOnApproved() {
+         var result = $('input[type=checkbox]:checked:lt(5000)').map(function (_, el) {
+             return $(el).val();
+         }).get();
+
+         if ($.inArray("on", result) !== -1) {
+             var itemtoRemove = "on";
+             result.splice($.inArray(itemtoRemove, result), 1);
+         }
+         if (result != "") {
+             /*  alert(result);*/
+             if (confirm("Are you sure you want approve this Wiithdrawal ?")) {
+                 $.ajax({
+                     url: '/UsaAdmin/processToREQUpgradationAll',
+                     type: "POST",
+                     data: { SofOrderList: result },
+                     dataType: "json",
+                     traditional: true,
+                     success: function (html) {
+                         location.reload();
+                         alert("Approve succesfully")
+                     }
+                 });
+             }
+         }
+
+     }
+    
+ </script>
+
+
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" crossorigin="anonymous">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" crossorigin="anonymous"></script>
+
+<script>
+
+    function check_uncheck_checkbox(isChecked) {
+        if (isChecked) {
+            $('input[class="chkres"]').each(function () {
+                this.checked = true;
+            });
+        } else {
+            $('input[class="chkres"]').each(function () {
+                this.checked = false;
+            });
+        }
+    }
+
+</script>
+
+<script>
+    function processREQUpgradation(ReqId) {
+        $("#hdnReqIda").val(ReqId);
+        $("#exampleModal2").modal('show');
+
+        return false;
+    }
+</script>
+<script>
+    function fnProcessAprrovedContinue() {
+        debugger;
+
+        var reqId = $("#hdnReqIda").val();
+        var UTRNo = $("#AdminRemark2").val();
+        var objRegisterRequest = {};
+        objRegisterRequest.address = UTRNo;
+        objRegisterRequest.reqId = reqId;
+        jQuery.ajax({
+            type: "POST",
+            url: "/UsaAdmin/processToREQUpgradation",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+
+                var result = Result;
+                if (result.status == 'success') {
+                    alert("Request approved successfully.");
+                    $("#exampleModal2").modal('hide');
+                    $("#btnApprove_" + reqId + "").css("display", "none");
+                    window.location.href = '/UsaAdmin/WithdrawalRequest';
+                }
+                else {
+                    alert("Server error to approve request.");
+                }
+            },
+            error: function (d) {
+
+            }
+        });
+        return false;
+    }
+</script>

@@ -1,0 +1,232 @@
+﻿@model BussinessLogicLayer.UserModels.PackageCourseModel
+@{
+    ViewData["Title"] = "ManageCourse";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<div class="content-wrapper">
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                <div class="panel panel-bd lobidrag">
+                    <div class="panel-heading">
+                        <div class="panel-title">
+                            <h4>Manage Course</h4>
+                        </div>
+                    </div>
+                    @using (Html.BeginForm("ManageCourse", "UsaAdmin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <div class="panel-title">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Package Type</label>
+                                                @Html.DropDownListFor(m => m.KitCode, (IEnumerable<SelectListItem>)ViewBag.Package, "Pacakage Type", new { @class = "form-control", @required = "required", style = "width:100%;" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Course Type</label>
+                                                @Html.DropDownListFor(m => m.CourseTypeId, (IEnumerable<SelectListItem>)ViewBag.CourseList, "Course Type", new { @class = "form-control", @required = "required", style = "width:100%;" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Video Category</label>
+                                                @Html.DropDownListFor(m => m.LinkTypeId, (IEnumerable<SelectListItem>)ViewBag.LinkType, "Link Type", new { @class = "form-control", @required = "required", style = "width:100%;" })
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Course Name :</label>
+                                                @Html.TextBoxFor(m => m.CourseName, new { @class = "form-control", @placeholder = "Course Name", @required = "required" })
+                                                @Html.HiddenFor(m => m.Id, new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Description :</label>
+                                                <textarea asp-for="Description" id="Description" name="Description" class="form-control" placeholder="Enter Description" value="@Model.Description" rows="2"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Video Link : </label>
+                                                @Html.TextBoxFor(m => m.VideoLink, new { @class = "form-control", @placeholder = "Enter Video Link ", @required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Duration : </label>
+                                                @Html.TextBoxFor(m => m.LinkDuration, new { @class = "form-control", @placeholder = "Enter Duration ", @required = "required", @onkeypress = "return isNumberKey(event)" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Display Order No. : </label>
+                                                @Html.TextBoxFor(m => m.Displayorder, new { @class = "form-control", @maxlength = "100", @placeholder = "Enter Video Order No.", @required = "required", @onkeypress = "return isNumberKey(event)" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">From Date :</label>
+                                                @*<input type="text" asp-for="FromDate" name="FromDate" id="FromDate">*@
+                                                <input type="date" asp-for="FromDate" name="FromDate" class="form-control" placeholder="Select Date" required="required" />
+                                                @*@Html.(m => m.FromDate, new { @class = "form-control", @placeholder = "Select Date" })*@
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">To Date: </label>
+                                                <input type="date" asp-for="ToDate" name="ToDate" class="form-control" placeholder="Select Date" required="required" />
+                                                @*@Html.TextBoxFor(m => m.ToDate, new { @class = "form-control", @placeholder = "Enter Subject " })*@
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Start Time : </label>
+                                                <input type="time" asp-for="FromTime" name="FromTime" class="form-control" placeholder="Select From Time" required="required" />
+                                                @*@Html.TextBoxFor(m => m.FromTime, new { @class = "form-control", @placeholder = "Enter Subject " })*@
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">End Time : </label>
+                                                <input type="time" asp-for="ToTime" name="ToTime" class="form-control" placeholder="Select To Time" required="required" />
+                                                @*@Html.TextBoxFor(m => m.ToTime, new { @class = "form-control", @placeholder = "Enter Subject " })*@
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Active : </label>
+                                                @Html.CheckBoxFor(m => m.IsActive, new { })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Is Free : </label>
+                                                @Html.CheckBoxFor(m => m.IsFree, new { })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Upload Image </label>
+                                                <input type="file" asp-for="FormFile" name="FormFile" id="FormFile" class="form-control" onchange="loadFile_Img(event)" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1"></label>
+                                                <img height="100" src="@Url.Content(Model.ImagePath)" width="150" id="output_Img">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <input type="submit" value="Save" Style="background-color: #0047d8;" class="btn btn-success" />
+                                            <input id="btncancel" onclick="fnRefereshPage()" class="btn btn-warning" type="button" name="btncancel" value="REFRESH">
+                                            <p class="temp" style="font-size:15px; color:red"> @TempData["Message"] </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="panel-body" style="overflow:auto">
+                        <div class="panel-body" style="overflow:auto">
+                            <table class="table table-bordered my-table" id="dataTables-example" style="overflow:auto">
+                                <thead>
+                                    <tr class="bg-pale-dark">
+                                        <th style="text-align:center">Sr.No.</th>
+                                        <th style="text-align:center">Action</th>
+                                        <th style="text-align:center">Package Type</th>
+                                        <th style="text-align:center">Course Name</th>
+                                        <th style="text-align:center">Course Type</th>
+                                        <th style="text-align:center">Link Category</th>
+                                        <th style="text-align:center">Link</th>
+                                        <th style="text-align:center">Duration</th>
+                                        <th style="text-align:center">Display Order No.</th>
+                                        <th style="text-align:center">Date</th>
+                                        <th style="text-align:center">Time</th>
+                                        <th style="text-align:center">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int a = 1;
+                                    }
+                                    @if (Model.list.Count != 0)
+                                    {
+                                        @foreach (var item in Model.list)
+                                        {
+                                            <tr>
+                                                <td style="text-align:center">@a</td>
+                                                <td style="text-align:center">
+                                                    <a class="btn btn-primary btn-sm" onclick="fnEditCourse(@item.Id);">Edit</a>
+                                                </td>
+                                                <td style="text-align:center">@item.KitCode</td>
+                                                <td style="text-align:center">@item.CourseName</td>
+                                                <td style="text-align:center"> @item.CourseType  </td>
+                                                <td style="text-align:center">@item.LinkType</td>
+                                                <td style="text-align:center"> @item.VideoLink </td>
+                                                <td style="text-align:center"> @item.LinkDuration  </td>
+                                                <td style="text-align:center"> @item.Displayorder  </td>
+                                                <td style="text-align:center"> @item.ScheduleDate</td>
+                                                <td style="text-align:center"> @item.ScheduleTime</td>
+                                                <td style="text-align:center"> @item.CourseStatus</td>
+
+                                            </tr>
+                                            a++;
+                                        }}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script>
+    var loadFile_Img = function (event) {
+        var image = document.getElementById('output_Img');
+        image.src = URL.createObjectURL(event.target.files[0]);
+    };
+    function fnRefereshPage() {
+        window.location.href = "/UsaAdmin/ManageCourse";
+    }
+    $(function () {
+        $("#FromTime").datepicker({ dateFormat: 'yy-mm-dd' }).val();
+    });
+
+
+    function isNumberKey(evt) {
+        var charCode = (evt.which) ? evt.which : evt.keyCode
+        if (charCode > 31 && (charCode < 48 || charCode > 57))
+            return false;
+        return true;
+    }
+    function fnEditCourse(a) {
+
+        window.location.href = "/UsaAdmin/ManageCourse?Id=" + a + "";
+    }
+</script>

@@ -1,0 +1,1332 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <meta name="description" content="@ViewBag.Description">
+    <link rel="canonical" href="@ViewBag.Canonical" />
+    <meta name="keywords"
+          content="promote your business on social media, promoting business online, social media marketing solutions, promotion on social media">
+
+    <meta name="author" content="PulsePromote">
+    <meta name="copyright" content="PulsePromote">
+    <meta name="robots" content="index, follow,all" />
+    <link rel="shortcut icon" href="~/Website/assets/img/favicon.png">
+    <link href="../css/plugin.css" rel="stylesheet" />
+    <link href="../css/stylehomepage.css" rel="stylesheet" />
+    <link href="../css/dm.css" rel="stylesheet" />
+
+    <style>
+        .floats {
+            position: fixed;
+            width: 50%;
+            background-color: #25d366;
+            color: #FFF;
+            bottom: 0;
+            right: 0;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+        }
+
+        .my-floats {
+            margin-top: 16px;
+        }
+
+        .float {
+            position: fixed;
+            width: 50%;
+            background-color: #0a3789;
+            color: #FFF;
+            bottom: 0;
+            left: 0;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+        }
+
+        .my-float {
+            margin-top: 16px;
+        }
+
+        .f-w {
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 34px;
+        }
+
+        .text {
+            color: white;
+            border-right: 2px solid #000;
+            font-size: 48px;
+            font-family: "DM Serif Display";
+            color: rgb(255, 30, 0);
+        }
+
+        .popular-buy-services {
+            display: flex;
+            gap: 20px;
+        }
+
+        .buy-section-new {
+            width: 25%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .child-parent {
+            width: 100%;
+            padding: 50px 20px 50px 20px;
+            text-align: center;
+            background-color: blue;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+            .child-parent svg {
+                font-size: 48px;
+                color: #fff;
+            }
+
+            .child-parent h3 {
+                font-size: 18px;
+                color: #fff;
+                text-align: center;
+            }
+
+        .all-buy {
+            padding-left: 10px;
+            padding-top: 15px;
+            background-color: #fff;
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+            border-radius: 8px;
+        }
+
+            .all-buy ul li {
+                list-style: none;
+            }
+
+                .all-buy ul li a {
+                    text-decoration: none;
+                    font-size: 16px;
+                    color: #fff;
+                    transition: .5s;
+                }
+
+                    .all-buy ul li a:hover {
+                        border-left: 2px solid #000;
+                        color: aqua;
+                    }
+
+        .youtube-buy-child {
+            background-color: #ff0000;
+        }
+
+        .youtube-hover-buy {
+            background: #ff0000;
+        }
+
+        .facebook-hover-buy {
+            background: #3b5998;
+        }
+
+        .instagram-hover-buy {
+            background: #e1306c;
+        }
+
+        .google-hover-buy {
+            background: #000;
+        }
+
+        .facebook-buy-child {
+            background: linear-gradient(120deg, #3b5998, #3e9fef);
+        }
+
+        .instagram-buy-child {
+            background: #E1306C;
+        }
+
+        .google-buy-child {
+            background-color: #000;
+        }
+
+        @media only screen and (max-width:992px) {
+            .popular-buy-services {
+                flex-direction: column;
+            }
+
+            .child-parent {
+                padding: 10px;
+                display: flex;
+                gap: 40px;
+                align-items: center;
+            }
+
+            .buy-section-new {
+                width: 100%;
+            }
+
+            .child-parent svg {
+                font-size: 24px;
+            }
+
+            .child-parent h3 {
+                font-size: 16px;
+            }
+        }
+    </style>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.11/typed.min.js"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BX22VEWT1J"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-BX22VEWT1J');
+    </script>
+</head>
+
+<body>
+    <div class="content-wrapper">
+        <header class="wrapper bg-light">
+            <div class="bg-primary text-white fw-bold fs-15 mb-2">
+                <div class="container py-2 d-md-flex flex-md-row">
+                    <div class="d-flex flex-row align-items-center">
+                        <ul class="navbar-nav flex-row align-items-center ms-auto">
+                            <li class="nav-item">
+                                <nav class="nav social social-muted justify-content-end text-end">
+                                    <a href="https://www.youtube.com/@@PulsePromote" target="_blank">
+                                        <i class="uil uil-youtube"></i>
+                                    </a>
+                                    <a href="https://www.facebook.com/PulsePromote" target="_blank">
+                                        <i class="uil uil-facebook-f"></i>
+                                    </a>
+                                    <a href="https://www.instagram.com/promote.pulse/" target="_blank">
+                                        <i class="uil uil-instagram"></i>
+                                    </a>
+                                    <a href="https://twitter.com/PulsePromote" target="_blank">
+                                        <i class="uil uil-twitter"></i>
+                                    </a>
+                                </nav>
+                                <!-- /.social -->
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mhide d-flex flex-row align-items-center me-6 ms-auto">
+                        <div class="icon text-white fs-22 mt-1 me-2"> <i class="uil uil-phone-volume"></i></div>
+                        <p class="mb-0"></p> <a href="tel:9625392952" class="link-white hover">9625392952</a></p>
+                    </div>
+                    <div class="mhide d-flex flex-row align-items-center">
+                        <div class="icon text-white fs-22 mt-1 me-2"> <i class="uil uil-message"></i></div>
+                        <p class="mb-0">
+                            <a href="mailto:contact@pulsepromote.world"
+                               class="link-white hover">contact@pulsepromote.world</a>
+                        </p>
+                    </div>
+                </div>
+                <!-- /.container -->
+            </div>
+            <nav class="navbar navbar-expand-lg center-nav transparent navbar-light">
+                <div class="container flex-lg-row flex-nowrap align-items-center">
+                    <div class="navbar-brand w-100">
+                        <a href="">
+
+                            <img src="http://localhost:17124/Website/assets/img/logo.png" width="90px" alt="logo" />
+                        </a>
+                    </div>
+                    <div class="navbar-collapse offcanvas offcanvas-nav offcanvas-start">
+                        <div class="offcanvas-header d-lg-none">
+                            <h3 class="text-white fs-30 mb-0">PulsePromote</h3>
+                            <button class="close-bt offcanvas-nav-btn"><i class="uil uil-times"></i></button>
+                            <!--<button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>-->
+                        </div>
+                        <div class="offcanvas-body ms-lg-auto d-flex flex-column h-100">
+                            <ul class="navbar-nav">
+                                <li class="nav-item dropdown dropdown-mega">
+                                    <a class="nav-link dropdown-toggle" href="@Url.Action(" Index", "Home" )"
+                                       data-bs-toggle="dropdown">Home</a>
+                                    <!--/.dropdown-menu -->
+                                </li>
+
+
+                                <li class="nav-item dropdown ">
+                                    <a class="nav-link dropdown-toggle dropdown-toggle" href="#"
+                                       data-bs-toggle="dropdown">Services</a>
+                                    <ul class="dropdown-menu">
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">YouTube</a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" youtube-view", "youtube" )"
+                                                       data-bs-toggle="dropdown">YouTube Views</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" youtube-like", "youtube" )"
+                                                       data-bs-toggle="dropdown">YouTube Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" youtube-comment","youtube")"
+                                                       data-bs-toggle="dropdown">YouTube Commentss</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" youtube-share","youtube")"
+                                                       data-bs-toggle="dropdown">YouTube Shares</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" youtube-subscribe","youtube")"
+                                                       data-bs-toggle="dropdown">YouTube Subscribes</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">Facebook</a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" page-follow", "facebook" )"
+                                                       data-bs-toggle="dropdown">FB Page Follows</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" page-like", "facebook" )"
+                                                       data-bs-toggle="dropdown">FB Page Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" post-like","facebook")"
+                                                       data-bs-toggle="dropdown">FB Post Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" post-share","facebook")"
+                                                       data-bs-toggle="dropdown">FB Post Shares</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" post-comment","facebook")"
+                                                       data-bs-toggle="dropdown">FB Post Comments</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">Instagram</a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" page-follow", "instagram" )"
+                                                       data-bs-toggle="dropdown">Insta Page Follows</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" post-like", "instagram" )"
+                                                       data-bs-toggle="dropdown">Insta Post Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" post-comment","instagram")"
+                                                       data-bs-toggle="dropdown">Insta Post Comments</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">
+                                                Google
+                                                Review
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" google-reviews","google")"
+                                                       data-bs-toggle="dropdown">Google Reviews</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">Affiliate</a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" e-commerce","affiliate")"
+                                                       data-bs-toggle="dropdown">Affiliate</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" affiliatedownload","affiliate")"
+                                                       data-bs-toggle="dropdown">Affiliate Download</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">Activities</a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" upload-video","task")"
+                                                       data-bs-toggle="dropdown">Upload Video</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" upload-content","task")"
+                                                       data-bs-toggle="dropdown">Upload Content</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <!---My Nav Edit--->
+                                <li class="nav-item dropdown ">
+                                    <a class="nav-link dropdown-toggle" href="" data-bs-toggle="dropdown">
+                                        Buy
+                                        Services
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">
+                                                YouTube
+                                                Services
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-youtube-views", "youtube" )"
+                                                       data-bs-toggle="dropdown">Buy YouTube Views</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-youtube-likes", "youtube" )"
+                                                       data-bs-toggle="dropdown">Buy YouTube Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-youtube-comments", "youtube" )"
+                                                       data-bs-toggle="dropdown">Buy YouTube Comments</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-youtube-subscribe", "youtube" )"
+                                                       data-bs-toggle="dropdown">Buy YouTube Subscribes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-youtube-share", "youtube" )"
+                                                       data-bs-toggle="dropdown">Buy YouTube Shares</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">
+                                                Instagram
+                                                Services
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-instagram-followers", "instagram" )"
+                                                       data-bs-toggle="dropdown">Buy Instagram followers</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-insta-post-likes", "instagram" )"
+                                                       data-bs-toggle="dropdown">Buy Instagram Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-insta-comment", "instagram" )"
+                                                       data-bs-toggle="dropdown">Buy Instagram Comments</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">
+                                                Facebook
+                                                Services
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-facebook-followers", "facebook" )"
+                                                       data-bs-toggle="dropdown">Buy Facebook followers</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-facebook-page-likes", "facebook" )"
+                                                       data-bs-toggle="dropdown">Buy Facebook Page Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-facebook-post-likes", "facebook" )"
+                                                       data-bs-toggle="dropdown">Buy Facebook Post Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-facebook-comments", "facebook" )"
+                                                       data-bs-toggle="dropdown">Buy Facebook Comments</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-facebook-post-share", "facebook" )"
+                                                       data-bs-toggle="dropdown">Buy Facebook Shares</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">
+                                                Google Review
+                                                Services
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="@Url.Action(" buy-google-review", "google" )"
+                                                       data-bs-toggle="dropdown">Buy Google Reviews</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                    <!--/.dropdown-menu -->
+                                </li>
+                                <li class="nav-item dropdown dropdown-mega">
+                                    <a class="nav-link dropdown-toggle" href="@Url.Action(" promote", "Home" )"
+                                       data-bs-toggle="dropdown">Promote</a>
+                                    <!--/.dropdown-menu -->
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="@Url.Action(" campaign", "Home" )"
+                                       data-bs-toggl e="dropdown">Campaign</a>
+                                </li>
+                                <li class="nav-item dropdown dropdown-mega">
+                                    <a class="nav-link dropdown-toggle" href="@Url.Action(" platform", "Home" )"
+                                       data-bs-toggle="dropdown">Platform</a>
+                                    <!--/.dropdown-menu -->
+                                </li>
+
+
+
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="@Url.Action(" earn", "Home" )"
+                                       data-bs-toggle="dropdown">Earn</a>
+                                </li>
+
+                                <li class="nav-item dropdown dropdown-mega">
+                                    <a class="nav-link dropdown-toggle" href="http://localhost:17124/blog/"
+                                       data-bs-toggle="dropdown">Blog</a>
+                                </li>
+
+                                <li class="nav-item dropdown menuno">
+                                    <a class="nav-link dropdown-toggle" href="@Url.Action(" about", "Home" )"
+                                       data-bs-toggle="dropdown">About Us</a>
+                                </li>
+                                <li class="nav-item dropdown menuno">
+                                    <a class="nav-link dropdown-toggle" href="@Url.Action(" contact", "Home" )"
+                                       data-bs-toggle="dropdown">Contact Us</a>
+                                </li>
+                                <li class="nav-item dropdown menuno">
+                                    <a class="nav-link dropdown-toggle" href="@Url.Action(" terms","Home")"
+                                       data-bs-toggle="dropdown">Terms & Conditions</a>
+                                </li>
+                                <li class="nav-item dropdown menuno">
+                                    <a class="nav-link dropdown-toggle" href="@Url.Action(" cookies","Home")"
+                                       data-bs-toggle="dropdown">Cookies</a>
+                                </li>
+                                <li class="nav-item dropdown menuno">
+                                    <a class="nav-link dropdown-toggle" href="@Url.Action(" privacypolicy", "Home" )"
+                                       data-bs-toggle="dropdown">Privacy Policy</a>
+                                </li>
+                                <li class="nav-item dropdown ">
+                                    <a class="nav-link dropdown-toggle dropdown-toggle" href="#"
+                                       data-bs-toggle="dropdown">Company</a>
+                                    <ul class="dropdown-menu">
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item"
+                                               href="@Url.Action(" about", "Home" )" data-bs-toggle="dropdown">
+                                                About
+                                                Us
+                                            </a>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item"
+                                               href="@Url.Action(" contact", "Home" )"
+                                               data-bs-toggle="dropdown">Contact Us</a>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item"
+                                               href="@Url.Action(" terms","Home")" data-bs-toggle="dropdown">
+                                                Terms &
+                                                Conditions
+                                            </a>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item"
+                                               href="@Url.Action(" cookies","Home")"
+                                               data-bs-toggle="dropdown">Cookies</a>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item"
+                                               href="@Url.Action(" privacypolicy","Home")"
+                                               data-bs-toggle="dropdown">Privacy & Policy</a>
+                                        </li>
+                                    </ul>
+                                </li>
+
+
+
+
+                                <li class="nav-item menuno">
+                                    <a href="" class="btn btn-sm btn-primary rounded-pill"
+                                       style="margin-bottom: 5px;">Sign UP</a>
+                                </li>
+                            </ul>
+                            <!-- /.navbar-nav -->
+                            <div class="offcanvas-footer d-lg-none">
+                                <div>
+                                    <a href="mailto:contact@pulsepromote.world" class="link-inverse">
+                                        <span class="__cf_email__"
+                                              data-cfemail="f79e999198b7929a969e9bd994989a">contact@pulsepromote.world</span>
+                                    </a>
+                                    <br /> <a href="tel:9625392952" class="link-white hover">9625392952</a> <br />
+                                    <nav class="nav social social-white mt-4">
+                                        <a href="https://www.youtube.com/@@PulsePromote">
+                                            <i class="uil uil-youtube"></i>
+                                        </a>
+                                        <a href="https://www.facebook.com/PulsePromote">
+                                            <i class="uil uil-facebook-f"></i>
+                                        </a>
+                                        <a href="https://www.instagram.com/promote.pulse/">
+                                            <i class="uil uil-instagram"></i>
+                                        </a>
+                                        <a href="https://twitter.com/PulsePromote"><i class="uil uil-twitter"></i></a>
+
+                                    </nav>
+                                    <!-- /.social -->
+                                </div>
+                            </div>
+                            <!-- /.offcanvas-footer -->
+                        </div>
+                        <!-- /.offcanvas-body -->
+                    </div>
+                    <!-- /.navbar-collapse -->
+                    <div class="navbar-other w-100 d-flex ms-auto">
+                        <ul class="navbar-nav flex-row align-items-center ms-auto">
+                            <!-- <li class="nav-item dropdown language-select text-uppercase">
+                                <a class="nav-link dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">En</a>
+                                <ul class="dropdown-menu">
+                                    <li class="nav-item"><a class="dropdown-item" href="#">En</a></li>
+                                    <li class="nav-item"><a class="dropdown-item" href="#">De</a></li>
+                                    <li class="nav-item"><a class="dropdown-item" href="#">Es</a></li>
+                                </ul>
+                            </li>-->
+                            <li class="nav-item d-none d-md-block">
+                                <a href="" class="nav-link dropdown-toggle ">Sign IN</a>
+                            </li>
+                            <li class="nav-item d-none d-md-block">
+                                <a href="" class="btn btn-sm btn-primary rounded-pill">Sign UP</a>
+                            </li>
+                            <li class="nav-item d-lg-none" style="display: flex;    ">
+                                <a href="" class="btn btn-sm btn-primary rounded-pill menuno "
+                                   style="margin-bottom: 5px; margin-right:10px;">Sign IN</a>
+                                <button class="hamburger offcanvas-nav-btn"><span></span></button>
+                            </li>
+                        </ul>
+
+                        <!-- /.navbar-nav -->
+                    </div>
+                    <!-- /.navbar-other -->
+                </div>
+                <!-- /.container -->
+            </nav>
+            <!-- /.navbar -->
+            <!-- Offcanvas navigation menu -->
+            <div class="offcanvas-nav">
+                <!-- Your navigation links or content here -->
+            </div>
+
+        </header>
+
+    </div>
+    <!-- /header -->
+    <!-- @{
+    ViewData["Title"] = "about";
+    Layout = "~/Views/Shared/_homeLayoutNewabout.cshtml";
+    //ViewBag.Title = "About";
+    //ViewBag.Description = "About Puslepromote";
+    ////ViewBag.Canonical = "http://localhost:17124/about.html";
+    //ViewBag.Canonical = "http://localhost:17124/about";
+    } -->
+
+
+    <section class="wrapper bg-soft-primary">
+        <div class="container pt-10 pb-20 pt-md-14 pb-md-23 text-center">
+            <div class="row">
+                <div class="col-xl-5 mx-auto mb-6">
+                    <h1 class="display-1 mb-3" style="color:#fff;">About Us</h1>
+                    <p class="lead mb-0" style="color:#fff;">A company turning ideas into beautiful things</p>
+                </div>
+                <!-- /column -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /.container -->
+    </section>
+    <!-- /section -->
+    <section class="wrapper bg-light">
+        <div class="container pb-14 pb-md-16">
+            <div class="row text-center mb-12 mb-md-15">
+                <div class="col-md-10 offset-md-1 col-lg-8 offset-lg-2 mt-n18 mt-md-n22">
+
+                    <figure>
+                        <img class="w-auto" src="http://localhost:17124/Website/assets/img/about-us/about-us.png"
+                             srcset="http://localhost:17124/Website/assets/img/about-us/about-us.png" alt="about-us">
+                    </figure>
+                </div>
+                <!-- /column -->
+            </div>
+            <!-- /.row -->
+            <div class="row gx-lg-8 gx-xl-12 gy-6 mb-10 align-items-center">
+                <!--/column -->
+                <div class="col-lg-12">
+                    <h3 class="display-5 mb-5 text-center">Our Story</h3>
+                    <p class="lead fs-lg" style="text-align: justify">
+                        We believe in a well-defined brand that is essential for a successful business. We provide
+                        various brand-building solutions to businesses of all sizes. With the time passing, we have
+                        mastered our skills and expertise by working with a diverse range of clients from different
+                        industries. We have covered a journey that has been rewarded by continuous learning, innovation,
+                        and a commitment to delivering results.
+                        <br><br />
+                        With our services, many businesses have gained the awareness and visibility that they wanted.
+                        Creating strategies according to your business goals is our speciality and working on the
+                        content you provide us with for posting on social media is our expertise. We keep up with the
+                        vision of the business and make sure the targets are achieved.
+                    </p>
+                </div>
+                <!--/column -->
+            </div>
+            <!--/.row -->
+        </div>
+        <!-- /.container -->
+    </section>
+    <section class="wrapper bg-primary new">
+        <div class="container pt-8 pt-md-14">
+            <!--/.row -->
+            <div class="row gx-lg-8 gx-xl-12 gy-6 gy-md-0 text-center">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card">
+                        <img src="http://localhost:17124/Website/assets/img/icons/lineal/megaphone.svg"
+                             class="svg-inject icon-svg icon-svg-md text-blue mb-3" alt="">
+                        <h4>Expertise</h4>
+                        <p class="mb-2" ; style="text-align: justify;">
+                            We have an experience team of highly skilled
+                            marketers, designers, and strategists who aim to bring a wealth of knowledge and experience
+                            to all the projects and achieve the targets on time.
+                        </p>
+                    </div>
+                </div>
+                <!--/column -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card">
+                        <img src="http://localhost:17124/Website/assets/img/icons/lineal/target.svg"
+                             class="svg-inject icon-svg icon-svg-md text-green mb-3" alt="">
+                        <h4>Custom Solutions</h4>
+                        <p class="mb-2" ; style="text-align: justify;">
+                            One size does not fit all. Thus, we tailor our
+                            solutions for brand-building according to the your specific goals and needs. This is to
+                            ensure that your brand stands out in your industry.
+                        </p>
+                    </div>
+                </div>
+                <!--/column -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card">
+                        <img src="http://localhost:17124/Website/assets/img/icons/lineal/settings-3.svg"
+                             class="svg-inject icon-svg icon-svg-md text-yellow mb-3" alt="">
+                        <h4>Creativity</h4>
+                        <p class="mb-2" ; style="text-align: justify;">
+                            Our team thrives on creativity and innovation. We
+                            are best known for our out of the box thinking and approaches and creating unique brand
+                            experiences to attract the target audience.
+                        </p>
+                    </div>
+                </div>
+                <!--/column -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card">
+                        <img src="http://localhost:17124/Website/assets/img/icons/lineal/bar-chart.svg"
+                             class="svg-inject icon-svg icon-svg-md text-orange mb-3" alt="">
+                        <h4>Client-Centric Approach</h4>
+                        <p class="mb-2" ; style="text-align: justify;">
+                            Our client's satisfaction is at the top of our
+                            priority list. Our experts work closely with you to learn about your ideas, so that our
+                            brand-building solutions align with your vision.
+                        </p>
+                    </div>
+                </div>
+                <!--/column -->
+            </div>
+        </div>
+    </section>
+    <!-- /section -->
+    <section class="wrapper bg-gray">
+        <div class="container py-14 py-md-16">
+            <div class="row gx-lg-8 gx-xl-12 gy-10 mb-14 mb-md-16 align-items-center">
+                <div class="col-lg-7">
+                    <figure>
+                        <img class="w-auto" src="http://localhost:17124/Website/assets/img/about-us/how-it-works.png"
+                             srcset="http://localhost:17124/Website/assets/img/about-us/how-it-works.png" alt="how-it-works">
+                    </figure>
+                </div>
+                <!--/column -->
+                <div class="col-lg-5">
+                    <h2 class="fs-15 text-uppercase text-line text-primary mb-3">How It Works?</h2>
+                    <h3 class="display-5 mb-7 pe-xxl-5">Everything you need on creating a business to brand</h3>
+                    <div class="d-flex flex-row mb-4">
+                        <div>
+                            <img src="http://localhost:17124/Website/assets/img/icons/lineal/light-bulb.svg"
+                                 class="svg-inject icon-svg icon-svg-sm text-blue me-4" alt="">
+                        </div>
+                        <div>
+                            <h4 class="mb-1">Define Your Brand's Identity</h4>
+                            <p class="lead fs-lg mb-1">
+                                We understand your brand's essence, competition, and target
+                                audience
+                            </p>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-row mb-4">
+                        <div>
+                            <img src="http://localhost:17124/Website/assets/img/icons/lineal/pie-chart-2.svg"
+                                 class="svg-inject icon-svg icon-svg-sm text-green me-4" alt="">
+                        </div>
+                        <div>
+                            <h4 class="mb-1">Creation of Brand's Strategy</h4>
+                            <p class="lead fs-lg mb-1">
+                                With your data, we develop a plan for messaging and desgin
+                                consistency
+                            </p>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-row">
+                        <div>
+                            <img src="http://localhost:17124/Website/assets/img/icons/lineal/design.svg"
+                                 class="svg-inject icon-svg icon-svg-sm text-yellow me-4" alt="">
+                        </div>
+                        <div>
+                            <h4 class="mb-1">Execution and Management</h4>
+                            <p class="lead fs-lg mb-0">
+                                Our team impelements the strategy and maintain your brand's
+                                reputation
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!--/column -->
+            </div>
+            <!--/.row -->
+            <div class="row gx-lg-8 gx-xl-12 gy-10 align-items-center">
+                <div class="col-lg-7 order-lg-2">
+                    <figure>
+                        <img class="w-auto" src="http://localhost:17124/Website/assets/img/about-us/why-choose-us.png"
+                             srcset="http://localhost:17124/Website/assets/img/about-us/why-choose-us.png" alt="why-choose-us">
+                    </figure>
+                </div>
+                <!--/column -->
+                <div class="col-lg-5">
+                    <h2 class="fs-15 text-uppercase text-line text-primary mb-3">Why Choose Us?</h2>
+                    <h3 class="display-5 mb-7">A few reasons why our valued customers choose us</h3>
+                    <div class="accordion accordion-wrapper" id="accordionExample">
+                        <div class="card plain accordion-item">
+                            <div class="card-header" id="headingTwo">
+                                <button class="collapsed" data-bs-toggle="collapse" data-bs-target="#collapseTwo"
+                                        aria-expanded="false" aria-controls="collapseTwo">
+                                    Proven Expertise
+                                </button>
+                            </div>
+                            <!--/.card-header -->
+                            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="collapseOne"
+                                 data-bs-parent="#accordionExample">
+                                <div class="card-body">
+                                    <p class="lead fs-lg">
+                                        Our team of experts excel in buiilding a brand with a track
+                                        record of success
+                                    </p>
+                                </div>
+                                <!--/.card-body -->
+                            </div>
+                            <!--/.accordion-collapse -->
+                        </div>
+                        <!--/.accordion-item -->
+                        <div class="card plain accordion-item">
+                            <div class="card-header" id="headingTwo">
+                                <button class="collapsed" data-bs-toggle="collapse" data-bs-target="#collapseTwo"
+                                        aria-expanded="false" aria-controls="collapseTwo">
+                                    Top-Notch Support
+                                </button>
+                            </div>
+                            <!--/.card-header -->
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                                 data-bs-parent="#accordionExample">
+                                <div class="card-body">
+                                    <p class="lead fs-lg">
+                                        For any query, we have a dedicated team of professional who
+                                        are always available to help our clients
+                                    </p>
+                                </div>
+                                <!--/.card-body -->
+                            </div>
+                            <!--/.accordion-collapse -->
+                        </div>
+                        <!--/.accordion-item -->
+                        <div class="card plain accordion-item">
+                            <div class="card-header" id="headingThree">
+                                <button class="collapsed" data-bs-toggle="collapse" data-bs-target="#collapseThree"
+                                        aria-expanded="false" aria-controls="collapseThree">
+                                    Creative Brilliance
+                                </button>
+                            </div>
+                            <!--/.card-header -->
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                                 data-bs-parent="#accordionExample">
+                                <div class="card-body">
+                                    <p class="lead fs-lg">
+                                        We have an innovative approach to create memorable and
+                                        impactful identities of brands
+                                    </p>
+                                </div>
+                                <!--/.card-body -->
+                            </div>
+                            <!--/.accordion-collapse -->
+                        </div>
+                        <!--/.accordion-item -->
+                    </div>
+                    <!--/.accordion -->
+                </div>
+                <!--/column -->
+            </div>
+            <!--/.row -->
+        </div>
+        <!-- /.container -->
+    </section>
+    <!-- /section -->
+    <section class="wrapper bg-light">
+        <div class="container py-14 py-md-16">
+            <div class="row gx-lg-8 gx-xl-12 gy-10 align-items-center">
+                <div class="col-lg-4">
+                    <h2 class="fs-15 text-uppercase text-line text-primary text-center mb-3">Meet the Team</h2>
+                    <h3 class="display-5 mb-5">Save your time and money by choosing our professional team</h3>
+                    <p class="lead fs-lg" style="text-align: justify;">
+                        Keep in touch with our professionals to stay
+                        confident about everything and check the progress of your brand. Stay informed and make the
+                        decisions accordingly.
+                    </p>
+                    <a href="#" class="btn btn-primary rounded-pill mt-3">See All Members</a>
+                </div>
+                <!--/column -->
+                <div class="col-lg-8">
+                    <div class="swiper-container text-center mb-6" data-margin="30" data-dots="true" data-items-xl="3"
+                         data-items-md="2" data-items-xs="1">
+                        <div class="swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img class="rounded-circle w-20 mx-auto mb-4"
+                                         src="http://localhost:17124/Website/assets/img/avatars/t1.jpg"
+                                         srcset="http://localhost:17124/Website/assets/img/avatars/t1.jpg 2x" alt="">
+                                    <h4 class="mb-1">Cory Zamora</h4>
+                                    <div class="meta mb-2">Marketing Specialist</div>
+                                    <nav class="nav social justify-content-center text-center mb-0">
+                                        <a href="#"><i class="uil uil-twitter"></i></a>
+                                        <a href="#"><i class="uil uil-slack"></i></a>
+                                        <a href="#"><i class="uil uil-linkedin"></i></a>
+                                    </nav>
+                                    <!-- /.social -->
+                                </div>
+                                <!--/.swiper-slide -->
+                                <div class="swiper-slide">
+                                    <img class="rounded-circle w-20 mx-auto mb-4"
+                                         src="http://localhost:17124/Website/assets/img/avatars/t2.jpg"
+                                         srcset="http://localhost:17124/Website/assets/img/avatars/t2@2x.jpg 2x" alt="">
+                                    <h4 class="mb-1">Coriss Ambady</h4>
+                                    <div class="meta mb-2">Financial Analyst</div>
+                                    <nav class="nav social justify-content-center text-center mb-0">
+                                        <a href="#"><i class="uil uil-youtube"></i></a>
+                                        <a href="#"><i class="uil uil-facebook-f"></i></a>
+                                        <a href="#"><i class="uil uil-dribbble"></i></a>
+                                    </nav>
+                                    <!-- /.social -->
+                                </div>
+                                <!--/.swiper-slide -->
+                                <div class="swiper-slide">
+                                    <img class="rounded-circle w-20 mx-auto mb-4"
+                                         src="http://localhost:17124/Website/assets/img/avatars/t3.jpg"
+                                         srcset="http://localhost:17124/Website/assets/img/avatars/t3@2x.jpg 2x" alt="">
+                                    <h4 class="mb-1">Nikolas Brooten</h4>
+                                    <div class="meta mb-2">Sales Manager</div>
+                                    <nav class="nav social justify-content-center text-center mb-0">
+                                        <a href="#"><i class="uil uil-linkedin"></i></a>
+                                        <a href="#"><i class="uil uil-tumblr-square"></i></a>
+                                        <a href="#"><i class="uil uil-facebook-f"></i></a>
+                                    </nav>
+                                    <!-- /.social -->
+                                </div>
+                                <!--/.swiper-slide -->
+                                <div class="swiper-slide">
+                                    <img class="rounded-circle w-20 mx-auto mb-4"
+                                         src="http://localhost:17124/Website/assets/img/avatars/t4.jpg"
+                                         srcset="http://localhost:17124/Website/assets/img/avatars/t4@2x.jpg 2x" alt="">
+                                    <h4 class="mb-1">Jackie Sanders</h4>
+                                    <div class="meta mb-2">Investment Planner</div>
+                                    <nav class="nav social justify-content-center text-center mb-0">
+                                        <a href="#"><i class="uil uil-twitter"></i></a>
+                                        <a href="#"><i class="uil uil-facebook-f"></i></a>
+                                        <a href="#"><i class="uil uil-dribbble"></i></a>
+                                    </nav>
+                                    <!-- /.social -->
+                                </div>
+                                <!--/.swiper-slide -->
+                                <div class="swiper-slide">
+                                    <img class="rounded-circle w-20 mx-auto mb-4"
+                                         src="http://localhost:17124/Website/assets/img/avatars/t5.jpg"
+                                         srcset="http://localhost:17124/Website/assets/img/avatars/t5@2x.jpg 2x" alt="">
+                                    <h4 class="mb-1">Tina Geller</h4>
+                                    <div class="meta mb-2">Assistant Buyer</div>
+                                    <nav class="nav social justify-content-center text-center mb-0">
+                                        <a href="#"><i class="uil uil-facebook-f"></i></a>
+                                        <a href="#"><i class="uil uil-slack"></i></a>
+                                        <a href="#"><i class="uil uil-dribbble"></i></a>
+                                    </nav>
+                                    <!-- /.social -->
+                                </div>
+                                <!--/.swiper-slide -->
+                            </div>
+                            <!--/.swiper-wrapper -->
+                        </div>
+                        <!-- /.swiper -->
+                    </div>
+                    <!-- /.swiper-container -->
+                </div>
+                <!--/column -->
+            </div>
+            <!--/.row -->
+        </div>
+        <!-- /.container -->
+    </section>
+    <!-- /section -->
+    <section class="wrapper bg-gray">
+        <div class="container py-14 py-md-16">
+            <div class="row gx-lg-8 gx-xl-12 gy-6 mb-15 align-items-center">
+                <div class="col-lg-7 order-lg-2">
+                    <figure>
+                        <img class="w-auto" src="http://localhost:17124/Website/assets/img/about-us/review.png"
+                             srcset="http://localhost:17124/Website/assets/img/about-us/review.png" alt="review">
+                    </figure>
+                </div>
+                <!--/column -->
+                <div class="col-lg-5 mt-lg-12">
+                    <div class="swiper-container dots-closer mb-6" data-margin="30" data-dots="true">
+                        <div class="swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <blockquote class="icon icon-top fs-lg text-center">
+                                        <p class="lead fs-lg">
+                                            “PulsePromote has helped me build my brand from scratch.
+                                            Their team worked closely with my business plan and the strategy they
+                                            created was perfect. I could see instant results and now my brand is getting
+                                            popular by the day. Thanks to the team for their efforts.”
+                                        </p>
+                                        <div class="blockquote-details justify-content-center text-center">
+                                            <div class="info ps-0">
+                                                <h5 class="mb-1">Caroline Forbes</h5>
+                                                <p class="mb-0">CEO, BrandCloth</p>
+                                            </div>
+                                        </div>
+                                    </blockquote>
+                                </div>
+                                <!--/.swiper-slide -->
+                                <div class="swiper-slide">
+                                    <blockquote class="icon icon-top fs-lg text-center">
+                                        <p>
+                                            “I would like to thank the professionals of PulsePromote who were always
+                                            there to answer all the queries that I had. Being new to the industry was
+                                            not making it easier but with their guidance and patience, my business is
+                                            boosting sales now.”
+                                        </p>
+                                        <div class="blockquote-details justify-content-center text-center">
+                                            <div class="info ps-0">
+                                                <h5 class="mb-1">Mathew Donovan</h5>
+                                                <p class="mb-0">Founder, HairSprays</p>
+                                            </div>
+                                        </div>
+                                    </blockquote>
+                                </div>
+                                <!--/.swiper-slide -->
+                                <div class="swiper-slide">
+                                    <blockquote class="icon icon-top fs-lg text-center">
+                                        <p>
+                                            “When I first started my business, it was booming but due to COVID, my
+                                            business lost its shine. But with PulsePromote, they brought it back up and
+                                            made my business gain more followers than I did before. They revived it and
+                                            now I have more visibility.”
+                                        </p>
+                                        <p>
+                                            “When I first started my business, it was booming but due to COVID, my
+                                            business lost its shine. But with PulsePromote, they brought it back up and
+                                            made my business gain more followers than I did before. They revived it and
+                                            now I have more visibility.”
+                                        </p>
+                                        <div class="blockquote-details justify-content-center text-center">
+                                            <div class="info ps-0">
+                                                <h5 class="mb-1">Nikolas Brooten</h5>
+                                                <p class="mb-0">Sales Manager, SkinCare</p>
+                                            </div>
+                                        </div>
+                                    </blockquote>
+                                </div>
+                                <!--/.swiper-slide -->
+                            </div>
+                            <!--/.swiper-wrapper -->
+                        </div>
+                        <!-- /.swiper -->
+                    </div>
+                    <!-- /.swiper-container -->
+                </div>
+                <!--/column -->
+            </div>
+            <!--/.row -->
+            <div class="px-lg-5">
+                <div class="row gx-0 gx-md-8 gx-xl-12 gy-8 align-items-center">
+                    <div class="col-4 col-md-2">
+                        <figure class="px-5 px-md-0 px-lg-2 px-xl-3 px-xxl-4">
+                            <img src="http://localhost:17124/Website/assets/img/brands/c1.png" alt="">
+                        </figure>
+                    </div>
+                    <!--/column -->
+                    <div class="col-4 col-md-2">
+                        <figure class="px-5 px-md-0 px-lg-2 px-xl-3 px-xxl-4">
+                            <img src="http://localhost:17124/Website/assets/img/brands/c2.png" alt="">
+                        </figure>
+                    </div>
+                    <!--/column -->
+                    <div class="col-4 col-md-2">
+                        <figure class="px-5 px-md-0 px-lg-2 px-xl-3 px-xxl-4">
+                            <img src="http://localhost:17124/Website/assets/img/brands/c3.png" alt="">
+                        </figure>
+                    </div>
+                    <!--/column -->
+                    <div class="col-4 col-md-2">
+                        <figure class="px-5 px-md-0 px-lg-2 px-xl-3 px-xxl-4">
+                            <img src="http://localhost:17124/Website/assets/img/brands/c4.png" alt="">
+                        </figure>
+                    </div>
+                    <!--/column -->
+                    <div class="col-4 col-md-2">
+                        <figure class="px-5 px-md-0 px-lg-2 px-xl-3 px-xxl-4">
+                            <img src="http://localhost:17124/Website/assets/img/brands/c5.png" alt="">
+                        </figure>
+                    </div>
+                    <!--/column -->
+                    <div class="col-4 col-md-2">
+                        <figure class="px-5 px-md-0 px-lg-2 px-xl-3 px-xxl-4">
+                            <img src="http://localhost:17124/Website/assets/img/brands/c6.png" alt="">
+                        </figure>
+                    </div>
+                    <!--/column -->
+                </div>
+                <!--/.row -->
+            </div>
+            <!-- /div -->
+        </div>
+        <!-- /.container -->
+    </section>
+    <!-- /section -->
+    <section class="wrapper bg-light">
+        <div class="container py-14 py-md-16">
+            <div class="row gx-lg-8 gx-xl-12 gy-10 align-items-center">
+                <div class="col-lg-7">
+                    <figure>
+                        <img class="w-auto" src="https://i.ibb.co/qWPzVC7/get-in-touch.png"
+                             srcset="https://i.ibb.co/qWPzVC7/get-in-touch.png" alt="get-in-touch">
+                    </figure>
+                </div>
+                <!--/column -->
+                <div class="col-lg-5">
+                    <h2 class="fs-15 text-uppercase text-line text-primary text-center mb-3">Get In Touch</h2>
+                    <h3 class="display-5 mb-7">Got any questions? Don't hesitate to get in touch</h3>
+                    <div class="d-flex flex-row">
+                        <div>
+                            <div class="icon text-primary fs-28 me-4 mt-n1"> <i class="uil uil-phone-volume"></i> </div>
+                        </div>
+                        <div>
+                            <h5 class="mb-1">Phone</h5>
+                            <p><a href="tel:9625392952">9625392952</a></p>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-row">
+                        <div>
+                            <div class="icon text-primary fs-28 me-4 mt-n1"> <i class="uil uil-envelope"></i> </div>
+                        </div>
+                        <div>
+                            <h5 class="mb-1">E-mail</h5>
+                            <p class="mb-0">
+                                <a href="mailto:contact@pulsepromote.world">contact@pulsepromote.world</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!--/column -->
+            </div>
+            <!--/.row -->
+        </div>
+        <!-- /.container -->
+    </section>
+
+
+
+    <!--mY dIVISION end-->
+    <!-- /.content-wrapper -->
+    <footer class="bg-light">
+        <div class="container py-13 py-md-4">
+            <div class="row gy-6 gy-lg-0" style="justify-content: center;">
+                <div class="col-md-12 row">
+                    <div class="col-md-2" style="margin: 0 auto 5px auto; display: flex; justify-content: center; ">
+                        <nav class="nav social ">
+                            <a href="https://www.youtube.com/@@PulsePromote" target="_blank">
+                                <i class="uil uil-youtube"></i>
+                            </a>
+                            <a href="https://www.facebook.com/PulsePromote" target="_blank">
+                                <i class="uil uil-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/promote.pulse/" target="_blank">
+                                <i class="uil uil-instagram"></i>
+                            </a>
+                            <a href="https://twitter.com/PulsePromote" target="_blank">
+                                <i class="uil uil-twitter"></i>
+                            </a>
+
+                            <div class="col-md-2" style="margin: 0 auto 5px auto;">
+
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="col-md-12 row">
+                    <div class="col-md-12 col-lg-6" style="align-items: center; margin:0 auto;">
+                        <div class="widget">
+
+                            <ul class="list-unstyled text-reset mb-0"
+                                style="flex-flow: wrap;display: flex;align-items: center;justify-content: space-evenly;">
+                                <li><a href="">About Us</a></li>
+                                <li><a href="">Contact Us</a></li>
+                                <li><a href="">Terms & Conditions</a></li>
+                            </ul>
+                        </div>
+                        <!-- /.widget -->
+                    </div>
+                </div>
+            </div>
+            <!--/.row -->
+        </div>
+        <!-- /.container -->
+    </footer>
+    <footer class="bg-dark  text-inverse">
+        <div class="container-lg py-13 py-md-5">
+            <div class="row gy-6 gy-lg-0" style="
+    justify-content: center;
+    text-align: center;">
+                <div class="col-md-4 col-lg-4">
+                    <div class="widget">
+
+                        <img class="mb-4" src="http://localhost:17124/Website/assets/img/logo.png" alt="">
+                        <p class="mb-4" style="color:#fff;">© 2024 PulsePromote. All rights reserved.</p>
+                    </div>
+                    <!-- /.widget -->
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="progress-wrap">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    <script data-cfasync="false" src="../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <!-- <script src="~/Website/assets/js/plugins.js"></script>
+    <script src="~/Website/assets/js/theme.js"></script> -->
+    <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <!--<script src="pulsepromote-theme-js/theme.js"></script>-->
+    <script src="../js/theme.js"></script>
+    <!--<script src="pulsepromote-theme-js/theme.js"></script>-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"
+            integrity="sha512-uKQ39gEGiyUJl4AI6L+ekBdGKpGw4xJ55+xyJG7YFlJokPNYegn9KwQ3P8A7aFQAUtUsAQHep+d/lrGqrbPIDQ=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@iconscout/unicons@4.0.8/script/monochrome/bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const accordionItems = document.querySelectorAll('.accordion-item');
+
+            // Add click event listener to each accordion header
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.card-header button');
+                const collapse = item.querySelector('.accordion-collapse');
+
+                header.addEventListener('click', function () {
+                    collapse.classList.toggle('show');
+                });
+            });
+        });
+    </script>
+
+    <!-- Your custom JavaScript -->
+    <script>
+        var typing = new Typed(".text", {
+            strings: ["", "Brand Visibility", "Business Presence"],
+            typeSpeed: 100,
+            backSpeed: 40,
+            loop: true,
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburgerButton = document.querySelector('.hamburger');
+            const offcanvasNav = document.querySelector('.offcanvas-nav');
+            const closeButton = document.querySelector('.close-bt.offcanvas-nav-btn');
+
+            hamburgerButton.addEventListener('click', function () {
+                offcanvasNav.classList.toggle('show');
+            });
+
+            closeButton.addEventListener('click', function () {
+                offcanvasNav.classList.remove('show');
+            });
+
+        });
+    </script>
+
+    <!-- <script>
+        $(document).ready(function () {
+            $("#buy-service").click(function () {
+                $("#show-drop").css("display", "block");
+            });
+        });
+    </script> -->
+</body>
+
+</html>

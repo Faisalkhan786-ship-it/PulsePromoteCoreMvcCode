@@ -1,0 +1,181 @@
+﻿@model BussinessLogicLayer.UserModels.TaskModel
+@{
+    ViewData["Title"] = "getinfluiencer";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+<style>
+    .form-group button {
+        margin-top: 10px;
+    }
+
+    .form-group a {
+        margin-bottom: 10px;
+    }
+
+    .form-group .form-control {
+        margin-bottom: 10px;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<form asp-controller="UsaAdmin" asp-action="AproveUserKyc">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="box box-primary">
+                                <div class="panel-body">
+                                    <div class="panel-title">
+                                        <h4>Influiencer list </h4>
+                                    </div>
+
+                                    <div class="form-group" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">                                     
+                                        <button class="btn btn-info"
+                                                style="">
+                                            No of Influiencer : @TempData["Count"]
+                                        </button>
+
+                                    </div>
+
+                                    <div class="panel-body" style="overflow:auto;">
+                                        <table class="table table-bordered table-hover" id="dataTables-example" style="width:100%">
+                                            <thead>
+                                                <tr style="white-space: nowrap; ">
+                                                    <th>S.No.</th>
+                                                    <th scope="col">Name</th>
+                                                    <th scope="col">Email</th>
+                                                    <th scope="col">Phoneno</th>
+                                                    <th scope="col">Audience</th>
+                                                    <th scope="col">Yourinterest</th>
+                                                    <th scope="col">Desccribechannel</th>
+                                                    <th scope="col">CreateDate</th>
+                                                    <th scope="col">Youtubelink</th>
+                                                    <th scope="col">FBlink</th>
+                                                    <th scope="col">Instalink</th>
+                                                    <th scope="col">youtubeSubscriber</th>
+                                                    <th scope="col">FbFollwers</th>
+                                                    <th scope="col">InstaFollowers</th>
+                                                </tr>
+                                            </thead>
+
+
+                                            <tbody>
+                                                @{
+                                                    int a = 1;
+                                                }
+                                                @if (Model.list != null)
+                                                {
+                                                    foreach (var item in Model.list)
+                                                    {
+                                                <tr class="input_noborder" style="white-space: nowrap;">
+                                                    <td align="left">
+                                                        <a href="#">@a</a>
+                                                    </td>
+                                                    <td align="left">
+                                                        @item.Name
+                                                    </td>
+                                                    <td align="left">
+                                                        @item.Email
+                                                    </td>
+                                                    <td align="center">
+                                                        @item.Phoneno
+                                                    </td>
+                                                    <td align="left">
+                                                        @item.Audience
+                                                    </td>
+                                                    <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                        @item.Yourinterest
+                                                    </td>
+
+                                                    <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                        @item.Desccribechannel
+                                                    </td>
+                                                    <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                        @item.CreateDate
+                                                    </td>
+                                                    <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                        <a href="@item.Youtubelink" target="_blank">@item.Youtubelink </a>
+                                                    </td>
+
+                                                    <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                        <a href="@item.FBlink" target="_blank">@item.FBlink </a>                                       
+                                                    </td>
+                                                    <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                        <a href="@item.Instalink" target="_blank">@item.Instalink </a>                                                 
+                                                    </td>
+                                                    <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                        @item.youtubeSubscriber
+                                                    </td>
+                                                    <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                        @item.FbFollwers
+                                                    </td>
+                                                    <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                        @item.InstaFollowers
+                                                    </td>
+                                                </tr>
+                                                        a = a + 1;
+                                                    }
+                                                }
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+<script>
+    function fnDeleteTask(userid) {
+        var Confirmation = confirm("Are you sure Delete this record");
+        if (Confirmation) {
+            alert("Are you sure Delete this User Records");
+            window.location.href = "/UsaAdmin/DeletekycApprove?userid=" + userid + "";
+        }
+    }
+</script>
+
+
+<script>
+    function fnEditTask(userid) {
+        window.location.href = "/UsaAdmin/EditKyc?Id=" + userid + "";
+    }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,327 @@
+﻿@model Sln_HypeDapp.Controllers.Member.EditProfileModel
+@{
+    ViewData["Title"] = "Editprofile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+
+    .drop_box {
+        margin: 10px 0;
+        padding: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        border: 3px dotted #a3a3a3;
+        border-radius: 5px;
+    }
+
+        .drop_box h4 {
+            font-size: 16px;
+            font-weight: 400;
+            color: #2e2e2e;
+        }
+
+        .drop_box p {
+            margin-top: 10px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: #a3a3a3;
+        }
+
+    .btn {
+        text-decoration: none;
+        background-color: #005af0;
+        color: #ffffff;
+        padding: 10px 20px;
+        border: none;
+        outline: none;
+        transition: 0.3s;
+    }
+
+        .btn:hover {
+            text-decoration: none;
+            background-color: #ffffff;
+            color: #005af0;
+            padding: 10px 20px;
+            border: none;
+            outline: 1px solid #010101;
+        }
+
+    .form input {
+        margin: 10px 0;
+        width: 100%;
+        background-color: #e2e2e2;
+        border: none;
+        outline: none;
+        padding: 12px 20px;
+        border-radius: 4px;
+    }
+</style>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+<link href="~/user-panel/assets/css/css-js/style.css" rel="stylesheet" />
+
+<div id="myModal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog modal-confirm  text-center">
+        <div class="modal-content">
+            <div class="modal-header" style="justify-content: center;">
+                <div class="icon-box" style="height: 100%; width: 100px;">
+                    <img alt="logo" src="~/user-panel/images/icon.png" style="width: 100%;">
+                </div>
+            </div>
+            <div>
+                <div class="layout-spacing">
+                    <div class="widget widget-activity-three" style="padding: 0 10px; margin-top: 20px;">
+                        <div class="widget-heading">
+                            <label id="lblmessageInfo" style=" font-size: 20px; color: #3131bb;" class="text-center"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button style="margin: 0 auto; width: 219px; background-color: #1b55e2;"
+                        class="btn btn-info btn-block" data-dismiss="modal">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (TempData["MessageInfo"] != null)
+{
+    <script>
+    $("#myModal").modal('show');
+    $("#lblmessageInfo").html('@TempData["MessageInfo"]');
+    </script>
+}
+<form enctype="multipart/form-data" asp-controller="Member" asp-action="EditProfile" method="post">
+    <div class="content-page">
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between">
+                    <div class="header-title">
+                        <h4 class="card-title">Edit your profile</h4>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <main class="has-dflex-center">
+                        <section>
+                            <div class="lx-container-70">
+                                <div class="lx-row align-stretch">
+                                    <div class="lx-column column-user-pic" style="display: grid;">
+                                        <div class="profile-pic bs-md">
+                                            <h1 class="pic-label">Profile picture</h1>
+                                            <div class="pic bs-md">
+                                                <img src="~/UserImages/@Model.Image" id="output_CompReg" width="4024" height="6048">
+                                            </div>
+
+                                        </div>
+                                        <div class="lx-column">
+                                            <div style="display: flex;align-items: baseline;justify-content: center;">
+                                                <div class="custom-file" style="width:auto;">
+                                                    <input type="file" name="ImageBase64" id="CompImage" class="custom-file-input" onchange="loadFile_CompReg(event)" />
+                                                    <label class="custom-file-label">Choose file</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lx-column">
+                                        <div action="get">
+                                            <div class="fieldset">
+                                                <p class="mb-0">Name</p>
+                                                <div class="input-wrapper">
+                                                    <span class="icon"><i class="fas fa-user"></i></span>
+                                                    <label class="form-control" id="Name" name="Name">@Model.Name</label>
+                                                    <input type="hidden" asp-for="Id" id="Id" name="Id" value="@Model.Id" />
+                                                </div>
+                                            </div>
+                                            <div class="fieldset">
+                                                <p class="mb-0"> Email Id</p>
+                                                <div class="input-wrapper">
+                                                    <span class="icon"><i class="fas fa-mail-bulk"></i></span>
+                                                    <label class="form-control" id="Email" name="Email">@Model.Email</label>
+                                                </div>
+                                                <div id="user-id-helper" class="helper"></div>
+                                            </div>
+                                            <div class="fieldset">
+                                                <p class="mb-0">Mobile No</p>
+                                                <div class="input-wrapper">
+                                                    <span class="icon"><i class="fas fa-sort-numeric-asc"></i></span>
+                                                    <label class="form-control" id="Mobile" name="Mobile">@Model.Mobile</label>
+                                                </div>
+                                                <div id="email-helper" class="helper"></div>
+                                            </div>
+                                            <div class="fieldset">
+                                                <p class="mb-0">Select Country</p>
+                                                <div class="input-wrapper">
+                                                    <span class="icon"><i class="fas fa-location-arrow"></i></span>
+                                                    @Html.DropDownListFor(m => m.CountryId, (IEnumerable<SelectListItem>)ViewBag.CountryList, "Select Country", new { @class = "form-control unicase-form-control text-input", style = "width:100%;" })
+                                                </div>
+                                                <div id="pass-helper" class="helper"></div>
+                                            </div>
+                                            <div class="fieldset">
+                                                <p class="mb-0">Select State</p>
+                                                <div class="input-wrapper">
+                                                    <span class="icon"><i class="fas fa-search-location"></i></span>
+                                                    @Html.DropDownListFor(m => m.StateId, (IEnumerable<SelectListItem>)ViewBag.StateList, "Select State", new { @class = "form-control unicase-form-control text-input", style = "width:100%;" })
+                                                </div>
+                                                <div id="pass-helper" class="helper"></div>
+                                            </div>
+                                            <div class="fieldset">
+                                                <p class="mb-0">Enter City</p>
+                                                <div class="input-wrapper">
+                                                    <span class="icon"><i class="fas fa-city"></i></span>
+                                                    <input type="text" class="form-control" asp-for="City" id="City" name="City" value="@Model.City" placeholder="Enter Your City" data-msg="Please enter City." data-error-class="u-has-error" data-success-class="u-has-success">
+                                                </div>
+                                                <div id="pass-helper" class="helper"></div>
+                                            </div>
+                                            <div class="fieldset">
+                                                <p class="mb-0">Enter Address</p>
+                                                <div class="input-wrapper">
+                                                    <textarea class="form-control"
+                                                              asp-for="Address" id="City" name="Address" value="@Model.Address"
+                                                              placeholder="Enter Your Address" data-msg="Please enter address."
+                                                              rows="2"
+                                                              data-error-class="u-has-error" data-success-class="u-has-success"></textarea>
+                                                </div>
+                                                <div id="pass-helper" class="helper"></div>
+                                            </div>
+                                            <div class="actions">
+                                                <a class="btn btn-primary mt-2 text-white" href="@Url.Action("EditProfile", "Member")"> Refresh </a>
+                                                @if (ViewBag.msg == 1)
+                                                {
+                                                    <button class="btn btn-warning  mt-2" onclick="return fnValidateForm()" type="submit" formmethod="post"
+                                                            asp-action="EditProfile" asp-controller="Member">
+                                                        Save Changes
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <h5 style="color:red">Edit Profile on 1st and 2nd of Every Month</h5>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<script>
+    document.getElementById("proffileUpload").addEventListener("change", myFunction);
+
+    function myFunction() {
+
+        var ext = $('#proffileUpload').val().split('.').pop().toLowerCase();
+
+        if ($.inArray(ext, ['jpg', 'jpeg', 'png']) == -1) {
+            $('#proffileUpload').focus();
+            $("#lblpicExtn").css("display", "block")
+            $("#lblpicSize").css("display", "none")
+        }
+        var fi = document.getElementById('proffileUpload');
+
+        if (fi.files.length > 0) {
+
+            for (var i = 0; i <= fi.files.length - 1; i++) {
+
+                var fsize = fi.files.item(i).size;      // THE SIZE OF THE FILE.
+
+                if (fsize > 2097152) {
+                    $("#lblpicExtn").css("display", "none")
+                    $("#lblpicSize").css("display", "block")
+                }
+            }
+        }
+
+
+
+    }
+</script>
+
+<script>
+    function fnValidateForm() {
+        var catName = $("#CategoryName").val();
+        if (catName == "") {
+            alert("Please Enter CategoryName");
+            return false;
+        }
+
+    }
+</script>
+
+<script>
+    function fnEdit(Id) {
+
+        window.location.href = "/UsaAdmin/CategoryMaster?CategoryId=" + Id + "";
+
+    }
+
+
+</script>
+
+<script>
+    function fndelete(CId) {
+        var r = confirm("Are you sure for delete this category ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/DeleteCategory?CategoryId=' + CId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Category deleted successfully.");
+                $("#catid_" + CId + "").css("display", "none");
+            },
+            error: function () {
+                alert('Some Error To Delete Category.');
+            }
+
+
+        });
+    }
+
+
+
+</script>
+
+<script>
+    var loadFile_CompReg = function (event) {
+        var image = document.getElementById('output_CompReg');
+        image.src = URL.createObjectURL(event.target.files[0]);
+    };
+    const dropArea = document.querySelector(".drop_box"),
+        button = dropArea.querySelector("button"),
+        dragText = dropArea.querySelector("header"),
+        input = dropArea.querySelector("input");
+    let file;
+    var filename;
+
+    button.onclick = () => {
+        input.click();
+    };
+    input.addEventListener("change", function (e) {
+        var fileName = e.target.files[0].name;
+        let filedata = `<form action="" method="post">
+                                                                                                                                <div class="form">
+                                                                                                                                <h4>${fileName}</h4>
+                                                                                                                                <input type="email" placeholder="Enter email upload file">
+                                                                                                                                <button class="btn">Upload</button>
+                                                                                                                                </div>
+                                                                                                                                </form>`;
+        dropArea.innerHTML = filedata;
+    });
+</script>

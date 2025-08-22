@@ -1,0 +1,248 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "UserContactDetails";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<style>
+    .form-group button {
+        margin-top: 10px;
+    }
+
+
+    .form-group .form-control {
+        margin-bottom: 10px;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<form asp-controller="UsaAdmin" asp-action="UserContactDetails">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="box box-primary">
+                                <div class="panel-body">
+                                    <div class="panel-title">
+                                        <h4>User Services Enquiry</h4>
+                                    </div>
+                                    <div class="form-group" style="display:flex; gap:15px;">
+                                        <button class="btn btn-info">
+                                            All User Contact List : @TempData["Count"]
+                                        </button>
+                                        <button class="btn btn-success">
+                                            User Pending List : @TempData["pending"]
+                                        </button>
+                                        <button class="btn btn-warning">
+                                            User Completed List : @TempData["Completed"]
+                                        </button>
+                                        <a class="btn btn-default" style="margin-left:10px; margin-top:10px" href="@Url.Action("ExporttoexcelTaskservicedetails","UsaAdmin")">Export to Excel</a>
+                                        <a class="btn btn-danger" style="margin-left:10px; margin-top:10px" href="@Url.Action("UserEnquiry","UsaAdmin")">Refresh</a>
+                                    </div>
+
+                                    <div class="panel-body" style="overflow:auto;">
+                                        <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%;">
+                                            <thead>
+                                                <tr style="white-space: nowrap; ">
+                                                    <th>S.No.</th>
+                                                    <th scope="col">Status</th>
+                                                    <th scope="col">User Contact</th>
+                                                    <th scope="col">Name</th>
+                                                    <th scope="col">Mobile_No</th>
+                                                    <th scope="col">Email_Id</th>
+                                                    <th scope="col">Address</th>
+                                                    <th scope="col">URL1</th>
+                                                    <th scope="col">URL2</th>
+                                                    <th scope="col">Service</th>
+                                                    <th scope="col">Service_Type</th>
+                                                    <th scope="col">Quantity</th>
+                                                    <th scope="col">Price</th>
+                                                    <th scope="col">Total_Amount</th>
+                                                    <th scope="col">Create_Date</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    int a = 1;
+                                                }
+                                                @if (Model.list != null)
+                                                {
+                                                    foreach (var item in Model.list)
+                                                    {
+                                                        <tr class="input_noborder" style="white-space: nowrap;">
+                                                            <td align="left">
+                                                                <a href="#">@a</a>
+                                                            </td>
+                                                            @*user payment status delete , pending successfull*@
+                                                            @if (item.Status == "0")
+                                                            {
+                                                                <td style="text-align:center">
+                                                                    <button disabled style="margin-left: 13px;" type="button" class="btn btn-info">Pen payment</button>
+                                                                </td>
+                                                            }
+                                                            @if (item.Status == "1")
+                                                            {
+                                                                <td style="text-align:center">
+                                                                    <button disabled style="margin-left: 13px;" type="button" class="btn btn-success">Pay Completed</button>
+                                                                </td>
+                                                            }
+
+
+                                                            @if (item.Status == "2")
+                                                            {
+                                                                <td style="text-align:center">
+                                                                    <button disabled style="margin-left: 13px;" type="button" class="btn btn-danger">Delete Record</button>
+                                                                </td>
+                                                            }
+
+                                                            @*user Contact*@
+                                                            @if (item.pendingstatus == "0" || item.pendingstatus == "2")
+                                                            {
+                                                                <td style="text-align:center">
+                                                                    <button style="margin-left: 13px;" type="button" id="catid_@item.Id" onclick="fnApproved(@item.Id)" class="btn btn-danger">Pending</button>
+                                                                </td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td style="text-align:center">
+                                                                    <button style="margin-left: 13px;" type="button" disabled class="btn btn-info">Aproved</button>
+                                                                </td>
+                                                            }
+
+                                                            <td align="left">
+                                                                @item.Name
+                                                            </td>
+                                                            <td align="center">
+                                                                @item.MobileNo
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.Emailid
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.Address
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.URL1
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.URL2
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.Service
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.ServiceType
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.Quantity
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.Price
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.TotalAmount
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.CreateDate
+                                                            </td>
+                                                        </tr>
+                                                        a = a + 1;
+                                                    }
+                                                }
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+
+<script>
+    function fnApproved(SId) {
+        var r = confirm("Are you sure for Approved this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/TaskByApprovedContact?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Approve Record successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'UserContactDetails'
+            },
+            error: function () {
+                alert('Some Error To Approved Task.');
+            }
+        });
+    }
+</script>
+
+@*//delete*@
+<script>
+    function fnDelete(SId) {
+        var r = confirm("Are you sure for Delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/TaskByDeleteUsersContact?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Delete Record successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'UserContactDetails'
+            },
+            error: function () {
+                alert('Some Error To Delete Task.');
+            }
+        });
+    }
+</script>
+
+<script>
+    function fnApproved(SId) {
+        var r = confirm("Are you sure for Approved this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/TaskByApprovedbuyuserdetails?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Approve Record successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'UserEnquiry'
+            },
+            error: function () {
+                alert('Some Error To Approved Task.');
+            }
+        });
+    }
+</script>

@@ -1,0 +1,422 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <meta name="keywords" content="Coupon, eCommerce">
+    <meta name="robots" content="all">
+    <title>pulsepromote </title>
+    <link rel="icon" type="image/png" href="/user-panel/assets/images/logo-blk.png" />
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Barlow:200,300,300i,400,400i,500,500i,600,700,800" rel="stylesheet">
+    <link href='http://fonts.googleapis.com/css?family=Roboto:300,400,500,700' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,400italic,600,600italic,700,700italic,800' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+
+    <!-- Fontawesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/assets/css/font-awesome.css">
+
+    <!-- Bootstrap Core CSS -->
+    <link rel="stylesheet" href="~/assets/css/bootstrap.min.css">
+
+    <!-- Customizable CSS -->
+    <link rel="stylesheet" href="~/assets/css/animated-coupon.css" />
+    <link rel="stylesheet" href="~/assets/css/main.css">
+    <link rel="stylesheet" href="~/assets/css/blue.css">
+    <link rel="stylesheet" href="~/assets/css/owl.carousel.css">
+    <link rel="stylesheet" href="~/assets/css/owl.transitions.css">
+    <link rel="stylesheet" href="~/assets/css/animate.min.html">
+    <link rel="stylesheet" href="~/assets/css/rateit.css">
+    <link rel="stylesheet" href="~/assets/css/bootstrap-select.min.css">
+</head>
+<body class="cnt-home">
+
+    <form id="form1" runat="server">
+
+        <header class="header-style-1">
+
+            <div class="top-bar animate-dropdown">
+                <div class="container">
+
+                    <div class="header-top-inner">
+
+                        <div class="cnt-account">
+                            <ul class="list-unstyled">
+                                <li><a href="@Url.Action("signin", "Home")"><i class="icon fa fa-user"></i>Login</a></li>
+                                <li><a href="@Url.Action("signup", "Home")"><i class="icon fa fa-heart"></i>Register</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="cnt-block">
+                            <ul class="list-unstyled list-inline">
+
+                                <li><a href="javascript:void()" class="text-white"><i class="icon fa fa-envelope"></i>&nbsp;www.pulsepromote.world</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="clearfix"></div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="main-header">
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-xs-12 col-lg-2 col-sm-12 col-md-3 logo-holder">
+                            <div class="logo">
+                                <a href="@Url.Action("Index", "Home")">
+                                    <img src="~/assets/images/logo.png" alt="logo">
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-5 col-md-4 col-sm-5 col-xs-12 top-search-holder">
+                            <div class="search-area">
+                                <div class="form">
+                                    <div class="control-group">
+                                        <input class="search-field" placeholder="Search here..." />
+                                        <a class="search-button" href="#"></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-5 col-md-5 col-sm-12 col-xs-12 navmenu">
+
+                            <div class="yamm navbar navbar-default" role="navigation">
+
+                                <div class="navbar-header">
+                                    <button data-target="#mc-horizontal-menu-collapse" data-toggle="collapse" class="navbar-toggle collapsed" type="button">
+                                        <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+                                    </button>
+                                </div>
+
+                                <div class="nav-bg-class">
+                                    <div class="navbar-collapse collapse" id="mc-horizontal-menu-collapse">
+                                        <div class="nav-outer">
+                                            <ul class="nav navbar-nav">
+                                                <li class="dropdown">
+                                                    <a href="#" class="dropdown-toggle" data-hover="dropdown" data-toggle="dropdown">Stores</a>
+                                                    <ul class="dropdown-menu pages">
+                                                        <li>
+                                                            <div class="yamm-content">
+                                                                <div class="row">
+                                                                    <div class="col-xs-12 col-menu">
+                                                                        <ul class="links">
+                                                                            <li><a href="https://www.wonderretails.com/" target="_blank">Wonder Retails</a></li>
+                                                                            <li><a href="https://www.rivorewards.com/" target="_blank">Rivo Rewards</a></li>
+                                                                            <li><a href="https://www.teazerfoods.com/" target="_blank">Teazer Foods</a></li>
+                                                                            <li><a href="https://www.cinestores.com/" target="_blank">Cine Stores</a></li>
+                                                                            <li><a href="https://travaza.in/LoginPage" target="_blank">Travaza</a></li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li><a href="@Url.Action("about", "Home")">About</a></li>
+                                                <li><a href="@Url.Action("Coupons", "Home")">Coupons</a></li>
+                                                <li><a href="@Url.Action("contact", "Home")">Contact</a></li>
+                                            </ul>
+                                            <div class="clearfix"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="top-cart-row">
+
+                                <div class="dropdown dropdown-cart">
+                                    <a href="#" class="dropdown-toggle lnk-cart" data-toggle="dropdown">
+                                        <div class="items-cart-inner">
+                                            <div class="basket"><i class="glyphicon glyphicon-shopping-cart"></i></div>
+
+                                            <div class="total-price-basket"><span class="lbl">My Cart</span>  </div>
+                                        </div>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li>
+
+
+
+                                            <div class="clearfix"></div>
+                                            <hr>
+                                            <div class="clearfix cart-total">
+                                                <div class="pull-right"><span class="text">Sub Total :</span><span class="price">00.00</span> </div>
+                                                <div class="clearfix"></div>
+                                                <a href="https://www.wonderretails.com/members/index.php?mod=carts" target="_blank" class="btn btn-upper btn-primary btn-block m-t-20">View Cart</a>
+                                                <a href="https://www.wonderretails.com/" target="_blank" class="btn btn-upper btn-primary btn-block m-t-20 btn-check">Checkout</a>
+                                            </div>
+
+                                        </li>
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <div class="body-content outer-top-ts" id="top-banner-and-menu">
+
+
+            @RenderBody();
+
+            <footer id="footer" class="footer color-bg">
+                <div class="footer-bottom">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                                <div class="module-heading">
+                                    <h4 class="module-title">Help and Support</h4>
+                                </div>
+
+                                <div class="module-body">
+                                    <ul class='list-unstyled'>
+                                        <li class="first"><a href="#" title="Contact us">Term of Use</a></li>
+                                        <li><a href="#" title="About us">Search Terms</a></li>
+                                        <li><a href="#" title="faq">Store Location</a></li>
+                                        <li><a href="#" title="Popular Searches">Orders and Returns</a></li>
+                                        <li class="last"><a href="#" title="Where is my order?">Deliveries</a></li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                                <div class="module-heading">
+                                    <h4 class="module-title">Customer Service</h4>
+                                </div>
+
+                                <div class="module-body">
+                                    <ul class='list-unstyled'>
+                                        <li class="first"><a href="#" title="Contact us">My Account</a></li>
+                                        <li><a href="#" title="About us">Order History</a></li>
+                                        <li><a href="#" title="faq">FAQ</a></li>
+                                        <li><a href="#" title="Popular Searches">Specials</a></li>
+                                        <li class="last"><a href="#" title="Where is my order?">Help Center</a></li>
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                                <div class="module-heading">
+                                    <h4 class="module-title">Corporation</h4>
+                                </div>
+
+                                <div class="module-body">
+                                    <ul class='list-unstyled'>
+                                        <li class="first"><a title="Your Account" href="#">About us</a></li>
+                                        <li><a title="Information" href="#">Customer Service</a></li>
+                                        <li><a title="Addresses" href="#">Company</a></li>
+                                        <li><a title="Addresses" href="#">Investor Relations</a></li>
+                                        <li class="last"><a title="Orders History" href="#">Advanced Search</a></li>
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                            <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                                <div class="module-heading">
+                                    <h4 class="module-title">Why Choose Us</h4>
+                                </div>
+
+                                <div class="module-body">
+                                    <ul class='list-unstyled'>
+                                        <li class="first"><a href="#" title="About us">Shopping Guide</a></li>
+                                        <li><a href="#" title="Blog">Blog</a></li>
+                                        <li><a href="#" title="Company">Company</a></li>
+                                        <li><a href="#" title="Investor Relations">Investor Relations</a></li>
+                                        <li class=" last"><a href="@Url.Action("Contact", "Home")" title="Suppliers">Contact Us</a></li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="copyright-bar">
+                    <div class="container">
+                        <div class="col-xs-12 col-sm-12 no-padding social">
+                            <ul class="link">
+                                <li class="fb"><a target="_blank" rel="nofollow" href="#" title="Facebook"></a></li>
+                                <li class="tw"><a target="_blank" rel="nofollow" href="#" title="Twitter"></a></li>
+                                <li class="googleplus"><a target="_blank" rel="nofollow" href="#" title="GooglePlus"></a></li>
+                                <li class="linkedin"><a target="_blank" rel="nofollow" href="#" title="Linkedin"></a></li>
+                                <li class="youtube"><a target="_blank" rel="nofollow" href="#" title="Youtube"></a></li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 no-padding copyright">&copy; 2024 Pulse Promote. All Rights Reserved. </div>
+
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+
+
+        <section class="modal" style="z-index: 99999;">
+            <div class="" style="background: #ecf0f1; overflow: hidden; border-radius: 5px; padding: 25px;">
+                <div class="lottie-container">
+                    <div id="anim1" class="lottie-glow"></div>
+                </div>
+                <div class="rewards">
+                    <div class="rewards-container">
+                        <div class="card">
+                            <div class="card-content p-0">
+                                <div class="spinningasset coin">
+                                    <div>
+                                        <div></div>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <em></em>
+                                        <em></em>
+                                        <div></div>
+                                    </div>
+                                </div>
+                                <div class="reward-text">
+                                    WON 2
+                                    <br>
+                                    LIMCA TOKEN
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-content p-0">
+                                <div class="spinningasset token">
+                                    <div>
+                                        <div></div>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <i></i>
+                                        <em></em>
+                                        <em></em>
+                                        <div></div>
+                                    </div>
+                                </div>
+
+                                <div class="reward-text">
+                                    1 WEEKLY<br>
+                                    LIMCA TOKENS
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reward-comments">
+                        <h2 class="">Congratulations</h2>
+                        <p class="">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus et ugiat nibh. Nulla facilisi.
+
+                        </p>
+                        <div class="flex-container is-col is-justify-center">
+                            <button id="claim-done" class="button m-y-md">
+                                <span>Claim prize</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="glow glow-1"></div>
+                <div class="glow glow-2"></div>
+            </div>
+        </section>
+
+    </form>
+
+    <script src="~/assets/js/jquery-1.11.1.min.js"></script>
+    <script src="~/assets/js/bootstrap.min.js"></script>
+    <script src="~/assets/js/bootstrap-hover-dropdown.min.js"></script>
+    <script src="~/assets/js/owl.carousel.min.js"></script>
+    <script src="~/assets/js/echo.min.js"></script>
+    <script src="~/assets/js/jquery.easing-1.3.min.js"></script>
+    <script src="~/assets/js/bootstrap-slider.min.js"></script>
+    <script src="~/assets/js/jquery.rateit.min.js"></script>
+    <script src="~/assets/js/lightbox.min.js"></script>
+    <script src="~/assets/js/bootstrap-select.min.js"></script>
+    <script src="~/assets/js/wow.min.js"></script>
+    <script src="~/assets/js/scripts.js"></script>
+    <script src="~/assets/js/countdown.js"></script>
+    <script>
+        var dthen1 = new Date("12/25/17 11:59:00 PM");
+        start = "08/04/15 03:02:11 AM";
+        start_date = Date.parse(start);
+        var dnow1 = new Date(start_date);
+        if (CountStepper > 0)
+            ddiff = new Date((dnow1) - (dthen1));
+        else
+            ddiff = new Date((dthen1) - (dnow1));
+        gsecs1 = Math.floor(ddiff.valueOf() / 1000);
+
+        var iid1 = "countbox_1";
+        CountBack_slider(gsecs1, "countbox_1", 1);
+    </script>
+
+
+
+
+    <!-- partial -->
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.7.3/lottie.min.js'></script>
+    <script>
+        // loads the lottie animation
+
+        var anim1 = lottie.loadAnimation({
+            container: document.getElementById("anim1"),
+            renderer: "svg",
+            loop: false,
+            autoplay: true,
+            path: "https://assets5.lottiefiles.com/private_files/lf30_brfwfvq7.json"
+        });
+
+        // first click: open modal
+
+        $(document).on("click", ".modal_open", function ($e) {
+            $(".modal").addClass("is-in");
+            anim1.goToAndPlay(100);
+        });
+
+        // second click: close modal
+
+        $(document).on("click", "#claim-done", function ($e) {
+            $(".modal").removeClass("is-in");
+        });
+    </script>
+
+</body>
+</html>

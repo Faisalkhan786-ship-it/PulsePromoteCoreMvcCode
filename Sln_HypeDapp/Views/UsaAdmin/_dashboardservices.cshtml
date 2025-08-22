@@ -1,0 +1,540 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+<div class="card card-custom">
+    <div class="panel-body" style="overflow:auto;">
+        <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%;">
+            <thead>
+                @if (ViewBag.packageName == null)
+                {
+
+                    <tr style="white-space: nowrap;">
+                        <th>S.No.</th>
+                        <th>Action</th>
+                        <th>Email</th>
+                        <th>Phone No</th>
+                        <th>Package Name</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                }
+                else if (ViewBag.packageName == "1")
+                {
+                    <tr style="white-space: nowrap;">
+                        <th>S.No.</th>
+                        <th>Action</th>
+                        <th>Email</th>
+                        <th>Phone No</th>
+                        <th>Package Name</th>
+                        <th>Views</th>
+                        <th>Likes</th>
+                        <th>Shares</th>
+                        <th>Comments</th>
+                        <th>Subscriber</th>
+                        <th>Watch Time</th>
+                        <th>URL1</th>
+                        <th>URL2</th>
+                        <th>URL3</th>
+                        <th>Date</th>
+                        <th>Total Amount</th>
+                        <th>GST</th>
+                        <th>Discount</th>
+                        <th>Total with GST</th>
+                        <th>Discussion</th>
+                        <th>Action</th>
+                    </tr>
+                }
+                else if (ViewBag.packageName == "2")
+                {
+                    <tr style="white-space: nowrap;">
+                        <th>S.No.</th>
+                        <th>Action</th>
+                        <th>Email</th>
+                        <th>Phone No</th>
+                        <th>Package Name</th>
+                        <th>Page Followers</th>
+                        <th>Page Likes</th>
+                        <th>Post Likes</th>
+                        <th>Comments</th>
+                        <th>Shares</th>
+                        <th>URL1</th>
+                        <th>URL2</th>
+                        <th>URL3</th>
+                        <th>Date</th>
+                        <th>Total Amount</th>
+                        <th>GST</th>
+                        <th>Discount</th>
+                        <th>Total with GST</th>
+                        <th>Discussion</th>
+                        <th>Action</th>
+                    </tr>
+                }
+                else if (ViewBag.packageName == "3")
+                {
+                    <tr style="white-space: nowrap;">
+                        <th>S.No.</th>
+                        <th>Action</th>
+                        <th>Email</th>
+                        <th>Phone No</th>
+                        <th>Package Name</th>
+                        <th>Followers</th>
+                        <th>Post Likes</th>
+                        <th>Commetns</th>
+                        <th>Post Shares</th>
+                        <th>Reels Shares</th>
+                        <th>URL1</th>
+                        <th>URL2</th>
+                        <th>URL3</th>
+                        <th>Date</th>
+                        <th>Total Amount</th>
+                        <th>GST</th>
+                        <th>Discount</th>
+                        <th>Total with GST</th>
+                        <th>Discussion</th>
+                        <th>Action</th>
+                    </tr>
+                }
+                else if (ViewBag.packageName == "4")
+                {
+                    <tr style="white-space: nowrap;">
+                        <th>S.No.</th>
+                        <th>Action</th>
+                        <th>Email</th>
+                        <th>Phone No</th>
+                        <th>Package Name</th>
+                        <th>Google Reviews</th>
+                        <th>URL1</th>
+                        <th>URL2</th>
+                        <th>URL3</th>
+                        <th>Date</th>
+                        <th>Total Amount</th>
+                        <th>GST</th>
+                        <th>Discount</th>
+                        <th>Total with GST</th>
+                        <th>Discussion</th>
+                        <th>Action</th>
+                    </tr>
+                }
+                else if (ViewBag.packageName == "5")
+                {
+                    <tr style="white-space: nowrap;">
+                        <th>S.No.</th>
+                        <th>Action</th>
+                        <th>Email</th>
+                        <th>Phone No</th>
+                        <th>Package Name</th>
+                        <th>Amazon Reviews</th>
+                        <th>URL1</th>
+                        <th>URL2</th>
+                        <th>URL3</th>
+                        <th>Date</th>
+                        <th>Total Amount</th>
+                        <th>GST</th>
+                        <th>Discount</th>
+                        <th>Total with GST</th>
+                        <th>Discussion</th>
+                        <th>Action</th>
+                    </tr>
+                }
+            </thead>
+            <tbody>
+                @{
+                    int a = 1;
+                }
+                @if (Model.list != null && Model.list.Any())
+                {
+                    foreach (var item in Model.list)
+                    {
+                        @if (ViewBag.packageName == null)
+                        {
+                            <tr style="white-space: nowrap;">
+                                <td>@a</td>
+                                <td style="text-align:center">
+                                    @if (item.Status == "0")
+                                    {
+                                        <button type="button" class="btn btn-danger" onclick="fnApproved(@item.Id)">Pending</button>
+                                    }
+                                    else
+                                    {
+                                        <button disabled class="btn btn-success">Approved</button>
+                                    }
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.LoginID </span>
+                                </td>
+                                <td>@item.Phoneno</td>
+                                <td>@item.PacakageName</td>
+                                <td>@item.Date</td>
+                                <td>
+                                    <button type="button" class="btn btn-danger" onclick="fnDelete(@item.Id)">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            a++;
+                        }
+
+                        else if (ViewBag.packageName == "1")
+                        {
+                            <tr style="white-space: nowrap;">
+                                <td>@a</td>
+                                <td style="text-align:center">
+                                    @if (item.Status == "0")
+                                    {
+                                        <button type="button" class="btn btn-danger" onclick="fnApproved(@item.Id)">Pending</button>
+                                    }
+                                    else
+                                    {
+                                        <button disabled class="btn btn-success">Approved</button>
+                                    }
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.LoginID </span>
+                                </td>
+                                <td>@item.Phoneno</td>
+                                <td>@item.PacakageName</td>
+                                <td>@item.YTviews</td>
+                                <td>@item.YTlikes</td>
+                                <td>@item.YTshares</td>
+                                <td>@item.YTcomments</td>
+                                <td>@item.YTsubscriber</td>
+                                <td>@item.YTwatchtime</td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL1</span>
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL2</span>
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL3</span>
+                                </td>
+                                <td>@item.Date</td>
+                                <td>@item.TotalAmount</td>
+                                <td>@item.GST</td>
+                                <td>@item.Discount</td>
+                                <td>@item.TotalwithGST</td>
+                                @if (item.Updateuserstatus == null || item.Updateuserstatus == "")
+                                {
+                                    <form asp-controller="UsaAdmin" asp-action="DashboardServices" method="post">
+
+                                    <td align="left" class="text_area_td">
+                                        <input type="hidden" asp-for="Id" value="@item.Id" />
+                                        @*  <input type="text" asp-for="Admindiscussion" value="@Model.Admindiscussion" id="Admindiscussion" placeholder="User Discussion" />*@
+                                        <input type="text" asp-for="Updateuserstatus" name="Updateuserstatus" value="@Model.Updateuserstatus" id="Updateuserstatus" placeholder="User Discussion" />
+
+                                        <button type="submit" onclick="updateUserDiscussion()">Update</button>
+                                    </td>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <td align="left">
+                                        <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                        <span>@item.Updateuserstatus</span>
+                                    </td>
+                                }
+                                <td>
+                                    <button type="button" class="btn btn-danger" onclick="fnDelete(@item.Id)">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            a++;
+                        }
+
+                        else if (ViewBag.packageName == "2")
+                        {
+                            <tr style="white-space: nowrap;">
+                                <td>@a</td>
+                                <td style="text-align:center">
+                                    @if (item.Status == "0")
+                                    {
+                                        <button type="button" class="btn btn-danger" onclick="fnApproved(@item.Id)">Pending</button>
+                                    }
+                                    else
+                                    {
+                                        <button disabled class="btn btn-success">Approved</button>
+                                    }
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.LoginID </span>
+                                </td>
+                                <td>@item.Phoneno</td>
+                                <td>@item.PacakageName</td>
+                                <td>@item.fbfollowers</td>
+                                <td>@item.fbPageLikes</td>
+                                <td>@item.fbPostLikes</td>
+                                <td>@item.fbPostComm</td>
+                                <td>@item.fbPostShare</td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL1</span>
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL2</span>
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL3</span>
+                                </td>
+                                <td>@item.Date</td>
+                                <td>@item.TotalAmount</td>
+                                <td>@item.GST</td>
+                                <td>@item.Discount</td>
+                                <td>@item.TotalwithGST</td>
+                                @if (item.Updateuserstatus == null || item.Updateuserstatus == "")
+                                {
+                                    <form asp-controller="UsaAdmin" asp-action="DashboardServices" method="post">
+
+                                    <td align="left" class="text_area_td">
+                                        <input type="hidden" asp-for="Id" value="@item.Id" />
+                                        @*  <input type="text" asp-for="Admindiscussion" value="@Model.Admindiscussion" id="Admindiscussion" placeholder="User Discussion" />*@
+                                        <input type="text" asp-for="Updateuserstatus" name="Updateuserstatus" value="@Model.Updateuserstatus" id="Updateuserstatus" placeholder="User Discussion" />
+
+                                        <button type="submit" onclick="updateUserDiscussion()">Update</button>
+                                    </td>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <td align="left">
+                                        <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                        <span>@item.Updateuserstatus</span>
+                                    </td>
+                                }
+                                <td>
+                                    <button type="button" class="btn btn-danger" onclick="fnDelete(@item.Id)">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            a++;
+                        }
+
+                        else if (ViewBag.packageName == "3")
+                        {
+                            <tr style="white-space: nowrap;">
+                                <td>@a</td>
+                                <td style="text-align:center">
+                                    @if (item.Status == "0")
+                                    {
+                                        <button type="button" class="btn btn-danger" onclick="fnApproved(@item.Id)">Pending</button>
+                                    }
+                                    else
+                                    {
+                                        <button disabled class="btn btn-success">Approved</button>
+                                    }
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.LoginID </span>
+                                </td>
+                                <td>@item.Phoneno</td>
+                                <td>@item.PacakageName</td>
+                                <td>@item.totalInstafollowers</td>
+                                <td>@item.totalInstaPostlike</td>
+                                <td>@item.totalInstaPageComments</td>
+                                <td>@item.totalInstaPostshare</td>
+                                <td>@item.totalInstareel</td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL1</span>
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL2</span>
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL3</span>
+                                </td>
+                                <td>@item.Date</td>
+                                <td>@item.TotalAmount</td>
+                                <td>@item.GST</td>
+                                <td>@item.Discount</td>
+                                <td>@item.TotalwithGST</td>
+                                @if (item.Updateuserstatus == null || item.Updateuserstatus == "")
+                                {
+                                    <form asp-controller="UsaAdmin" asp-action="DashboardServices" method="post">
+
+                                    <td align="left" class="text_area_td">
+                                        <input type="hidden" asp-for="Id" value="@item.Id" />
+                                        @*  <input type="text" asp-for="Admindiscussion" value="@Model.Admindiscussion" id="Admindiscussion" placeholder="User Discussion" />*@
+                                        <input type="text" asp-for="Updateuserstatus" name="Updateuserstatus" value="@Model.Updateuserstatus" id="Updateuserstatus" placeholder="User Discussion" />
+
+                                        <button type="submit" onclick="updateUserDiscussion()">Update</button>
+                                    </td>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <td align="left">
+                                        <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                        <span>@item.Updateuserstatus</span>
+                                    </td>
+                                }
+                                <td>
+                                    <button type="button" class="btn btn-danger" onclick="fnDelete(@item.Id)">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            a++;
+                        }
+
+                        else if (ViewBag.packageName == "4")
+                        {
+                            <tr style="white-space: nowrap;">
+                                <td>@a</td>
+                                <td style="text-align:center">
+                                    @if (item.Status == "0")
+                                    {
+                                        <button type="button" class="btn btn-danger" onclick="fnApproved(@item.Id)">Pending</button>
+                                    }
+                                    else
+                                    {
+                                        <button disabled class="btn btn-success">Approved</button>
+                                    }
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.LoginID </span>
+                                </td>
+                                <td>@item.Phoneno</td>
+                                <td>@item.PacakageName</td>
+                                <td>@item.totalAmazonReviews</td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL1</span>
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL2</span>
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL3</span>
+                                </td>
+                                <td>@item.Date</td>
+                                <td>@item.TotalAmount</td>
+                                <td>@item.GST</td>
+                                <td>@item.Discount</td>
+                                <td>@item.TotalwithGST</td>
+                                @if (item.Updateuserstatus == null || item.Updateuserstatus == "")
+                                {
+                                    <form asp-controller="UsaAdmin" asp-action="DashboardServices" method="post">
+
+                                    <td align="left" class="text_area_td">
+                                        <input type="hidden" asp-for="Id" value="@item.Id" />
+                                        @*  <input type="text" asp-for="Admindiscussion" value="@Model.Admindiscussion" id="Admindiscussion" placeholder="User Discussion" />*@
+                                        <input type="text" asp-for="Updateuserstatus" name="Updateuserstatus" value="@Model.Updateuserstatus" id="Updateuserstatus" placeholder="User Discussion" />
+
+                                        <button type="submit" onclick="updateUserDiscussion()">Update</button>
+                                    </td>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <td align="left">
+                                        <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                        <span>@item.Updateuserstatus</span>
+                                    </td>
+                                }
+                                <td>
+                                    <button type="button" class="btn btn-danger" onclick="fnDelete(@item.Id)">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            a++;
+                        }
+
+                        else if (ViewBag.packageName == "5")
+                        {
+                            <tr style="white-space: nowrap;">
+                                <td>@a</td>
+                                <td style="text-align:center">
+                                    @if (item.Status == "0")
+                                    {
+                                        <button type="button" class="btn btn-danger" onclick="fnApproved(@item.Id)">Pending</button>
+                                    }
+                                    else
+                                    {
+                                        <button disabled class="btn btn-success">Approved</button>
+                                    }
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.LoginID </span>
+                                </td>
+                                <td>@item.Phoneno</td>
+                                <td>@item.PacakageName</td>
+                                <td>@item.totalAmazonReviews</td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL1</span>
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL2</span>
+                                </td>
+                                <td>
+                                    <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                    <span>@item.URL3</span>
+                                </td>
+                                <td>@item.Date</td>
+                                <td>@item.TotalAmount</td>
+                                <td>@item.GST</td>
+                                <td>@item.Discount</td>
+                                <td>@item.TotalwithGST</td>
+                                @if (item.Updateuserstatus == null || item.Updateuserstatus == "")
+                                {
+                                    <form asp-controller="UsaAdmin" asp-action="DashboardServices" method="post">
+
+                                    <td align="left" class="text_area_td">
+                                        <input type="hidden" asp-for="Id" value="@item.Id" />
+                                        @*  <input type="text" asp-for="Admindiscussion" value="@Model.Admindiscussion" id="Admindiscussion" placeholder="User Discussion" />*@
+                                        <input type="text" asp-for="Updateuserstatus" name="Updateuserstatus" value="@Model.Updateuserstatus" id="Updateuserstatus" placeholder="User Discussion" />
+
+                                        <button type="submit" onclick="updateUserDiscussion()">Update</button>
+                                    </td>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <td align="left">
+                                        <i onclick="copyToClipboard(this.nextElementSibling)" class="fa-solid fa-copy"></i>
+                                        <span>@item.Updateuserstatus</span>
+                                    </td>
+                                }
+                                <td>
+                                    <button type="button" class="btn btn-danger" onclick="fnDelete(@item.Id)">
+                                        <i class="fa fa-trash-o"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            a++;
+                        }
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="20">No data found</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+

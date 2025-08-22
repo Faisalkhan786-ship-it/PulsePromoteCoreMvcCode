@@ -1,0 +1,130 @@
+﻿@model BussinessLogicLayer.UserModels.TaskModel
+@{
+    ViewData["Title"] = "Editkyc";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<form enctype="multipart/form-data" asp-controller="UsaAdmin" asp-action="EditKyc" method="post">
+    <div class="content-wrapper">
+        <section class="content">
+
+            <div class="panel panel-bd lobidrag">
+                <div class="panel-heading">
+                    <div class="panel-title">
+                        <h4>User KYC </h4>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="floating-label form-group">
+                                <label>Name</label>
+                                <input type="text" required="required" class="floating-input form-control" id="txtName" asp-for="Name">
+                                <input type="hidden" asp-for="Id" id="Id" name="Id" value="@Model.Id" />
+                                <input type="hidden" asp-for="UserStatus" id="UserStatus" name="UserStatus" value="@Model.UserStatus" />
+                                <input type="hidden" asp-for="UserId" id="UserID" name="UserID" value="@Model.UserId" />
+                            </div>
+                            <div class="floating-label form-group">
+                                <label>Bank Name</label>
+                                <input type="text" required="required" class="floating-input form-control" id="BankName" asp-for="BankName">
+                            </div>
+                            <div class="floating-label form-group">
+                                <label>Account_Number</label>
+                                <input type="text" required="required" class="floating-input form-control" id="txtcommentsss" asp-for="Accountno">
+                            </div>
+                            <div class="floating-label form-group">
+                                <label id="bankNameDisplay">IFSC Code</label>
+                                <input type="text" required="required" class="floating-input form-control" id="IFSC" asp-for="ifscCode">
+                            </div>
+                            <div class="floating-label form-group">
+                                <label>PAN_Cardno</label>
+                                <input type="text" required="required" class="floating-input form-control" id="txtcommentsss" asp-for="PANCardno">
+                            </div>
+
+
+                        </div>
+                        <div class="col-md-6">
+                            @*PassbookImage*@
+                            @if (Model.PassbookImage != null)
+                            {
+                            <div class="floating-label form-group">
+                                <label>Upload Pasbook Image</label>
+                                <input type="file" class="floating-input form-control " style=" line-height: 1; padding: 17px;" asp-for="ImageBase64" name="ImageBase64" id="proffileUpload">
+                                <input type="hidden" asp-for="PassbookImage" id="PassbookImage" name="PassbookImage" value="@Model.PassbookImage" />
+                            </div>
+                                <div>
+                                    <img src="~/SocialMediaImages/@Model.PanImage"
+                                         class="rounded-square"
+                                         height="50" width="75"
+                                         style="border:1px"
+                                         asp-append-version="true" accept="image/*" />
+                                    <span><a href="@Model.PanImage"></a></span>
+                                </div>
+                            }
+                            else
+                            {
+                        <div class="floating-label form-group">
+                            <label>Upload Pasbook Image</label>
+                            <input type="file" required="required" class="floating-input form-control " style=" line-height: 1; padding: 17px;" asp-for="ImageBase64" name="ImageBase64" id="proffileUpload">
+                            <input type="hidden" asp-for="PassbookImage" id="PassbookImage" name="PassbookImage" value="@Model.PassbookImage" />
+                        </div>
+                            }
+                            @* pan image*@
+                            @if (Model.PanImage != null)
+                            {
+                                <div class="floating-label form-group">
+                                    <input type="file" class="floating-input form-control" style=" line-height: 1; padding: 17px;" asp-for="ImageBase128" name="ImageBase128" id="ImageBase128">
+                                    <label>Upload PAN Image</label>
+                                    <input type="hidden" asp-for="PanImage" id="PanImage" name="PanImage" value="@Model.PanImage" />
+                                </div>
+                                <div>
+                                    <img src="~/SocialMediaImages/@Model.PassbookImage"
+                                         class="rounded-square"
+                                         height="50" width="75"
+                                         style="border:1px"
+                                         asp-append-version="true" accept="image/*" />
+                                    <span><a href="@Model.PassbookImage"></a></span>
+                                </div>
+
+                            }
+                            else
+                            {
+                                <div class="floating-label form-group">
+                                    <input type="file" required="required" class="floating-input form-control" style=" line-height: 1; padding: 17px;" asp-for="ImageBase128" name="ImageBase128" id="ImageBase128">
+                                    <label>Upload PAN Image</label>
+                                    <input type="hidden" asp-for="PanImage" id="PanImage" name="PanImage" value="@Model.PanImage" />
+                                </div>
+                            }
+
+                            <div class="floating-label form-group">
+                                <label>PhonePay/GPay/Paytm/UpiNo</label>
+                                <input type="text" class="floating-input form-control" id="txtcommentsss" asp-for="UPINo">
+                            </div>
+                            <button class="btn btn-primary" required="required" style="float:right" onclick="return fnValidateForm()" type="submit" formmethod="post"
+                                    asp-action="UserKyc" asp-controller="UsaAdmin">
+                                UpdateKyc
+                            </button>
+                            <button asp-controller="UsaAdmin" class="btn btn-info" asp-action="AproveUserKyc">back to Aprove page</button>
+                            @*<h4 style="color:red"> @TempData["Message"]</h4>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>

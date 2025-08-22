@@ -1,0 +1,567 @@
+﻿
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pulse Promote </title>
+    <link rel="icon" type="images/png" href="~/assets/images/favicon.png">
+    <link href="~/Admin/assets/plugins/jquery-ui-1.12.1/jquery-ui.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Admin/assets/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Admin/assets/plugins/lobipanel/lobipanel.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Admin/assets/plugins/pace/flash.css" rel="stylesheet" type="text/css" />
+    <link href="~/Admin/assets/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Admin/assets/pe-icon-7-stroke/css/pe-icon-7-stroke.css" rel="stylesheet" type="text/css" />
+    <link href="~/Admin/assets/themify-icons/themify-icons.css" rel="stylesheet" type="text/css" />
+    <link href="~/Admin/assets/plugins/toastr/toastr.css" rel="stylesheet" type="text/css" />
+    <link href="~/Admin/assets/plugins/emojionearea/emojionearea.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Admin/assets/plugins/monthly/monthly.css" rel="stylesheet" type="text/css" />
+    <link href="~/Admin/assets/dist/css/stylehealth.min.css" rel="stylesheet" type="text/css" />
+    <script src="~/js/lagecyJs.js"></script>
+    <style>
+        .table > caption + thead > tr:first-child > td, .table > caption + thead > tr:first-child > th, .table > colgroup + thead > tr:first-child > td, .table > colgroup + thead > tr:first-child > th, .table > thead:first-child > tr:first-child > td, .table > thead:first-child > tr:first-child > th {
+            white-space: nowrap !important;
+        }
+
+        .table-bordered > tbody > tr > td, .table-bordered > tbody > tr > th, .table-bordered > tfoot > tr > td, .table-bordered > tfoot > tr > th, .table-bordered > thead > tr > td, .table-bordered > thead > tr > th {
+            white-space: nowrap !important;
+        }
+        table.my-table thead tr th {
+            color: #fff !important;
+        }
+
+        table.my-table thead tr th,
+        table.my-table tbody tr td {
+            max-width: 150px !important;
+            overflow: hidden !important;
+            white-space: nowrap !important;
+            text-overflow: ellipsis !important;
+        }
+        
+    </style>
+</head>
+<body class="hold-transition sidebar-mini">
+
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="@Url.Action("Index", "UsaAdmin")" class="logo">
+
+                <span class="logo-mini">
+
+                    <img src="https://imagedelivery.net/-mS2hdGjVuDOSCcpA924oQ/f83f0f25-75e0-4ae7-ebf9-e9ea1691d800/public" />
+                </span>
+                <span class="logo-lg">
+                    <img src="https://imagedelivery.net/-mS2hdGjVuDOSCcpA924oQ/f83f0f25-75e0-4ae7-ebf9-e9ea1691d800/public" style=" width: 158px;  margin-left: -14px;" alt="" />
+
+                </span>
+            </a>
+            <!-- Header Navbar -->
+            <nav class="navbar navbar-static-top ">
+                <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
+                    <!-- Sidebar toggle button-->
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="fa fa-tasks"></span>
+                </a>
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav"> 
+                        <!-- user -->
+                        <li class="dropdown dropdown-user admin-user">
+                            <a href="@Url.Action("Index", "UsaAdmin")" class="dropdown-toggle" data-toggle="dropdown">
+                                <div class="user-image">
+
+                                    <img src="https://imagedelivery.net/-mS2hdGjVuDOSCcpA924oQ/f83f0f25-75e0-4ae7-ebf9-e9ea1691d800/public" class="img-circle" height="40" width="40" alt="User Image">
+                                </div>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a>.........</a></li>
+
+                                <li><a onclick="fnLogout()"><i class="fa fa-sign-out"></i> Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <script>
+            function fnLogout() {
+               // alert('hii');
+                var url = window.location.href;
+                window.history.go(-window.history.length);
+                window.location.replace(url);
+                window.location.href = "@Url.Action("Logout", "UsaAdmin")";
+            }
+        </script>
+        <!-- =============================================== -->
+        <!-- Left side column. contains the sidebar -->
+        <aside class="main-sidebar">
+            <!-- sidebar -->
+            <div class="sidebar">
+                <!-- Sidebar user panel -->
+                <div class="user-panel">
+
+                    <div class="info">
+
+                        <h4>Welcome Admin</h4>
+
+
+                    </div>
+                </div>
+
+                <!-- sidebar menu -->
+                <ul class="sidebar-menu">
+                    <li class="active">
+                        <a href="@Url.Action("Index", "UsaAdmin")">
+                            <i class="fa fa-hospital-o"></i><span>Dashboard</span>
+                        </a>
+                    </li>
+
+                    <!--<li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>Manage Task</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="@Url.Action("TaskMasterAnother","UsaAdmin")">Task Master</a></li>
+                            <li><a href="@Url.Action("UnaproveCategorylist","UsaAdmin")">Unapproved Category</a></li>
+                            <li><a href="@Url.Action("VideoSubmission","UsaAdmin")">Video Submission</a></li>
+                            <li><a href="@Url.Action("getinfluiencer","UsaAdmin")">Influencer List</a></li>
+                            <li><a href="@Url.Action("TaskMasterReturnUrlAll","UsaAdmin")">Task Master Pause URL</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>Manage Task YouTube</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="@Url.Action("TaskMaster","UsaAdmin")">All Task Master YouTube</a></li>
+                            <li><a href="@Url.Action("YoutubeTaskMaster","UsaAdmin")">YouTube Like Task List</a></li>
+                            <li><a href="@Url.Action("YoutubeViewTaskMaster","UsaAdmin")">YouTube View Task List</a></li>
+                            <li><a href="@Url.Action("YoutubeShareTaskMaster","UsaAdmin")">YouTube Share Task List</a></li>
+                            <li><a href="@Url.Action("YoutubeSubscribeTaskmaster","UsaAdmin")">YouTube Subscribe Task List</a></li>
+                            <li><a href="@Url.Action("YoutubeCommentTaskMaster","UsaAdmin")">YouTube Comment Task List</a></li>
+                            <li><a href="@Url.Action("TaskMasterReturnUrl","UsaAdmin")">Pause URL List YouTube</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="treeviewFB">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>Manage Task Facebook</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="@Url.Action("TaskMasterFB","UsaAdmin")">All Task Master Facebook</a></li>
+                            <li><a href="@Url.Action("FBFollowersTaskmastere","UsaAdmin")">Facebook Page Follower Task List</a></li>
+                            <li><a href="@Url.Action("FBLikesTaskmastere","UsaAdmin")">Facebook Page Like Task List</a></li>
+                            <li><a href="@Url.Action("FacebooksahreTaskmaster","UsaAdmin")">Facebook Post Share Task List</a></li>
+                            <li><a href="@Url.Action("FBPagepostlikeTaskmastere","UsaAdmin")">Facebook Page Post Like Task List</a></li>
+                            <li><a href="@Url.Action("FacebookCommentTaskMaster","UsaAdmin")">Facebook Comment Task List</a></li>
+                            <li><a href="@Url.Action("TaskMasterReturnUrlFacebook","UsaAdmin")">Pause URL List Facebook</a></li>
+                        </ul>
+                    </li>
+
+
+                    <li class="treeviewss">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>Manage Task Instagram</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="@Url.Action("TaskMasterInsta","UsaAdmin")">All Task Master Instgram</a></li>
+                            <li><a href="@Url.Action("TaskmasterInstagramPagefollow","UsaAdmin")">Instagram Page Follow Task List</a></li>
+                            <li><a href="@Url.Action("Taskmasterpauseurlinstagram","UsaAdmin")">Pasue URL List Instagram</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="treeviewssContent">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>Manage Task Ads Content</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="@Url.Action("TaskMasterDashboard","UsaAdmin")">Dashboard Ads Content </a></li>
+                            <li><a href="@Url.Action("TaskMasterAdsContent","UsaAdmin")">YouTube Ads Content </a></li>
+                            <li><a href="@Url.Action("TaskMasterFBAdsContents","UsaAdmin")">Facebook Ads Content </a></li>
+                            <li><a href="@Url.Action("TaskMasterUploadVideo","UsaAdmin")">Add Upload Video</a></li>
+                            <li><a href="@Url.Action("TaskMasterUploadContent","UsaAdmin")">Add Upload Content</a></li>
+                        </ul>
+                    </li>-->
+                    @*aprove*@
+                    <!--<li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>UnApproved Task YouTube</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="@Url.Action("UnApprovedTaskList","UsaAdmin")"> UnApproved All Task List</a></li>
+                            <li><a href="@Url.Action("UnApprovedTaskListComments","UsaAdmin")"> UnApproved YouTube Comments </a></li>
+                            <li><a href="@Url.Action("UnApprovedTaskListShare","UsaAdmin")"> UnApproved YouTube Share Task </a></li>
+                            <li><a href="@Url.Action("UnApprovedTaskListGoogleReView","UsaAdmin")"> UnApproved Google Review List</a></li>
+                            <li><a href="@Url.Action("UnApprovedTaskListAffiliate","UsaAdmin")"> UnApproved Affiliate List</a></li>
+                            <li><a href="@Url.Action("UnApprovedTaskListUserVideo","UsaAdmin")"> UnApproved User Video List</a></li>
+                            <li><a href="@Url.Action("UnApprovedTaskListUserContent","UsaAdmin")"> UnApproved Content List</a></li>
+                            <li><a href="@Url.Action("Rejesttasklist","UsaAdmin")">Reject Task List</a></li>
+                        </ul>
+                    </li>-->
+                    @*youtube aprove*@
+                    <!--<li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>Approved Task YouTube</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="@Url.Action("ApprovedTaskList","UsaAdmin")"> Approved All Task List</a></li>
+                            <li><a href="@Url.Action("ApprovedTaskListYoutubelike","UsaAdmin")"> Approved YouTube Like Task List</a></li>
+                            <li><a href="@Url.Action("ApprovedTaskListYoutubeView","UsaAdmin")"> Approved YouTube View Task List</a></li>
+                            <li><a href="@Url.Action("ApprovedTaskListYoutubeShare","UsaAdmin")"> Approved YouTube Share List</a></li>
+                            <li><a href="@Url.Action("ApprovedTaskListYoutubeComment","UsaAdmin")"> Approved YouTube Comment List</a></li>
+                            <li><a href="@Url.Action("ApprovedTaskListYoutubesubcribe","UsaAdmin")"> Approved YouTube Subscribe List</a></li>
+                            <li><a href="@Url.Action("ApprovedTaskListGoogleReview","UsaAdmin")"> Approved Google Review List</a></li>
+                            <li><a href="@Url.Action("ApprovedTaskListAffiliate","UsaAdmin")"> Approved Affiliate List</a></li>
+                        </ul>
+                    </li>-->
+                    @*unaprvoe fb*@
+                    <!--<li class="treeviewufb">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>UnApproved Task Facebook</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="@Url.Action("UnApprovedTaskListFacebook","UsaAdmin")"> UnApproved FB All Task List</a></li>
+                            <li><a href="@Url.Action("UnApprovedFacebookComments","UsaAdmin")"> UnApprove FB Comments Task List</a></li>
+                            <li><a href="@Url.Action("UnApprovedFBPagepostshare","UsaAdmin")"> UnApprove FB Post Share Task List</a></li>
+                        </ul>
+                    </li>-->
+                    @*aprove fb task*@
+                    <!--<li class="treeviewAfb">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>Approved Task Facebook</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="@Url.Action("ApprovedTaskList","UsaAdmin")"> Approved All Task List</a></li>
+                            <li><a href="@Url.Action("ApprovedTaskListFBlike","UsaAdmin")"> Approved FB Page Like Task List</a></li>
+                            <li><a href="@Url.Action("ApprovedTaskListFBpostlike","UsaAdmin")"> Approved FB Post Like Task List</a></li>
+                            <li><a href="@Url.Action("ApprovedTaskListFBfollowpage","UsaAdmin")"> Approved FB Page Follow Task List</a></li>
+                            <li><a href="@Url.Action("ApprovedTaskListFBSharepage","UsaAdmin")"> Approved FB Share List</a></li>
+                        </ul>
+                    </li>-->
+                    @*unaprvoe Insta*@
+                    <!--<li class="treeviewuinsta">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>UnApproved Task Instagram</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="@Url.Action("UnApprovedTaskListInsta","UsaAdmin")"> UnApproved Insta All Task List</a></li>
+                        </ul>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>Manage User Fund</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">-->
+                    @*<li><a href="@Url.Action("UnApprovedFundRequests","UsaAdmin")">Approved Fund Requests</a></li>
+                        <li><a href="@Url.Action("FundRequestHistory","UsaAdmin")">Fund Request History</a></li>
+                        <li><a href="@Url.Action("FundDepositManual","UsaAdmin")">Manager User Fund</a></li>*@
+
+                    <!--<li><a href="@Url.Action("WithdrawalRequest","UsaAdmin")">Withdrawal Request</a></li>
+                            <li><a href="@Url.Action("WithdrawalHistory","UsaAdmin")">Withdrawal History</a></li>
+                            <li><a href="@Url.Action("UnaproveUserKyc","UsaAdmin")">UnApprove User KYC list</a></li>
+                            <li><a href="@Url.Action("AproveUserKyc","UsaAdmin")">Approve User KYC list</a></li>
+                        </ul>
+
+                    </li>-->
+                    @*<li class="treeview">
+                            <a href="@Url.Action("WalletStatement","UsaAdmin")">
+                                <i class="fa fa-user"></i><span>View Transaction History</span>
+
+                            </a>
+                        </li>*@
+                    @*<li class="treeview">
+                            <a href="@Url.Action("ViewUserDetails","UsaAdmin")">
+                                <i class="fa fa-user"></i><span>View User Details</span>
+                            </a>
+                        </li>*@
+
+                    @*aprove fb task*@
+                    <!--<li class="treeviewAfbde">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>Users Details</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="@Url.Action("AllUsersDetails","UsaAdmin")">Users Details</a></li>
+                            <li><a href="@Url.Action("AllDeactivateUser","UsaAdmin")">DeActivate User</a></li>
+                            <li><a href="@Url.Action("GetAllMemberDetails","UsaAdmin")">All Members Details</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="treeview">
+                        <a href="@Url.Action("ChangeSponsor","UsaAdmin")">
+                            <i class="fa fa-user"></i><span>Change Sponsor Id</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="@Url.Action("ChangePassword","UsaAdmin")">
+                            <i class="fa fa-user-circle-o"></i><span>Change Password</span>
+                        </a>
+                    </li>
+                    <li class="treeview">
+                        <a href="#">
+                            <i class="fa fa-user"></i><span>Manage Ticket</span>
+                            <span class="pull-right-container">
+                                <i class="fa fa-angle-left pull-right"></i>
+                            </span>
+                        </a>
+                        <ul class="treeview-menu">
+                            <li><a href="@Url.Action("Support","UsaAdmin")">New Ticket</a></li>
+                            <li><a href="@Url.Action("SupportHistory","UsaAdmin")"> Ticket History</a></li>
+
+                        </ul>
+                    </li>
+                    <li class="treeview">
+                        <a onclick="fnLogout()" style="cursor:pointer">
+                            <i class="fa fa-user-circle-o"></i><span>Logout</span>
+
+                        </a>
+
+                    </li>-->
+
+
+
+                </ul>
+            </div> <!-- /.sidebar -->
+        </aside>
+        @await Component.InvokeAsync("MenuBar");
+
+        @RenderBody();
+        <footer class="main-footer">
+
+            <strong>Copyright &copy; 2024 - <a href="#">Pulse Promote</a>.</strong> All rights reserved.
+        </footer>
+    </div>
+
+
+
+    <!-- Dashboard js -->
+    <script src="~/Adminassets/dist/js/custom.js" type="text/javascript"></script>
+    <script src="~/Admin/assets/dist/js/custom1.js" type="text/javascript"></script>
+
+    <script src="~/Admin/assets/dist/js/custom.js" type="text/javascript"></script>
+
+    <script>
+        "use strict"; // Start of use strict
+        // notification
+        setTimeout(function () {
+            toastr.options = {
+                closeButton: true,
+                progressBar: true,
+                showMethod: 'slideDown',
+                timeOut: 1000
+            };
+
+
+        }, 1300);
+
+        //counter
+        $('.count-number').counterUp({
+            delay: 10,
+            time: 5000
+        });
+
+        //data maps
+        var basic_choropleth = new Datamap({
+            element: document.getElementById("map1"),
+            projection: 'mercator',
+            fills: {
+                defaultFill: "#ed1a21",
+                authorHasTraveledTo: "#fa0fa0"
+            },
+            data: {
+                USA: { fillKey: "authorHasTraveledTo" },
+                JPN: { fillKey: "authorHasTraveledTo" },
+                ITA: { fillKey: "authorHasTraveledTo" },
+                CRI: { fillKey: "authorHasTraveledTo" },
+                KOR: { fillKey: "authorHasTraveledTo" },
+                DEU: { fillKey: "authorHasTraveledTo" }
+            }
+        });
+
+        var colors = d3.scale.category10();
+
+        window.setInterval(function () {
+            basic_choropleth.updateChoropleth({
+                USA: colors(Math.random() * 10),
+                RUS: colors(Math.random() * 100),
+                AUS: { fillKey: 'authorHasTraveledTo' },
+                BRA: colors(Math.random() * 50),
+                CAN: colors(Math.random() * 50),
+                ZAF: colors(Math.random() * 50),
+                IND: colors(Math.random() * 50)
+            });
+        }, 2000);
+
+        //bar chart
+        var ctx = document.getElementById("barChart");
+        var myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+                datasets: [
+                    {
+                        label: "My First dataset",
+                        data: [65, 59, 80, 81, 56, 55, 40, 25, 35, 51, 94, 16],
+                        borderColor: "#ed1a21",
+                        borderWidth: "0",
+                        backgroundColor: "#ed1a21"
+                    },
+                    {
+                        label: "My Second dataset",
+                        data: [28, 48, 40, 19, 86, 27, 90, 91, 41, 25, 34, 47],
+                        borderColor: "#ed1a21",
+                        borderWidth: "0",
+                        backgroundColor: "#ed1a21"
+                    }
+                ]
+            },
+            options: {
+                scales: {
+                    yAxes: [{
+                        ticks: {
+                            beginAtZero: true
+                        }
+                    }]
+                }
+            }
+        });
+        //radar chart
+        var ctx = document.getElementById("radarChart");
+        var myChart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: [["Eating", "Dinner"], ["Drinking", "Water"], "Sleeping", ["Designing", "Graphics"], "Coding", "Cycling", "Running"],
+                datasets: [
+                    {
+                        label: "My First dataset",
+                        data: [65, 59, 66, 45, 56, 55, 40],
+                        borderColor: "#ed1a2166",
+                        borderWidth: "1",
+                        backgroundColor: "rgba(0, 150, 136, 0.35)"
+                    },
+                    {
+                        label: "My Second dataset",
+                        data: [28, 12, 40, 19, 63, 27, 87],
+                        borderColor: "rgba(55, 160, 0, 0.7",
+                        borderWidth: "1",
+                        backgroundColor: "rgba(0, 150, 136, 0.35)"
+                    }
+                ]
+            },
+            options: {
+                legend: {
+                    position: 'top'
+                },
+                scale: {
+                    ticks: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Message
+        $('.message_inner').slimScroll({
+            size: '3px',
+            height: '320px'
+        });
+
+        //emojionearea
+        $(".emojionearea").emojioneArea({
+            pickerPosition: "top",
+            tonesStyle: "radio"
+        });
+
+        //monthly calender
+        $('#m_calendar').monthly({
+            mode: 'event',
+            //jsonUrl: 'events.json',
+            //dataType: 'json'
+            xmlUrl: 'events.xml'
+        });
+
+
+        //line chart
+        var ctx = document.getElementById("lineChart");
+        var myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+                datasets: [
+                    {
+                        label: "My First dataset",
+                        borderColor: "rgba(0,0,0,.09)",
+                        borderWidth: "1",
+                        backgroundColor: "rgba(0,0,0,.07)",
+                        data: [22, 44, 67, 43, 76, 45, 12, 45, 65, 55, 42, 61, 73]
+                    },
+                    {
+                        label: "My Second dataset",
+                        borderColor: "#ed1a21",
+                        borderWidth: "1",
+                        backgroundColor: "#ed1a21",
+                        pointHighlightStroke: "#ed1a21",
+                        data: [16, 32, 18, 26, 42, 33, 44, 24, 19, 16, 67, 71, 65]
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                tooltips: {
+                    mode: 'index',
+                    intersect: false
+                },
+                hover: {
+                    mode: 'nearest',
+                    intersect: true
+                }
+
+            }
+        });
+
+
+    </script>
+
+
+</body>
+</html>

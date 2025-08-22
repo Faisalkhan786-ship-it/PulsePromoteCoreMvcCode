@@ -1,0 +1,16 @@
+﻿@{
+    bool isLoggedIn = true;
+    string username = "User"; 
+}
+
+<header>
+    <h1>My Website</h1>
+    @if (isLoggedIn)
+    {
+        <p>Welcome back, @username!</p>
+    }
+    else
+    {
+        <a href="/Account/Login">Login</a>
+    }
+</header>

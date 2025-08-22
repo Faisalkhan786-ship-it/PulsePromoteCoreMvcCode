@@ -1,0 +1,174 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "AddpayoutYoutube";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<style>
+    .btn-success {
+        background-color: #198754 !important;
+        border-color: #198754 !important;
+    }
+
+    a {
+        color: #000000;
+        text-decoration: none;
+    }
+</style>
+<form asp-controller="UsaAdmin" asp-action="AddpayoutYoutube" method="post">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="panel panel-bd lobidrag">
+                                <div class="panel-heading">
+                                    <div class="panel-title">
+                                        <h4>Add Youtube services Charges</h4>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-lg-2"></div>
+                                            <div class="col-lg-6" id="myDropdown">
+                                                @Html.DropDownList("PackageName", (IEnumerable<SelectListItem>)TempData["TaskTypeList"], "Select Youtube Service", new { @class = "form-control", @required = true, onchange = "fnchangelevel(this.value)" })
+                                            </div>
+                                        </div>
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <labl>YT Views/Likes/Share/Comm/Subs</labl>
+                                                <input type="text" asp-for="Services" id="Services" name="Services" class="form-control" placeholder="Add YT Views/Likes/Share/Comm/Subs" value="@Model.Services" />
+                                                <input type="hidden" asp-for="Id" value="@Model.Id" name="Id" />
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <labl>Add Dollar/USD</labl>
+                                                <input type="text" asp-for="Servicecharge" id="Servicecharge" name="Servicecharge" class="form-control" placeholder="Add Youtube services Charges" value="@Model.Servicecharge" />
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <labl>Is Active</labl>
+                                                <input type="checkbox" asp-for="status" id="status" name="status" value="true" checked="checked" />
+                                            </div>
+                                        </div>
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-lg-2">
+                                            </div>
+                                            @if (Convert.ToInt32(Model.id) != 0)
+                                            {
+                                                <div class="col-lg-4">
+                                                    <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-primary"
+                                                            style="" id="btnwithdrawal" asp-action="AddpayoutYoutube" asp-controller="UsaAdmin">
+                                                        Update
+                                                    </button>
+                                                    <a class="btn btn-primary" href="@Url.Action("AddpayoutYoutube","UsaAdmin")">Refresh</a>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="col-lg-4">
+                                                    <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-success"
+                                                            style="" id="btnSaveandUpdate" asp-action="AddpayoutYoutube" asp-controller="UsaAdmin">
+                                                        Submit
+                                                    </button>
+                                                    <a class="btn btn-primary" href="@Url.Action("AddpayoutYoutube","UsaAdmin")">Refresh</a>
+                                                </div>
+                                                <div class="col-lg-4">
+                                                    <button onclick="fnClickOnApproved()" type="button" class="btn btn-danger"
+                                                            style="" id="btnwithdrawal">
+                                                        Delete Selected Task
+                                                    </button>
+                                                </div>
+                                            }
+                                            <br /><h4 style="color:orangered">@TempData["CategoryMessage"] </h4>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="divView">
+                            @Html.Partial("_AddpayoutYoutube")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+
+<script>
+    function fnchangelevel(selectedValue) {
+        // Call the server-side action using AJAX
+        $.ajax({
+            type: "GET",
+            url: "/UsaAdmin/TaskMasterDetailstelegram", // Replace YourController and YourAction with actual names
+            data: { selectedValue: selectedValue },
+            success: function (result) {
+                // Handle the server response if needed
+                $("#divView").html(result);
+                console.log(result);
+            },
+            error: function (error) {
+                // Handle errors if any
+                console.log(error);
+            }
+        });
+    }
+</script>
+
+
+
+<script>
+    function fnEdit(Id) {
+        window.location.href = "/UsaAdmin/taskmastertelegram?Id=" + Id + "";
+    }
+</script>
+
+
+<script>
+    function fndelete(SId) {
+        var r = confirm("Are you sure for delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/DeleteTaskByIdtelgramemailquestion?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task deleted successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'taskmastertelegram'
+            },
+            error: function () {
+                alert('Some Error To Delete Task.');
+            }
+        });
+    }
+</script>
+
+
+
+
+

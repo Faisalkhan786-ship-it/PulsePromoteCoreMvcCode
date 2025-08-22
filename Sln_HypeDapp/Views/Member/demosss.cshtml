@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save URL with Location</title>
+</head>
+<body>
+    <h2>Enter URL</h2>
+    <input type="text" id="urlInput" placeholder="Enter URL" />
+    <button onclick="saveUrlWithLocation()">Save</button>
+
+    <script>
+        function saveUrlWithLocation() {
+            const url = document.getElementById('urlInput').value;
+
+            // Check if the browser supports Geolocation API
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    // Send URL and location to the backend
+                    fetch('/Member/SaveUrlWithLocation', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            url: url,
+                            latitude: latitude,
+                            longitude: longitude
+                        })
+                    }).then(response => response.json())
+                        .then(data => {
+                            alert('URL and location saved successfully!');
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                        });
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+    </script>
+</body>
+</html>

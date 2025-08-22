@@ -1,0 +1,73 @@
+﻿@model BussinessLogicLayer.UserModels.TaskMasterModelAnother
+<div class="table-responsive" style="overflow:auto;">
+    <table class="table table-bordered table-hover" id="dataTables-example2" style="width:100%">
+        <thead>
+            <tr style="white-space: nowrap; ">
+                <th scope="col">Category Image</th>
+                <th scope="col">Post tittle</th>
+                <th scope="col">Post Url</th>
+                <th scope="col">Points</th>
+                <th scope="col">Bill/Sleep</th>
+                <th scope="col">Email</th>
+                <th scope="col">PhoneNo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.pendingTaskList != null)
+            {
+                foreach (var item in Model.pendingTaskList)
+                {
+
+
+                    <tr class="input_noborder" style="white-space: nowrap;">
+                        @if (item.CategoryImage != null)
+                        {
+                            <td align="left" style="width: 200px; text-wrap: wrap;">
+                                <a href="/CategoriesImages/@item.CategoryImage" target="_blank">
+                                    <img src="/CategoriesImages/@item.CategoryImage" alt="Comment Image" style=" height: 100px; width: 150px;">
+                                </a>
+                            </td>
+                        }
+                        else
+                        {
+                            <td style="color:red">No Image</td>
+                        }
+                        <td align="left" style="width: 120px; text-wrap: wrap;">
+                            @item.PostTitle
+                        </td>
+                        <td>
+                            <a href="@item.Taskurl" target="_blank"
+                               align="left" style="width: 120px; text-wrap: wrap;">
+
+                                @item.Taskurl
+                            </a>
+                            <input type="hidden" id="hdnVideoId_@item.Id" value="@item.VideoId">
+                            <input type="hidden" id="hdnVSecond_@item.Id" value="@item.VSeconds">
+                            <input type="hidden" id="TaskUrl_@item.Id" value="@item.Taskurl">
+                            <input type="hidden" id="PackageId_@item.Id" value="@item.PackageId">
+                            <input type="hidden" id="AssigneeId_@item.Id" value="@item.AssigneeId">
+                            <input type="hidden" id="CategoryImage_@item.Id" value="@item.CategoryImage">
+                        </td>
+                        <td align="left" style="width: 30px; text-wrap: wrap;">
+                            @item.Points
+                        </td>
+                        <td align="left" style="width: 20px; text-wrap: wrap;">
+                            <input type="file" class="form-control" asp-for="ImageBase64" style=" width:150px; line-height: 1; padding: 6px;" name="ImageBase64" id="proffileUpload">
+                        </td>
+                        <td align="left" style="width: 50px; text-wrap: wrap;">
+                            <input type="text" id="txtEmail" maxlength="50" required="required" placeholder="Enter Email" />
+                        </td>
+                        <td align="left" style="width: 20px; text-wrap: wrap;">
+                            <input type="text" id="txtPhoneno" onkeypress="return isNumberKey(event)" maxlength="10" required="required" style="width:120px;" placeholder="Enter Phone No" style="margin-bottom:10px;" width="105" />
+                            <input onclick="fnSaveSharedURL(@item.Id)" type="button" style="margin-top:10px;" class="btn btn-primary btn-sm" value="Submit" />
+                        </td>
+
+                    </tr>
+
+                }
+            }
+        </tbody>
+    </table>  
+</div>
+
+

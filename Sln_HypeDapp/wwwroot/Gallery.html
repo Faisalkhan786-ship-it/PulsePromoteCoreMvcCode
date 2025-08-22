@@ -1,0 +1,468 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>PulsePromote Cookies</title>
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/media.css">
+    <link rel="stylesheet" href="css/mobilenav.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/owl.carousel.css">
+    <link rel="stylesheet" href="css/owl.theme.green.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style-head.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <style>
+        @media(max-width:996px) {
+            .nav_____list {
+                margin-top: 80px;
+            }
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        .slider {
+            width: 100%;
+            height: 510px;
+            position: relative;
+        }
+
+            .slider img {
+                width: 100%;
+                height: 500px;
+                position: absolute;
+                top: 0;
+                left: 0;
+                /* transition: all 0.5s ease-in-out; */
+            }
+
+                .slider img:first-child {
+                    z-index: 1;
+                }
+
+                .slider img:nth-child(2) {
+                    z-index: 0;
+                }
+
+        .navigation-button {
+            text-align: center;
+            position: relative;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 15px;
+            width: 15px;
+            margin: 0 2px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+            .active,
+            .dot:hover {
+                background-color: #717171;
+            }
+    </style>
+</head>
+<body>
+    <!----------------------NAV BAR----------------------------->
+
+    <div id="header"></div>
+
+    <!----------------------NAV BAR end----------------------------->
+    <!--------------------About First Section-------------------------------------->
+    <div class="container-fluid bg-after" style="background-image: url(assets/images/job-icons/collage-img.jpg); background-position: center center; background-repeat: no-repeat; background-size: cover; position: relative; ">
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="about_heading_section text-center">
+                <h1>
+                    Life Style of PulsePromote
+                </h1>
+                <p>
+                    Are You Ready to Join PulsePromote?
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid mt-60 mb-60">
+        <div class="container">
+            <div class="row align-items-center md-margin-top">
+                <div class="col-md-7">
+                    <h1 class="mt-15 mb-30" style=" font-family: 'Montserrat'; font-size: 28px; font-weight: bold; margin: 0;"> Life At  <span class="text-primary">  PulsePromote </span>  </h1>
+                    <p class="mt-15 mb-15" style="font-family: 'Montserrat'; text-align: justify; font-weight: unset; font-size: 13px">Welcome to the gallery page of PulsePromote where you get a glimpse of what life is like at our company. Here, we believe in creating a positive work environment fostering creativity, collaboration, and growth. We have an office culture which is built on mutual respect, innovation, and continuous learning.</p>
+
+                    <p class="mt-15 mb-15" style="font-family: 'Montserrat'; text-align: justify; font-weight: unset; font-size: 13px">Every moment from our brainstorming sessions to team outings is filled with energy and enthusiasm. We achieve milestones together and celebrate them with the team. We embrace challenges like a team and work as a family. Be it casual coffee breaks or a corporate event, we assure you will see smiles all around. We commit to excellence and create a vibrant ambience for all our employees and clients alike.</p>
+                    <p class="mt-15 mb-15" style="font-family: 'Montserrat'; text-align: justify; font-weight: unset; font-size: 13px">
+                        Experience the fun and dynamic life we have at PulsePromote!
+                    </p>  
+                </div>
+                <div class="col-md-5 ">
+                    <div class="card">
+                        <div class="card-body">
+                            <img src="assets/images/job-icons/collag-setion-img1.jpg" class="img-fluid" />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+    </div>
+        </div>
+    <div class="container-fluid mt-60 mb-60" style="padding:0px">
+        <div class="row">
+            <div class="col-md-6 collage-slider-heading text-center">
+                <h4>Captured Moments</h4>
+                <h6>Gallery of Memories</h6>
+                <label>Snapshots of Cherished Moments That Tell a Story Words Can't Express.</label>
+            </div>
+        </div>
+        <div class="slider">
+            <img id="img-1"
+                 src="https://do1r4n2ck2a4s.cloudfront.net/uploads/t200/t200-album-02.jpg"
+                 alt="Image 1" />
+            <img id="img-2"
+                 src="https://cdn.shopify.com/s/files/1/0038/8032/1113/files/wotofo-nexpod-banner.png?v=1679983396"
+                 alt="Image 2" />
+            <img id="img-3"
+                 src="https://sen.voopoo.com.cn/www-voopoo/static/dist/images/product/detail/drag-x/drag1-a1.jpg"
+                 alt="Image 3" />
+        </div>
+        <div class="navigation-button">
+            <span class="dot active" onclick="changeSlide(0)"></span>
+            <span class="dot" onclick="changeSlide(1)"></span>
+            <span class="dot" onclick="changeSlide(2)"></span>
+        </div>
+    </div>
+
+    <!--------------------Footer Section--------------------->
+
+    <div id="footer"></div>
+
+
+
+    <script>
+        var currentImg = 0;
+        var imgs = document.querySelectorAll('.slider img');
+        let dots = document.querySelectorAll('.dot');
+        var interval = 2000;
+
+        // Second banner
+        var secondEventTitle = 'Hi! *Freshmen* Orientation Day';
+
+        // Third banner
+        var thirdEventDate = new Date('2023-02-01'); // pull this from database
+        var thirdEventDateString = thirdEventDate.toLocaleDateString('en-us', { year: 'numeric', month: 'short', day: 'numeric' });
+        var days = calculateDays(new Date(), thirdEventDate) || 0;
+        const countdownText = days > 0 ? `${days} days left` : 'Live Now!';
+
+        var secondImageUrl = `https://ondemand.bannerbear.com/simpleurl/01YWAxB7nGYdJrKoXM/title/text/${encodeURIComponent(secondEventTitle)}`;
+        var thirdImageUrl = `https://ondemand.bannerbear.com/simpleurl/ley9O0B2ZGbB4GjRDY/date/text/${encodeURIComponent(
+            thirdEventDateString
+        )}/countdown/text/${encodeURIComponent(countdownText)}`;
+
+        document.getElementById('img-2').src = secondImageUrl;
+        document.getElementById('img-3').src = thirdImageUrl;
+
+        var timer = setInterval(changeSlide, interval);
+
+        function changeSlide(n) {
+            for (var i = 0; i < imgs.length; i++) {
+                imgs[i].style.opacity = 0;
+                dots[i].className = dots[i].className.replace(' active', '');
+            }
+
+            currentImg = (currentImg + 1) % imgs.length;
+
+            if (n != undefined) {
+                clearInterval(timer);
+                timer = setInterval(changeSlide, interval);
+                currentImg = n;
+            }
+
+            imgs[currentImg].style.opacity = 1;
+            dots[currentImg].className += ' active';
+        }
+
+        function calculateDays(today, eventDate) {
+            const difference = eventDate.getTime() - today.getTime();
+
+            return Math.ceil(difference / (1000 * 3600 * 24)); // convert to days
+        }
+    </script>
+    <script src="script.js"></script>
+    <script src="bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="owl-carousel/owl.carousel.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.owl-carousel').owlCarousel({
+                loop: true,
+                margin: 10,
+                nav: true,
+                autoplay: true,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+                    600: {
+                        items: 1
+                    },
+                    1000: {
+                        items: 1
+                    }
+                }
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $(".dropdown__menu--1").hide();
+            $(".dropdown__menu--2").hide();
+            $(".dropdown__menu--3").hide();
+            $(".dropdown__hover_submenu").hide();
+            $(".listing_dropdown-3").click(function () {
+                $(".dropdown__menu--3").slideToggle(500);
+                $(".dropdown__menu--1").hide();
+                $(".dropdown__menu--2").hide();
+                $(".listing_dropdown-3 .fa-chevron-down").toggleClass("cursur-down");
+                if ($(".listing_dropdown-1 .fa-chevron-down").hasClass("cursur-down")) {
+                    $(".listing_dropdown-1 .fa-chevron-down").removeClass("cursur-down");
+                }
+                else if ($(".listing_dropdown-3 .fa-chevron-down").hasClass("cursur-down")) {
+                    $(".listing_dropdown-3 .fa-chevron-down").removeClass("cursur-down");
+                }
+
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_1").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            })
+            $(".listing_dropdown-2").click(function () {
+                $(".dropdown__menu--2").slideToggle(500);
+                $(".dropdown__menu--3").hide();
+                $(".dropdown__menu--1").hide();
+                $(".listing_dropdown-2 .fa-chevron-down").toggleClass("cursur-down");
+                if ($(".listing_dropdown-1 .fa-chevron-down").hasClass("cursur-down")) {
+                    $(".listing_dropdown-1 .fa-chevron-down").removeClass("cursur-down");
+                }
+                else if ($(".listing_dropdown-3 .fa-chevron-down").hasClass("cursur-down")) {
+                    $(".listing_dropdown-3 .fa-chevron-down").removeClass("cursur-down");
+                }
+
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_1").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            })
+            $(".listing_dropdown-1").click(function () {
+                $(".dropdown__menu--1").slideToggle(500);
+                $(".dropdown__menu--3").hide();
+                $(".dropdown__menu--2").hide();
+                $(".listing_dropdown-1 .fa-chevron-down").toggleClass("cursur-down");
+                if ($(".listing_dropdown-2 .fa-chevron-down").hasClass("cursur-down")) {
+                    $(".listing_dropdown-2 .fa-chevron-down").removeClass("cursur-down");
+                }
+                else if ($(".listing_dropdown-3 .fa-chevron-down").hasClass("cursur-down")) {
+                    $(".listing_dropdown-3 .fa-chevron-down").removeClass("cursur-down");
+                }
+
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_1").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            });
+            $(".menu_drop-4").click(function () {
+                $(".menu_child_drop_4").slideToggle(300);
+                $(".menu_child_drop_1").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            });
+            $(".menu_drop-3").click(function () {
+                $(".menu_child_drop_3").slideToggle(300);
+                $(".menu_child_drop_1").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            });
+            $(".menu_drop-2").click(function () {
+                $(".menu_child_drop_2").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_1").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            });
+            $(".menu_drop-1").click(function () {
+                $(".menu_child_drop_1").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            });
+            $(".menu_drop-5").click(function () {
+                $(".menu_child_drop_5").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+            });
+            $(".menu_drop-6").click(function () {
+                $(".menu_child_drop_6").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_5").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+            });
+            $(".menu_drop-7").click(function () {
+                $(".menu_child_drop_7").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_5").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+            });
+            $(".menu_drop-8").click(function () {
+                $(".menu_child_drop_8").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_5").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+            });
+            $(".menu_drop-9").click(function () {
+                $(".menu_child_drop_9").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_5").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_10").hide();
+            });
+            $(".menu_drop-10").click(function () {
+                $(".menu_child_drop_10").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_5").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+            });
+        });
+    </script>
+    <script>
+        window.addEventListener('scroll', function () {
+            const navigation_bar = document.getElementsByClassName("navigation_bar")[0];
+            const navigation_mobile = document.getElementsByClassName("nevigation_mobile")[0];
+            if (window.scrollY > 50) {
+                navigation_bar.classList.add('nav_header');
+            } else if (window.scrollY > 0) {
+                navigation_mobile.classList.add('nav_header');
+            } else {
+                navigation_bar.classList.remove('nav_header');
+                navigation_mobile.classList.remove('nav_header');
+            }
+        });
+
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $(".faq-show--").hide()
+            $(".slide-4-toogle").click(function () {
+                $(".content-4-faq").slideToggle(1000);
+                $(".slide-4-toogle i").toggleClass("down-angle-i");
+                // $(".slide-4-toogle i").addClass("fa-angle-up");
+            });
+            $(".slide-3-toogle").click(function () {
+                $(".content-3-faq").slideToggle(1000);
+                $(".slide-3-toogle i").toggleClass("down-angle-i");
+                // $(".slide-3-toogle i").addClass("fa-angle-up");
+            });
+            $(".slide-2-toogle").click(function () {
+                $(".content-2-faq").slideToggle(1000);
+                $(".slide-2-toogle i").toggleClass("down-angle-i");
+                // $(".slide-2-toogle i").addClass("fa-angle-up");
+            });
+            $(".slide-1-toogle").click(function () {
+                $(".content-1-faq").slideToggle(1000);
+                $(".slide-1-toogle i").toggleClass("down-angle-i");
+                // $(".slide-1-toogle i").addClass("fa-angle-up");
+            });
+        });
+    </script>
+    <script>
+        // Function to load content from an HTML file
+        function loadHTML(elementId, url) {
+            fetch(url)
+                .then(response => response.text())
+                .then(data => document.getElementById(elementId).innerHTML = data)
+                .catch(error => console.error('Error loading HTML:', error));
+        }
+
+        // Load header and footer
+        loadHTML('header', 'header.html');
+        loadHTML('footer', 'footer.html');
+    </script>
+</body>
+</html>

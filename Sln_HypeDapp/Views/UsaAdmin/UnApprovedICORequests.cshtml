@@ -1,0 +1,193 @@
+﻿@model FXTCoreDApp.Models.ICOModel
+@{
+    ViewData["Title"] = "UnApprovedICORequests";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<script src="~/js/lagecyJs.js"></script>
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<div class="content-wrapper">
+    <section class="content">
+        <br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                <div class="panel panel-bd lobidrag">
+                    <div class="panel-heading">
+                        <div class="panel-title">
+                            <div class="row">
+                                <div class="col-lg-7">
+                                    <h4>  UnApproved ICO Requests </h4>
+                                </div>
+                                <div class="col-lg-5">
+                                    <h3>Total Request BUST Amount : @ViewBag.sumOfTokenAmount</h3>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <h5>  BUST Sent By The  Wallet  (0xB9161D0633864904f6f8E4696F4598E57bb36Cfe)</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body" style="overflow:auto">
+                        <div class="panel-body" style="overflow:auto">
+                            <table class="table table-bordered my-table" id="dataTables-example" style="overflow:auto">
+                                <thead>
+                                    <tr>
+                                        <th>S.No.</th>
+                                        <th>Action</th>
+                                        <th>Token Amount </th>
+                                        <th>USD($) Amount  </th>
+                                        <th>Wallet Address  </th>
+                                        <th>Created_Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int a = 1;
+                                    }
+                                    @if (Model.list != null)
+                                    {
+                                        @foreach (var item in Model.list)
+                                        {
+                                            <tr>
+                                                <td>@a</td>
+                                                <td>
+                                                    <button onclick="processREQReleaseICO(@a)" type="button" class="btn btn-primary btn-sm">Approve </button>
+                                                    <br />
+                                                    <button onclick="processREQReRejectICO(@a)" type="button" style="background-color: #3c763d; border-color: #3c763d; margin-top: 3px; " class="btn btn-info btn-sm">Reject</button>
+                                                </td>
+                                                <td>
+
+                                                    <input type="hidden" id="hdnRegNo_@a" value="@item.RegNo" />
+                                                    <input type="hidden" id="hdnReqId_@a" value="@item.Id" />
+
+                                                    <label id="lblAmountInToken_@a">@item.TokenAmount</label>
+
+
+                                                </td>
+                                                <td>@item.USDAmount  </td>
+
+
+                                                <td> <label id="lblBNBAmount_@a">@item.WalletAddress</label> </td>
+
+
+                                                <td>@item.CreatedDate</td>
+                                                <td>
+                                                    @item.Status
+
+
+                                                </td>
+
+                                            </tr>
+                                            a = a + 1;
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- /.row -->
+    </section> <!-- /.content -->
+
+</div>
+
+<script>
+    function processREQReleaseICO(a) {
+                        
+        var userid = document.getElementById('hdnRegNo_' + a + '').value;      
+        var TokenAmount = document.getElementById('lblAmountInToken_' + a + '').innerHTML;
+        var reqId = document.getElementById('hdnReqId_' + a + '').value;
+
+        var objRegisterRequest = {};
+        objRegisterRequest.UID = userid;     
+        objRegisterRequest.TokenAmount = TokenAmount;
+        objRegisterRequest.reqId = reqId;
+
+
+        jQuery.ajax({
+            type: "POST",
+            url: "/Admin/processREQReleaseICO",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+
+                var result = Result;
+                if (result.status == 'success') {
+                    alert("Request approved successfully.");
+                    window.location.href = '/Admin/UnApprovedICORequests';
+                }
+                else {
+                    alert("Server error to approve request.");
+                }
+            },
+            error: function (d) {
+
+            }
+        });
+        return false;
+    }
+
+
+
+
+</script>
+
+<script>
+    function processREQReRejectICO(a) {
+
+       
+        var reqId = document.getElementById('hdnReqId_' + a + '').value;
+
+        var objRegisterRequest = {};
+       
+        objRegisterRequest.reqId = reqId;
+
+
+        jQuery.ajax({
+            type: "POST",
+            url: "/Admin/processREQRejectICO",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+
+                var result = Result;
+                if (result.status == 'success') {
+                    alert("Request approved successfully.");
+                    window.location.href = '/Admin/UnApprovedICORequests';
+                }
+                else {
+                    alert("Server error to approve request.");
+                }
+            },
+            error: function (d) {
+
+            }
+        });
+        return false;
+    }
+
+
+
+
+</script>
+

@@ -1,0 +1,950 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse Promote | pulsepromote.world</title>
+    <meta name="description" content="@ViewBag.Description">
+    <link rel="canonical" href="@ViewBag.Canonical" />
+    <meta name="keywords"
+          content="promote your business on social media, promoting business online, social media marketing solutions, promotion on social media">
+
+    <meta name="author" content="PulsePromote">
+    <meta name="copyright" content="PulsePromote">
+    <meta name="robots" content="index, follow,all" />
+    <link rel="shortcut icon" href="~/Website/assets/img/favicon.png">
+    <link href="../css/plugin.css" rel="stylesheet" />
+    <link href="../css/stylehomepage.css" rel="stylesheet" />
+    <link href="../css/dm.css" rel="stylesheet" />
+    <style>
+        .floats {
+            position: fixed;
+            width: 50%;
+            background-color: #25d366;
+            color: #FFF;
+            bottom: 0;
+            right: 0;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+        }
+
+        .my-floats {
+            margin-top: 16px;
+        }
+
+        .float {
+            position: fixed;
+            width: 50%;
+            background-color: #0a3789;
+            color: #FFF;
+            bottom: 0;
+            left: 0;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+        }
+
+        .my-float {
+            margin-top: 16px;
+        }
+
+        .f-w {
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 34px;
+        }
+
+        .text {
+            color: white;
+            border-right: 2px solid #000;
+            font-size: 48px;
+            font-family: "DM Serif Display";
+            color: rgb(255, 30, 0);
+        }
+
+        .popular-buy-services {
+            display: flex;
+            gap: 20px;
+        }
+
+        .buy-section-new {
+            width: 25%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .child-parent {
+            width: 100%;
+            padding: 50px 20px 50px 20px;
+            text-align: center;
+            background-color: blue;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+            .child-parent svg {
+                font-size: 48px;
+                color: #fff;
+            }
+
+            .child-parent h3 {
+                font-size: 18px;
+                color: #fff;
+                text-align: center;
+            }
+
+        .all-buy {
+            padding-left: 10px;
+            padding-top: 15px;
+            background-color: #fff;
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+            border-radius: 8px;
+        }
+
+            .all-buy ul li {
+                list-style: none;
+            }
+
+                .all-buy ul li a {
+                    text-decoration: none;
+                    font-size: 16px;
+                    color: #fff;
+                    transition: .5s;
+                }
+
+                    .all-buy ul li a:hover {
+                        border-left: 2px solid #000;
+                        color: aqua;
+                    }
+
+        .youtube-buy-child {
+            background-color: #ff0000;
+        }
+
+        .youtube-hover-buy {
+            background: #ff0000;
+        }
+
+        .facebook-hover-buy {
+            background: #3b5998;
+        }
+
+        .instagram-hover-buy {
+            background: #e1306c;
+        }
+
+        .google-hover-buy {
+            background: #000;
+        }
+
+        .facebook-buy-child {
+            background: linear-gradient(120deg, #3b5998, #3e9fef);
+        }
+
+        .instagram-buy-child {
+            background: #E1306C;
+        }
+
+        .google-buy-child {
+            background-color: #000;
+        }
+
+        @media only screen and (max-width:992px) {
+            .popular-buy-services {
+                flex-direction: column;
+            }
+
+            .child-parent {
+                padding: 10px;
+                display: flex;
+                gap: 40px;
+                align-items: center;
+            }
+
+            .buy-section-new {
+                width: 100%;
+            }
+
+            .child-parent svg {
+                font-size: 24px;
+            }
+
+            .child-parent h3 {
+                font-size: 16px;
+            }
+        }
+    </style>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.11/typed.min.js"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BX22VEWT1J"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-BX22VEWT1J');
+    </script>
+</head>
+
+<body>
+    <div class="content-wrapper">
+        <header class="wrapper bg-light">
+            <div class="bg-primary text-white fw-bold fs-15 mb-2">
+                <div class="container py-2 d-md-flex flex-md-row">
+                    <div class="d-flex flex-row align-items-center">
+                        <ul class="navbar-nav flex-row align-items-center ms-auto">
+                            <li class="nav-item">
+                                <nav class="nav social social-muted justify-content-end text-end">
+                                    <a href="https://www.youtube.com/@PulsePromote" target="_blank">
+                                        <i class="fa-brands fa-youtube"></i>
+                                    </a>
+                                    <a href="https://www.facebook.com/PulsePromote" target="_blank">
+                                        <i class="fa-brands fa-facebook"></i>
+                                    </a>
+                                    <a href="https://www.instagram.com/promote.pulse/" target="_blank">
+                                        <i class="fa-brands fa-instagram"></i>
+                                    </a>
+                                    <a href="https://twitter.com/PulsePromote" target="_blank">
+                                        <i class="fa-brands fa-x-twitter"></i>
+                                    </a>
+                                </nav>
+                                <!-- /.social -->
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mhide d-flex flex-row align-items-center me-6 ms-auto">
+                        <div class="icon text-white fs-22 mt-1 me-2"> <i class="fa-solid fa-phone-volume"></i></div>
+                        <p class="mb-0"></p><a href="tel:9625392952" class="link-white hover">9625392952</a></p>
+                    </div>
+                    <div class="mhide d-flex flex-row align-items-center">
+                        <div class="icon text-white fs-22 mt-1 me-2"> <i class="fa-solid fa-paper-plane"></i></div>
+                        <p class="mb-0">
+                            <a href="mailto:contact@pulsepromote.world"
+                               class="link-white hover">contact@pulsepromote.world</a>
+                        </p>
+                    </div>
+                </div>
+                <!-- /.container -->
+            </div>
+            <nav class="navbar navbar-expand-lg center-nav transparent navbar-light">
+                <div class="container flex-lg-row flex-nowrap align-items-center">
+                    <div class="navbar-brand w-100">
+                        <a href="">
+
+                            <img src="http://localhost:17124/Website/assets/img/logo.png" width="90px" alt="logo" />
+                        </a>
+                    </div>
+                    <div class="navbar-collapse offcanvas offcanvas-nav offcanvas-start">
+                        <div class="offcanvas-header d-lg-none">
+                            <h3 class="text-white fs-30 mb-0">PulsePromote</h3>
+                            <button class="close-bt offcanvas-nav-btn"><i class="uil uil-times"></i></button>
+                            <!--<button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>-->
+                        </div>
+                        <div class="offcanvas-body ms-lg-auto d-flex flex-column h-100">
+                            <ul class="navbar-nav">
+                                <li class="nav-item dropdown dropdown-mega">
+                                    <a class="nav-link dropdown-toggle" href="http://localhost:17124/index.html"
+                                       data-bs-toggle="dropdown">Home</a>
+                                    <!--/.dropdown-menu -->
+                                </li>
+
+                                <!--Services-->
+                                <li class="nav-item dropdown ">
+                                    <a class="nav-link dropdown-toggle dropdown-toggle" href="#"
+                                       data-bs-toggle="dropdown">Services</a>
+                                    <ul class="dropdown-menu">
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">YouTube</a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/youtube/youtube-view"
+                                                       data-bs-toggle="dropdown">YouTube Views</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/youtube/youtube-like"
+                                                       data-bs-toggle="dropdown">YouTube Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/youtube/youtube-comment"
+                                                       data-bs-toggle="dropdown">YouTube Commentss</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/youtube/youtube-share"
+                                                       data-bs-toggle="dropdown">YouTube Shares</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/youtube/youtube-subscribe"
+                                                       data-bs-toggle="dropdown">YouTube Subscribes</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">Facebook</a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/facebook/page-follow"
+                                                       data-bs-toggle="dropdown">FB Page Follows</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/facebook/page-like"
+                                                       data-bs-toggle="dropdown">FB Page Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/facebook/post-like"
+                                                       data-bs-toggle="dropdown">FB Post Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/facebook/post-share"
+                                                       data-bs-toggle="dropdown">FB Post Shares</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/facebook/post-comment"
+                                                       data-bs-toggle="dropdown">FB Post Comments</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">Instagram</a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/instagram/page-follow"
+                                                       data-bs-toggle="dropdown">Insta Page Follows</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/instagram/post-like"
+                                                       data-bs-toggle="dropdown">Insta Post Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/instagram/post-comment"
+                                                       data-bs-toggle="dropdown">Insta Post Comments</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">
+                                                Google
+                                                Review
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/google/google-reviews"
+                                                       data-bs-toggle="dropdown">Google Reviews</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">Affiliate</a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/affiliate/e-commerce"
+                                                       data-bs-toggle="dropdown">Affiliate</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/affiliate/affiliatedownload"
+                                                       data-bs-toggle="dropdown">Affiliate Download</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">Activities</a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/task/upload-video"
+                                                       data-bs-toggle="dropdown">Upload Video</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/task/upload-content"
+                                                       data-bs-toggle="dropdown">Upload Content</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <!--buy services-->
+                                <!---My Nav Edit--->
+                                <li class="nav-item dropdown ">
+                                    <a class="nav-link dropdown-toggle" href="" data-bs-toggle="dropdown">
+                                        Buy
+                                        Services
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">
+                                                YouTube
+                                                Services
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/youtube/buy-youtube-views"
+                                                       data-bs-toggle="dropdown">Buy YouTube Views</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/youtube/buy-youtube-likes"
+                                                       data-bs-toggle="dropdown">Buy YouTube Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/youtube/buy-youtube-comments"
+                                                       data-bs-toggle="dropdown">Buy YouTube Comments</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/youtube/buy-youtube-subscribe"
+                                                       data-bs-toggle="dropdown">Buy YouTube Subscribes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/youtube/buy-youtube-share"
+                                                       data-bs-toggle="dropdown">Buy YouTube Shares</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">
+                                                Instagram
+                                                Services
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/instagram/buy-instagram-followers"
+                                                       data-bs-toggle="dropdown">Buy Instagram followers</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/instagram/buy-insta-post-likes"
+                                                       data-bs-toggle="dropdown">Buy Instagram Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/instagram/buy-insta-comment"
+                                                       data-bs-toggle="dropdown">Buy Instagram Comments</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">
+                                                Facebook
+                                                Services
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/facebook/buy-facebook-followers"
+                                                       data-bs-toggle="dropdown">Buy Facebook followers</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/facebook/buy-facebook-page-likes"
+                                                       data-bs-toggle="dropdown">Buy Facebook Page Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/facebook/buy-facebook-post-likes"
+                                                       data-bs-toggle="dropdown">Buy Facebook Post Likes</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/facebook/buy-facebook-comments"
+                                                       data-bs-toggle="dropdown">Buy Facebook Comments</a>
+                                                </li>
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/facebook/buy-facebook-post-share"
+                                                       data-bs-toggle="dropdown">Buy Facebook Shares</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item" href="#" data-bs-toggle="dropdown">
+                                                Google Review
+                                                Services
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li class="dropdown dropdown-submenu dropend">
+                                                    <a class="dropdown-item"
+                                                       href="http://localhost:17124/google/buy-google-review"
+                                                       data-bs-toggle="dropdown">Buy Google Reviews</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                    <!--/.dropdown-menu -->
+                                </li>
+                                <li class="nav-item dropdown dropdown-mega">
+                                    <a class="nav-link dropdown-toggle" href="http://localhost:17124/promote.html"
+                                       data-bs-toggle="dropdown">Promote</a>
+                                    <!--/.dropdown-menu -->
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="http://localhost:17124/campaign.html"
+                                       data-bs-toggl e="dropdown">Campaign</a>
+                                </li>
+                                <li class="nav-item dropdown dropdown-mega">
+                                    <a class="nav-link dropdown-toggle" href="http://localhost:17124/platform.html"
+                                       data-bs-toggle="dropdown">Platform</a>
+                                    <!--/.dropdown-menu -->
+                                </li>
+
+
+
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="http://localhost:17124/earn.html"
+                                       data-bs-toggle="dropdown">Earn</a>
+                                </li>
+
+                                <li class="nav-item dropdown dropdown-mega">
+                                    <a class="nav-link dropdown-toggle" href="http://localhost:17124/blog/"
+                                       data-bs-toggle="dropdown">Blog</a>
+                                </li>
+
+                                <li class="nav-item dropdown menuno">
+                                    <a class="nav-link dropdown-toggle" href="http://localhost:17124/about.html"
+                                       data-bs-toggle="dropdown">About Us</a>
+                                </li>
+                                <li class="nav-item dropdown menuno">
+                                    <a class="nav-link dropdown-toggle" href="http://localhost:17124/contact.html"
+                                       data-bs-toggle="dropdown">Contact Us</a>
+                                </li>
+                                <li class="nav-item dropdown menuno">
+                                    <a class="nav-link dropdown-toggle" href="http://localhost:17124/terms-and-condition.html"
+                                       data-bs-toggle="dropdown">Terms & Conditions</a>
+                                </li>
+                                <li class="nav-item dropdown menuno">
+                                    <a class="nav-link dropdown-toggle" href="http://localhost:17124/cookies.html"
+                                       data-bs-toggle="dropdown">Cookies</a>
+                                </li>
+                                <li class="nav-item dropdown menuno">
+                                    <a class="nav-link dropdown-toggle" href="http://localhost:17124/privacy-policy.html"
+                                       data-bs-toggle="dropdown">Privacy Policy</a>
+                                </li>
+                                <li class="nav-item dropdown ">
+                                    <a class="nav-link dropdown-toggle dropdown-toggle" href="#"
+                                       data-bs-toggle="dropdown">Company</a>
+                                    <ul class="dropdown-menu">
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item"
+                                               href="http://localhost:17124/about.html" data-bs-toggle="dropdown">
+                                                About
+                                                Us
+                                            </a>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item"
+                                               href="http://localhost:17124/contact.html"
+                                               data-bs-toggle="dropdown">Contact Us</a>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item"
+                                               href="http://localhost:17124/terms-and-condition.html" data-bs-toggle="dropdown">
+                                                Terms &
+                                                Conditions
+                                            </a>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item"
+                                               href="http://localhost:17124/cookies.html"
+                                               data-bs-toggle="dropdown">Cookies</a>
+                                        </li>
+                                        <li class="dropdown dropdown-submenu dropend">
+                                            <a class="dropdown-item"
+                                               href="http://localhost:17124/privacy-policy.html"
+                                               data-bs-toggle="dropdown">Privacy & Policy</a>
+                                        </li>
+                                    </ul>
+                                </li>
+
+
+
+
+                                <li class="nav-item menuno">
+                                    <a href="http://localhost:17124/signup" class="btn btn-sm btn-primary rounded-pill"
+                                       style="margin-bottom: 5px;">Sign UP</a>
+                                </li>
+                            </ul>
+                            <!-- /.navbar-nav -->
+                            <div class="offcanvas-footer d-lg-none">
+                                <div>
+                                    <a href="mailto:contact@pulsepromote.world" class="link-inverse">
+                                        <span class="__cf_email__"
+                                              data-cfemail="f79e999198b7929a969e9bd994989a">contact@pulsepromote.world</span>
+                                    </a>
+                                    <br /> <a href="tel:9625392952" class="link-white hover">9625392952</a> <br />
+                                    <nav class="nav social social-white mt-4">
+                                        <a href="https://www.youtube.com/@PulsePromote">
+                                            <i class="uil uil-youtube"></i>
+                                        </a>
+                                        <a href="https://www.facebook.com/PulsePromote">
+                                            <i class="uil uil-facebook-f"></i>
+                                        </a>
+                                        <a href="https://www.instagram.com/promote.pulse/">
+                                            <i class="uil uil-instagram"></i>
+                                        </a>
+                                        <a href="https://twitter.com/PulsePromote"><i class="uil uil-twitter"></i></a>
+
+                                    </nav>
+                                    <!-- /.social -->
+                                </div>
+                            </div>
+                            <!-- /.offcanvas-footer -->
+                        </div>
+                        <!-- /.offcanvas-body -->
+                    </div>
+                    <!-- /.navbar-collapse -->
+                    <div class="navbar-other w-100 d-flex ms-auto">
+                        <ul class="navbar-nav flex-row align-items-center ms-auto">
+                            <!-- <li class="nav-item dropdown language-select text-uppercase">
+                            <a class="nav-link dropdown-item dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">En</a>
+                            <ul class="dropdown-menu">
+                                <li class="nav-item"><a class="dropdown-item" href="#">En</a></li>
+                                <li class="nav-item"><a class="dropdown-item" href="#">De</a></li>
+                                <li class="nav-item"><a class="dropdown-item" href="#">Es</a></li>
+                            </ul>
+                        </li>-->
+                            <li class="nav-item d-none d-md-block">
+                                <a href="http://localhost:17124/signin" class="nav-link dropdown-toggle ">Sign IN</a>
+                            </li>
+                            <li class="nav-item d-none d-md-block">
+                                <a href="http://localhost:17124/signup" class="btn btn-sm btn-primary rounded-pill">Sign UP</a>
+                            </li>
+                            <li class="nav-item d-lg-none" style="display: flex;    ">
+                                <a href="http://localhost:17124/signin" class="btn btn-sm btn-primary rounded-pill menuno "
+                                   style="margin-bottom: 5px; margin-right:10px;">Sign IN</a>
+                                <button class="hamburger offcanvas-nav-btn"><span></span></button>
+                            </li>
+                        </ul>
+
+                        <!-- /.navbar-nav -->
+                    </div>
+                    <!-- /.navbar-other -->
+                </div>
+                <!-- /.container -->
+            </nav>
+            <!-- /.navbar -->
+            <!-- Offcanvas navigation menu -->
+            <div class="offcanvas-nav">
+                <!-- Your navigation links or content here -->
+            </div>
+
+        </header>
+
+    </div>
+  
+    <style>
+        .f-w {
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 34px;
+        }
+
+        .text {
+            color: white;
+            border-right: 2px solid #000;
+            font-size: 48px;
+            font-family: "DM Serif Display";
+            color: rgb(255, 30, 0);
+        }
+
+        .card strong {
+            font-size: 17px;
+        }
+    </style>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-BX22VEWT1J');
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const accordionItems = document.querySelectorAll('.accordion-item');
+
+            // Add click event listener to each accordion header
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.card-header button');
+                const collapse = item.querySelector('.accordion-collapse');
+
+                header.addEventListener('click', function () {
+                    collapse.classList.toggle('show');
+                });
+            });
+        });
+    </script>
+
+    <!-- Your custom JavaScript -->
+    <script>
+        var typing = new Typed(".text", {
+            strings: ["", "Online Presence", "Brand Building"],
+            typeSpeed: 100,
+            backSpeed: 40,
+            loop: true,
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburgerButton = document.querySelector('.hamburger');
+            const offcanvasNav = document.querySelector('.offcanvas-nav');
+            const closeButton = document.querySelector('.close-bt.offcanvas-nav-btn');
+
+            hamburgerButton.addEventListener('click', function () {
+                offcanvasNav.classList.toggle('show');
+            });
+
+            closeButton.addEventListener('click', function () {
+                offcanvasNav.classList.remove('show');
+            });
+        });
+    </script>
+    <section class="wrapper bg-soft-primary">
+        <div class="container pt-10 pb-12 pt-md-14 pb-md-16 text-center">
+            <div class="row">
+                <div class="col-md-10 col-lg-8 col-xl-7 col-xxl-6 mx-auto">
+                    <h1 class="display-1 mb-3" style="color:#fff;">Terms and Conditions</h1>
+                    <!-- /nav -->
+                </div>
+                <!-- /column -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /.container -->
+    </section>
+    <!-- /section -->
+    <div class="container">
+        <div class="row gx-0">
+            <!-- /column -->
+            <div class="col-xl-12">
+                <section id="terms-conditions" class="wrapper pt-5">
+                    <div class="card">
+                        <div class="card-body p-10">
+                            <h2 class="mb-3">Introduction</h2>
+                            <p style="text-align: justify;">These are the Terms and Conditions of PulsePromote that govern how you use our website and services provided by us. By using our website, you agree to the Terms and Conditions and are bound by these terms. If you have any issue or do not agree, please don’t access our website.</p>
+                            <h2 class="mb-3">Use of Website</h2>
+                            <p style="text-align: justify;">
+                                By accessing our website, you are agreeing to comply with all the laws and regulations applicable. You are also agreeing to adhere to these Terms and Conditions whenever you use our website. With that, we would like to share some conditions that your use of our website is subject to:
+                            </p>
+                            <ul class="icon-list bullet-bg bullet-soft-primary">
+                                <li style="text-align: justify;"><span><i class="uil uil-check"></i></span><span>You cannot engage in any unauthorized, illegal, or improper activities on our website.</span></li>
+                                <li style="text-align: justify;"><span><i class="uil uil-check"></i></span><span>You are not allowed to infringe on the rights of anyone.</span></li>
+                                <li style="text-align: justify;"><span><i class="uil uil-check"></i></span><span>You will not do anything to disrupt the functioning or security of our website.</span></li>
+                                <li style="text-align: justify;"><span><i class="uil uil-check"></i></span><span>You are not supposed to engage in activities that may harm our and our affiliates’ reputations.</span></li>
+                            </ul>
+                            <h2 class="mb-3">Copyrights</h2>
+                            <p style="text-align: justify;">
+                                Every content of our website including but not limited to the texts, logos, images, graphics, videos, and audio materials are the property of PulsePromote and are protected by copyright laws. PulsePromote owns these copyrights or the content suppliers.
+                                <br />  It cannot be reproduced, modified, distributed, or shown publicly without our permission i.e., PulsePromote or the owner of the content for any personal or non-commercial use.
+                                <br /> If you believe that any part of content violates your copyrights, you can contact us immediately and provide the following:
+                            </p>
+
+                            <ul class="icon-list bullet-bg bullet-soft-primary">
+                                <li style="text-align: justify;"><span><i class="uil uil-check"></i></span><span>Description of the information about copyright work.</span></li>
+                                <li style="text-align: justify;"><span><i class="uil uil-check"></i></span><span>The location of the content that you found violation in.</span></li>
+                                <li style="text-align: justify;"><span><i class="uil uil-check"></i></span><span>Share your information like name, email address, contact, and address</span></li>
+                                <li style="text-align: justify;"><span><i class="uil uil-check"></i></span><span>Your written statement under the penalty of perjury that the information you have is correct and you are the owner.</span></li>
+                                <li style="text-align: justify;"><span><i class="uil uil-check"></i></span><span>Share your copyright notices at contact@pulsepromote.com</span></li>
+                            </ul>
+                            <h2 class="mb-3">Disclaimer</h2>
+                            <p style="text-align: justify;">
+                                We have our website provided on an “as is” and “as available” basis. We have no warranties, no matter whether they are expressed or implied, in regards to the accuracy, reliability, or completeness of the information & the services offered on our website.
+                                <br />There is no guarantee provided by us that our website is always error-free or uninterrupted. Following are the points that you agree to by using our website:
+                            </p>
+                            <ul class="icon-list bullet-bg bullet-soft-primary">
+                                <li style="text-align: justify;"><span><i class="uil uil-check"></i></span><span>Any harm, damages, or losses you may incur using our website, we are not responsible for that.</span></li>
+                                <li style="text-align: justify;"><span><i class="uil uil-check"></i></span><span>You will be using our website at your own risk.</span></li>
+                            </ul>
+                            <h2 class="mb-3">Indemnification</h2>
+                            <p style="text-align: justify;">
+                                By using our website, you are agreeing to indemnifying and holding us, our respective employees, officers, agents, and our affiliates harmless from and against all the claims, damages, losses, liabilities, costs, and expenses that arise by using our website.
+                                <br />These include any violation of the Terms and Conditions or any breach in the laws and regulations applicable.
+                            </p>
+                            <h2 class="mb-3">Modifications to Terms</h2>
+                            <p style="text-align: justify;">We have the right to update and modify these Terms and Conditions at any time without giving a prior notice. You are accepting the revised terms of our website by the continued use of it following these modifications. You must periodically review these Terms and Conditions as your responsibility to stay updated about the changes.</p>
+                            <h2 class="mb-3">Termination</h2>
+                            <p style="text-align: justify;">We have the right to terminate or suspend your access to our website any time, at our discretion, with or without any notice or causes. After termination, you immediately have to stop using our website.</p>
+                            <h2 class="mb-3">Contact Us</h2>
+                            <p style="text-align: justify;">
+                                For any queries or concerns about the Terms and Conditions mentioned here, please contact us at contact@pulsepromote.com.
+                                <br />By continuing to use our website, you are acknowledging that you have read, understood, and are agreeing to our Terms and Conditions.
+                            </p>
+
+                        </div>
+                        <!--/.card-body -->
+                    </div>
+                    <!--/.card -->
+                </section>
+            </div>
+            <!-- /column -->
+        </div>
+        <!-- /.row -->
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+
+    <!--mY dIVISION end-->
+    <!-- /.content-wrapper -->
+    <footer class="bg-light">
+        <div class="container py-13 py-md-4">
+            <div class="row gy-6 gy-lg-0" style="justify-content: center;">
+                <div class="col-md-12 row">
+                    <div class="col-md-2" style="margin: 0 auto 5px auto; display: flex; justify-content: center; ">
+                        <nav class="nav social ">
+                            <a href="https://www.youtube.com/@@PulsePromote" target="_blank">
+                                <i class="uil uil-youtube"></i>
+                            </a>
+                            <a href="https://www.facebook.com/PulsePromote" target="_blank">
+                                <i class="uil uil-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/promote.pulse/" target="_blank">
+                                <i class="uil uil-instagram"></i>
+                            </a>
+                            <a href="https://twitter.com/PulsePromote" target="_blank">
+                                <i class="uil uil-twitter"></i>
+                            </a>
+
+                            <div class="col-md-2" style="margin: 0 auto 5px auto;">
+
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="col-md-12 row">
+                    <div class="col-md-12 col-lg-6" style="align-items: center; margin:0 auto;">
+                        <div class="widget">
+
+                            <ul class="list-unstyled text-reset mb-0"
+                                style="flex-flow: wrap;display: flex;align-items: center;justify-content: space-evenly;">
+                                <li><a href="http://localhost:17124/about.html">About Us</a></li>
+                                <li><a href="http://localhost:17124/contact.html">Contact Us</a></li>
+                                <li><a href="http://localhost:17124/terms-and-condition.html">Terms & Conditions</a></li>
+                            </ul>
+                        </div>
+                        <!-- /.widget -->
+                    </div>
+                </div>
+            </div>
+            <!--/.row -->
+        </div>
+        <!-- /.container -->
+    </footer>
+    <footer class="bg-dark  text-inverse">
+        <div class="container-lg py-13 py-md-5">
+            <div class="row gy-6 gy-lg-0" style="
+    justify-content: center;
+    text-align: center;">
+                <div class="col-md-4 col-lg-4">
+                    <div class="widget">
+
+                        <img class="mb-4" src="http://localhost:17124/Website/assets/img/logo.png" alt="">
+                        <p class="mb-4" style="color:#fff;">© 2024 PulsePromote. All rights reserved.</p>
+                    </div>
+                    <!-- /.widget -->
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="progress-wrap">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    <script data-cfasync="false" src="../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <!-- <script src="~/Website/assets/js/plugins.js"></script>
+    <script src="~/Website/assets/js/theme.js"></script> -->
+    <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <!--<script src="pulsepromote-theme-js/theme.js"></script>-->
+    <script src="../js/theme.js"></script>
+    <!--<script src="pulsepromote-theme-js/theme.js"></script>-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"
+            integrity="sha512-uKQ39gEGiyUJl4AI6L+ekBdGKpGw4xJ55+xyJG7YFlJokPNYegn9KwQ3P8A7aFQAUtUsAQHep+d/lrGqrbPIDQ=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@iconscout/unicons@4.0.8/script/monochrome/bundle.min.js"></script>
+    <!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>-->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const accordionItems = document.querySelectorAll('.accordion-item');
+
+            // Add click event listener to each accordion header
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.card-header button');
+                const collapse = item.querySelector('.accordion-collapse');
+
+                header.addEventListener('click', function () {
+                    collapse.classList.toggle('show');
+                });
+            });
+        });
+    </script>
+
+    <!-- Your custom JavaScript -->
+    <script>
+        var typing = new Typed(".text", {
+            strings: ["", "Brand Visibility", "Business Presence"],
+            typeSpeed: 100,
+            backSpeed: 40,
+            loop: true,
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburgerButton = document.querySelector('.hamburger');
+            const offcanvasNav = document.querySelector('.offcanvas-nav');
+            const closeButton = document.querySelector('.close-bt.offcanvas-nav-btn');
+
+            hamburgerButton.addEventListener('click', function () {
+                offcanvasNav.classList.toggle('show');
+            });
+
+            closeButton.addEventListener('click', function () {
+                offcanvasNav.classList.remove('show');
+            });
+
+        });
+    </script>
+
+    <!-- <script>
+        $(document).ready(function () {
+            $("#buy-service").click(function () {
+                $("#show-drop").css("display", "block");
+            });
+        });
+    </script> -->
+</body>
+
+</html>

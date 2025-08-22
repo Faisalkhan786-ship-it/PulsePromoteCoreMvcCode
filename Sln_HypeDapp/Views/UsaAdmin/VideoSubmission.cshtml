@@ -1,0 +1,168 @@
+﻿@model BussinessLogicLayer.UserModels.TaskMasterModelAnother
+@{
+    ViewData["Title"] = "VideoSubmission";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<form asp-controller="UsaAdmin" asp-action="VideoSubmission">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="box box-primary">
+                            <div class="panel-body">
+                                <div class="panel-title">
+                                    <h4>Video Submission List</h4>
+                                </div>
+
+                                <div class="form-group" style="display:flex;">
+                                    <a class="btn btn-warning" style=" margin-right:20px" href="@Url.Action("VideoSubmission","UsaAdmin")">Refresh</a>
+                                    <button class="btn btn-info"
+                                            style="">
+                                        Video Submission : @TempData["Count"]
+                                    </button>
+                                    <h3>@TempData["Counts"]</h3>
+                                </div>
+                                <button onclick="fnClickOnApproved()" type="button" class="btn btn-primary"
+                                        style="" id="btnwithdrawal">
+                                    Delete Selected Task
+                                </button>
+                                <div class="panel-body" style="overflow:auto;">
+                                    <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                                        <thead>
+                                            <tr class="bg-pale-dark">
+                                                <th style="text-align:center">Sr.No.</th>
+                                                <th style="text-align:center">
+                                                    <input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /> Select All
+                                                </th>
+                                                <th style="text-align:center">Name</th>
+                                                <th style="text-align:center">Upload_Link</th>
+                                                <th style="text-align:center">Category</th>
+                                                <th scope="col">VSubmission_Date</th>
+                                                <th style="text-align:center">Login_Id</th>
+                                                <th style="text-align:center">VSubmissionImg</th>
+                                                <th style="text-align:center">Phone_No</th>
+                                                <th style="text-align:center">Email_Id</th>
+                                                <th style="text-align:center">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{ int a = 1;}
+                                            @if (Model.list != null)
+                                            {
+                                                foreach (var item in Model.list)
+                                                {
+                                            <tr>
+                                                <td style="text-align:center">@a</td>
+                                                <td style="text-align:center"><input type="checkbox" name="singleCheck" value="@item.Id" id="@item.Id" class="chkres" /></td>
+                                                <td style="text-align:center" height="">@item.Name </td>
+                                                <td> <a href="@item.UploadLink" target="_blank" style="text-align: center">@item.UploadLink </a> </td>
+                                                <td style="text-align:center">@item.Category </td>
+                                                 <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                    @item.VSubmissionDate
+                                                </td>
+                                                <td style="text-align:center" height="">@item.LoginID </td>
+                                                @if (item.VSubmissionImg != "")
+                                                {
+                                                    <td style="text-align:center">
+                                                        <a href="/YoutubeFbInstaCaptimg/@item.VSubmissionImg" target="_blank">
+                                                            <img src="/YoutubeFbInstaCaptimg/@item.VSubmissionImg" alt="Comment Image" style=" height: 100px; width: 150px;">
+                                                        </a>
+                                                    </td>
+                                                }
+                                                else
+                                                {
+                                                    <td style="text-align:center">
+                                                        No Image
+                                                    </td>
+                                                }
+                                                <td style="text-align:center"> @item.Phoneno  </td>
+                                                <td style="text-align:center">@item.EmailId </td>
+                                               
+                                                <td align="center">
+                                                    <input onclick="return fnDeleteTask(@item.Id)" type="button" class="btn btn-danger" value="Delete" />
+                                                </td>
+                                            </tr>
+                                                    a++;
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+<script>
+    function fnDeleteTask(userid) {
+        var confirmation = confirm('Are you sure Delete this Records');
+        if (confirmation) {
+            alert("Are you sure Delete.");
+            window.location.href = "/UsaAdmin/DeleteVideoSub?userid=" + userid + "";
+        }
+    }
+</script>
+<script>
+
+    function fnClickOnApproved() {
+        var result = $('input[type=checkbox]:checked:lt(5000)').map(function (_, el) {
+            return $(el).val();
+        }).get();
+
+        if ($.inArray("on", result) !== -1) {
+            var itemtoRemove = "on";
+            result.splice($.inArray(itemtoRemove, result), 1);
+        }
+        if (result != "") {
+            /*  alert(result);*/
+            if (confirm("Are you sure you want Delete selected task ?")) {
+                $.ajax({
+                    url: '/UsaAdmin/DeleteVideoSubmission',
+                    type: "POST",
+                    data: { SofOrderList: result },
+                    dataType: "json",
+                    traditional: true,
+                    success: function (html) {
+                        location.reload();
+                        alert("Delete succesfully")
+                    }
+                });
+            }
+        }
+    }
+</script>
+<script>
+
+    function check_uncheck_checkbox(isChecked) {
+        if (isChecked) {
+            $('input[class="chkres"]').each(function () {
+                this.checked = true;
+            });
+        } else {
+            $('input[class="chkres"]').each(function () {
+                this.checked = false;
+            });
+        }
+    }
+
+</script>

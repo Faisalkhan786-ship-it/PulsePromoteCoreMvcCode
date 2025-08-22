@@ -1,0 +1,79 @@
+﻿@model BussinessLogicLayer.UserModels.MobilePlanModel
+@{
+
+}
+
+<div id="divView">
+    <div class="brouse_plan_wrap" style=" height: 359px !important; overflow-y: scroll;">
+        <div class="plan_heading">
+            <h5>Browse Plan</h5>
+        </div>
+        @if (ViewBag.msg != null)
+        {
+            <div class="paln_brand_heading pt-3">
+                <label id="selectedOperator" style=" font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #000;">Selected Operator:@ViewBag.msg</label>
+            </div>
+        }
+        else
+        {
+            <div class="paln_brand_heading pt-3">
+                <label id="selectedOperator" style=" font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #000;">Selected Operator Name will appear here</label>
+            </div>
+        }
+
+        <div class="plan_nav">
+            <ul>
+                @if (Model?.tasklists != null && Model.tasklists.Any())
+                {
+                    @foreach (var item in Model.tasklists)
+                    {
+                        <li>
+                            <a class="@(item.IsActive ? " active add_active" : "add_active" )"
+                               href="javascript:void(0)" onclick="getRechargeTypeId(@item.RechargeId)">
+                                @item.RechargeType
+                            </a>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th style="text-align: center;">Circle</th>
+                    <th style="text-align:center;">PlanType</th>
+                    <th style="text-align:center;">Data</th>
+                    <th style="text-align:center;">Validity</th>
+                    <th style="text-align:center;">Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int a = 1;
+                }
+                @if (Model.listRecharge != null && Model.listRecharge.Any())
+                {
+                    foreach (var item in Model.listRecharge)
+                    {
+                        <tr>
+                            <td style="text-align:center"> @item.circleId </td>
+                            <td style="text-align:center"> @item.shortDesc </td>
+                            <td style="text-align:center"> @item.longDesc </td>
+                            <td style="text-align:center"> @item.validity </td>
+                            <td class="btn btn-primary" style=" width: 100%; padding: 0px; margin: 5px; color:#000" onclick="setAmountToInput(@item.amount)">
+                                @item.amount
+                            </td>
+                        </tr>
+                        a++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3">No data available</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

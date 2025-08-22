@@ -1,0 +1,212 @@
+﻿@model BussinessLogicLayer.UserModels.TaskModel
+@{
+    ViewData["Title"] = "UnApproved Task List";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+
+<div class="content-wrapper">
+
+    <section class="content">
+        <div class="row">
+
+            <div class="col-xs-12 col-sm-12">
+                <div class="panel panel-bd lobidrag">
+                    <div class="col-xs-12 col-sm-12">
+                        <div class="panel panel-bd lobidrag">
+                            <div class="panel-heading">
+                                <div class="panel-title">
+                                    <h4>UnApproved Task  List</h4>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="panel-body">
+                                    <div class="row">
+                                            <button onclick="fnClickOnApproved()" type="button" class="btn btn-primary"
+                                                    style="" id="btnwithdrawal">
+                                                Approved Selected Task
+                                            </button>
+                                            <button onclick="return fnClickOnReject()" class="btn btn-warning"
+                                                    style="" id="btnSaveandUpdate">
+                                                Reject Selected Task
+                                            </button>
+                                            <button class="btn btn-info"
+                                                    style="">
+                                                UnApproved Task Count : @TempData["Count"]
+                                            </button>
+                                            <a class="btn btn-green" href="@Url.Action("ExporttoexcelUnApprovedTaskList","UsaAdmin")">Export TO Excell</a>
+                                        <br /><h4 style="color:orangered">@TempData["CategoryMessage"] </h4>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="box box-primary">
+
+                        <div class="panel-body">
+                            <div class="panel-body" style="overflow:auto;">
+                                <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                                    <thead>
+                                        <tr class="bg-pale-dark">
+                                            <th style="text-align:center">Sr.No.</th>
+                                            <th style="text-align:center">
+                                                <input type="checkbox" name="checkall" id="checkall" onClick="check_uncheck_checkbox(this.checked);" /> Select All
+                                            </th>
+
+
+                                            <th style="text-align:center">TaskURL</th>
+                                            <th style="text-align:center">Uploaded Image  </th>
+                                            <th style="text-align:center">Package </th>
+                                            <th style="text-align:center">Date </th>
+                                            <th style="text-align:center">LoginId</th>
+                                            <th style="text-align:center">Comment</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        @{ int a = 1;}
+                                        @if (Model.list != null)
+                                        {
+                                            foreach (var item in Model.list)
+                                            {
+                                                <tr>
+                                                    <td style="text-align:center">@a</td>
+                                                    <td style="text-align:center"><input type="checkbox" name="singleCheck" value="@item.Id" id="@item.Id" class="chkres" /></td>
+
+                                                    <td style="text-align:center" height="">@item.Taskurl </td>
+                                                    <td style="text-align:center">
+                                                        @if (item.Image == "")
+                                                        {
+                                                            <b style="color:orangered">It Is Youtube Shared URL Task</b>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a href="/YoutubeFbInstaCaptimg/@item.Image" target="_blank">
+                                                                <img src="/YoutubeFbInstaCaptimg/@item.Image" alt="Comment Image" style=" height: 50px; width: 50px;">
+                                                            </a>
+                                                        }
+
+                                                    </td>
+
+                                                    <td style="text-align:center"> @item.PackagName  </td>
+
+                                                    <td style="text-align:center">@item.Date </td>
+                                                    <td style="text-align:center">
+                                                        <input type="hidden" id="hdnRegNo" class="hdnRegNoc" />
+                                                        @item.LoginId
+
+                                                    </td>
+
+                                                    <td style="text-align:center">@item.Comment</td>
+
+                                                </tr>
+                                                a++;
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+
+    function fnClickOnApproved() {
+        var result = $('input[type=checkbox]:checked:lt(5000)').map(function (_, el) {
+            return $(el).val();
+        }).get();
+
+        if ($.inArray("on", result) !== -1) {
+            var itemtoRemove = "on";
+            result.splice($.inArray(itemtoRemove, result), 1);
+        }
+        if (result != "") {
+            /*  alert(result);*/
+            if (confirm("Are you sure you want approve selected task ?")) {
+                $.ajax({
+                    url: '/UsaAdmin/ApproveTaskById',
+                    type: "POST",
+                    data: { SofOrderList: result },
+                    dataType: "json",
+                    traditional: true,
+                    success: function (html) {
+                        location.reload();
+                        alert("Approve succesfully")
+                    }
+                });
+            }
+        }
+
+    }
+
+    function fnClickOnReject() {
+        var result = $('input[type=checkbox]:checked:lt(5000)').map(function (_, el) {
+            return $(el).val();
+        }).get();
+
+        if ($.inArray("on", result) !== -1) {
+            var itemtoRemove = "on";
+            result.splice($.inArray(itemtoRemove, result), 1);
+        }
+        if (result != "") {
+            /*  alert(result);*/
+            if (confirm("Are you sure you want approve Reject task ?")) {
+                $.ajax({
+                    url: '/UsaAdmin/RejectTaskById',
+                    type: "POST",
+                    data: { SofOrderList: result },
+                    dataType: "json",
+                    traditional: true,
+                    success: function (html) {
+                        location.reload();
+                        alert("UnApprove succesfully")
+                    }
+                });
+            }
+        }
+    }
+</script>
+<script>
+
+    function check_uncheck_checkbox(isChecked) {
+        if (isChecked) {
+            $('input[class="chkres"]').each(function () {
+                this.checked = true;
+            });
+        } else {
+            $('input[class="chkres"]').each(function () {
+                this.checked = false;
+            });
+        }
+    }
+
+</script>
+

@@ -1,0 +1,170 @@
+﻿
+@model BussinessLogicLayer.UserModels.SupportModel
+@{
+    ViewData["Title"] = "SupportDetail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .card-title {
+        margin-bottom: 1rem;
+    }
+</style>
+
+<div class="content-page">
+    <div class="container-fluid">
+        <div class="page-title-box">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="#">Support</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">/ Existing Ticket / SupportOpen</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <form method="post">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="card bshadow-soft">
+                        <div class="card-body">
+                            <div class="card-heading">
+                                <div class="btn-group">
+                                    <a class="btn btn-primary" href="../Member/Support"><i class="fa fa-list"></i>New Ticket</a>
+                                </div>
+                            </div>
+
+                            <div class="row" style="font-size: 15px;">
+
+                                <div class="col-md-2">
+                                    Ticket# :
+                                </div>
+                                <div class="col-md-10">
+                                    <asp:Label ID="lblticket" runat="server" Text="Label">@ViewBag.lblticket</asp:Label>
+                                </div>
+                                <div class="col-md-2">
+                                    Category :
+                                </div>
+                                <div class="col-md-10">
+                                    <asp:Label ID="lblcategory" runat="server" Text="Label">@ViewBag.lblcategory</asp:Label>
+                                </div>
+                                <div class="col-md-2">
+                                    Subject :
+                                </div>
+                                <div class="col-md-10">
+                                    <asp:Label ID="lblsubject" runat="server" Text="Label">@ViewBag.lblsubject</asp:Label>
+                                </div>
+                                <div class="col-md-2">
+                                    Message :
+                                </div>
+                                <div class="col-md-10">
+                                    <asp:Label ID="lblmessage" runat="server" Text="Label">@ViewBag.lblmessage</asp:Label>
+                                </div>
+                                <div class="col-md-2">
+                                    Date :
+                                </div>
+                                <div class="col-md-10">
+                                    <asp:Label ID="lbldate" runat="server" Text="Label">@ViewBag.lbldate</asp:Label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <h4 style="text-align: center; color: red">
+                    <asp:Label runat="server" ID="lblmessage1">@TempData["Message"]</asp:Label>
+                </h4>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card bshadow-soft">
+                        <div class="card-body">
+                            <div class="card-heading">
+                                <h4 class="card-title">Question</h4>
+                            </div>
+
+                            <div class="row" style="text-align: left">
+                                <table class="table nohighlit">
+                                    <tbody id="SupportDetailid2" style="text-align: left">
+
+                                        @if (Model.questionList != null)
+                                        {
+                                            foreach (var item in Model.questionList)
+                                            {
+                                                <tr><td colspan='2' style='text-align:left;'><h6 style='color: #18a594'> Query At @item.Date</h6></td></tr>
+                                                <tr><td>My Query :- </td><td class='text-left'><span class='buy-text' style='color: #18a594'>@item.question</span></td></tr>
+                                            }
+                                        }
+
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <input type="button" class="btn btn-primary" value="Reply" id="btnReply" onclick="showDiv()" />
+
+
+                            <div class="row" style="display: none" id="rplyDiv">
+                                <br />
+                                <h4>
+                                    <asp:Label ID="lblrply" runat="server" />
+                                </h4>
+                                <div class="row" style="text-align: center">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control" required asp-for="Query" id="Query" name="Query" Height="100" Width="400" placeholder="Enter Your Reply Here..." />
+                                        </div>
+                                    </div>
+
+                                    @if (ViewBag.datebutonhideshow == 1)
+                                    {
+                                        <div class="col-md-2">
+                                            <div class="form-group">
+                                                <input type="submit" class="btn btn-primary" value="Submit" />
+                                            </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <h6 style="color:blue">You can generate Ticket on the 5th, 10th,15th,20th,25th and 30 of Every Month.</h6>
+                                    }
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bshadow-soft">
+                        <div class="card-body">
+                            <div class="card-heading">
+                                <h4 class="card-title" style="color: black">Answer</h4>
+                            </div>
+
+                            <table class="table nohighlit">
+                                @if (Model.answerlist != null)
+                                {
+                                    foreach (var item in Model.answerlist)
+                                    {
+                                        <tr><td colspan='2' style='    text-align: left;'><h6 style='color:#db7177'> Reply By Operator At -  @item.Date</h6></td></tr>
+                                        <tr><td>Explanation :-</td><td class='text-left'><span class='buy-text' style='color:#db7177'>@item.answer</span></td></tr>
+                                    }
+                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    function showDiv() {
+        $("#rplyDiv").show();
+        $("#btnReply").hide();
+    }
+</script>
+

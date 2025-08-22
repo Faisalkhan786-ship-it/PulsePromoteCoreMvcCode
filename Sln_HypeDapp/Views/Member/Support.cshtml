@@ -1,0 +1,335 @@
+﻿@model BussinessLogicLayer.UserModels.SupportModel
+@{
+    ViewData["Title"] = "Support";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@if (TempData["JavaScriptFunction"] != null)
+{
+    <script>
+        $(document).ready(function () {
+            $("#myModal2").modal('show');
+        });
+    </script>
+}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+<!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6320732434042461"
+        crossorigin="anonymous"></script>-->
+<!-- PP Horizontal -->
+
+<!--<script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+</script>-->
+<div id="myModal2" class="modal fade" tabindex="-1" onclick="fnHideModel2Popup()" style="cursor:pointer">
+    <div class="modal-dialog modal-confirm  text-center">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="icon-box" style="height: 100px; width: 100px;">
+                    <img alt="logo" src="~/img/logo.png" style="width: 82px; margin: 5px auto;">
+                </div>
+            </div>
+            <div>
+                <div class="layout-spacing">
+                    <div class="widget widget-activity-three" style="padding: 0 10px; margin-top: 20px;">
+                        <div class="widget-heading">
+                            <label id="jhbvjv" style=" font-size: 14px; margin-top: auto; margin-bottom: auto; margin-left: 10px; color:red !important ;" class="text-center">@TempData["Message"]</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="margin-top: 20px; padding: 0;">
+                <button style="margin: 0 auto; width: 219px; background-color: #06976d;"
+                        class="btn btn-info btn-block" data-dismiss="modal">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content-page">
+    <div class="container-fluid">
+        @*<ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-6320732434042461"
+             data-ad-slot="5938833134"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>*@
+        <div class="page-title-box">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <ol class="breadcrumb ">
+                        <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="#">Help Desk</a></li>
+                        <li class="breadcrumb-item active" aria-current="page"> Create Ticket</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+        <!-- row -->
+        <div class="row">
+            <div class="col-xl-12 col-lg-12">
+                <div class="card ">
+                    <div class="card-header">
+                        <h6 class="title">Generate Ticket</h6>
+                        <a class="btn btn-primary" style="margin-right:15px;" href="../Member/SupportDetail"><i class="fa fa-list"></i>Ticket List</a>
+                    </div>
+                    <form class="profile-form" method="post">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-xl-6 col-lg-6">
+                                    <div class="row">
+                                        <div class="col-sm-12 m-b30">
+                                            <label class="form-label" for="exampleInputEmail1"><strong>From:</strong></label>
+                                            <input name="LoginId" asp-for="LoginId" type="text" id="LoginId" disabled="disabled" value="@TempData["LoginId"]" class="form-control" style="color:black;">
+                                            <input type="hidden" name="Name" asp-for="Name" id="Name" value="@TempData["Name"]" style="color:black;">
+                                            <input type="hidden" asp-for="HdnLoginId" name="HdnLoginId" id="HdnLoginId" value="@TempData["LoginId"]">
+                                        </div>
+                                        <div class="col-sm-12 m-b30">
+                                            <label class="form-label" for="exampleInputEmail1"><strong>Category:</strong></label>
+                                            @Html.DropDownListFor(m => m.CategoryId, (IEnumerable<SelectListItem>)ViewBag.CategoryList, "Select Category", new { @class = "form-control", style = "width:100%; color:black;" })
+                                        </div>
+                                        <div class="col-sm-12 m-b30" id="text1">
+                                            <label class="form-label" for="mobile"><strong>Subject:</strong></label>
+                                            <input name="Subject" asp-for="Subject" type="text" id="Subject" class="form-control"><span style="color: red;" id="subject"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xl-6 col-lg-6">
+                                    <div class="row">
+                                        <div class="col-sm-12 m-b30">
+                                            <label class="form-label" for="mobile"><strong>Message:</strong></label>
+                                            <textarea name="Message" asp-for="Message" rows="2" cols="20" id="Message" class="form-control" maxlength="500" style="width:100%;height: 180px;"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="d-flex" style="justify-content: start;">
+
+                                        @if (ViewBag.datebutonhideshow == 1)
+                                        {
+                                            @if (Convert.ToInt32(ViewBag.RunningTicketCount) == 0)
+                                            {
+                                                <input type="submit" name="ctl00$ContentPlaceHolder1$btnSelectProfileMode" value="Submit" onclick="return fnValidate();" id="ctl00_ContentPlaceHolder1_btnSelectProfileMode" class="btn btn-primary">
+
+                                            }
+                                            else
+                                            {
+
+                                                <h6 style="color:orangered">Thank you for reaching out to us. Your request has been received, and a support ticket has been created. Our team will review it and respond personally within 24 hours.</h6>
+                                            }
+                                            <span id="ctl00_ContentPlaceHolder1_lblMsg" class="errorMsg" style="color:Red;"></span>
+                                            <label style=" font-size: 20px; color: red !important;" class="text-center">@TempData["Message"]</label>
+                                        }
+                                        else
+                                        {
+                                            <h6 style="color:blue">You can generate Ticket on the 5th, 10th,15th,20th,25th and 30 of Every Month.</h6>
+                                        }
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+        @*<ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-6320732434042461"
+             data-ad-slot="5938833134"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>*@
+    </div>
+</div>
+<script>
+    function fnValidate() {
+        debugger;
+        var from = $("#LoginId").val();
+        var category = $("#CategoryId option:selected").val();
+        var subject = $("#Subject").val();
+        var message = $("#Message").val();
+
+
+        if (from == "" || from == undefined) {
+            $("#myModal").modal('show');
+            $("#lblmessageInfo").html("Please Enter UserId.");
+            $("#SponserId").focus();
+            return false;
+        }
+
+        if (category == "" || category == "Select Category") {
+            $("#myModal").modal('show');
+            $("#lblmessageInfo").html("Please Select Category.");
+            $("#SponserName").focus();
+            return false;
+        }
+
+
+        if (subject == "" || subject == undefined) {
+            $("#myModal").modal('show');
+            $("#lblmessageInfo").html("Please Enter Subject.");
+            $("#CountryId").focus();
+            return false;
+        }
+
+
+        if (message == "" || message == undefined) {
+            $("#myModal").modal('show');
+            $("#lblmessageInfo").html("Please Enter Message.");
+            $("#Mobile").focus();
+            return false;
+        }
+
+
+
+    }
+</script>
+
+
+
+<div id="myModal" class="modal fade" tabindex="-1" onclick="fnHideModelPopup()" style="cursor:pointer">
+    <div class="modal-dialog modal-confirm  text-center">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="icon-box" style="height: 100px; width: 100px;">
+                    <img src="~/CategoriesImages/Pulse.JPG.jpg" style="width: 100px; margin: 5px auto;">
+                </div>
+            </div>
+            <div>
+                <div class="layout-spacing">
+                    <div class="widget widget-activity-three" style="padding: 0 10px; margin-top: 20px;">
+                        <div class="widget-heading">
+                            <label id="lblmessageInfo" style=" font-size: 20px; color: #000;" class="text-center"></label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer" style="margin-top: 20px; padding: 0;">
+                <button style="margin: 0 auto; width: 219px; background-color: #06976d;"
+                        class="btn btn-info btn-block" data-dismiss="modal">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function fnHideModelPopup() {
+        $("#myModal").modal('hide');
+    }
+
+    function fnHideModel2Popup() {
+        $("#myModal2").modal('hide');
+    }
+</script>
+
+<style type="text/css">
+    .modal-confirm {
+        color: #636363;
+        width: 100%;
+    }
+
+        .modal-confirm .modal-content {
+            padding: 20px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .modal-confirm .modal-header {
+            border-bottom: none;
+            position: relative;
+        }
+
+        .modal-confirm h4 {
+            text-align: center;
+            font-size: 26px;
+            margin: 30px 0 -15px;
+        }
+
+        .modal-confirm .form-control, .modal-confirm .btn {
+            min-height: 40px;
+            border-radius: 3px;
+        }
+
+        .modal-confirm .close {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        .modal-confirm .modal-footer {
+            border: none;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .modal-confirm .icon-box {
+            color: #fff;
+            position: absolute;
+            margin: 0 auto;
+            left: 0;
+            right: 0;
+            top: -70px;
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            z-index: 9;
+            background: #0f0f0f;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);
+        }
+
+            .modal-confirm .icon-box i {
+                font-size: 58px;
+                position: relative;
+                top: 3px;
+            }
+
+            .modal-confirm .icon-box img {
+                display: block;
+                margin-bottom: 10px;
+            }
+
+        .modal-confirm.modal-dialog {
+            margin-top: 80px;
+        }
+
+        .modal-confirm .btn {
+            color: #fff;
+            border-radius: 4px;
+            background: #06976d;
+            text-decoration: none;
+            transition: all 0.4s;
+            line-height: normal;
+            border: none;
+        }
+
+            .modal-confirm .btn:hover, .modal-confirm .btn:focus {
+                background: #e2ca1b;
+                outline: none;
+            }
+
+    .trigger-btn {
+        display: inline-block;
+        margin: 100px auto;
+    }
+</style>
+
+<!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6320732434042461"
+        crossorigin="anonymous"></script>-->
+<!-- PP Horizontal -->
+
+<!--<script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+</script>-->

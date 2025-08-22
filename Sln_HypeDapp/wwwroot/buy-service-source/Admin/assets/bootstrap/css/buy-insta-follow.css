@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Mukta:wght@200;300;400;500;600;700;800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+/* font-family: "Mukta", sans-serif;
+font-family: "Roboto", sans-serif;
+font-family: "Poppins", sans-serif;
+font-family: "Lato", sans-serif; */
+.first-heading h2{
+    font-size: 35px;
+}
+.first-heading h2 span{
+    color: #3c65cc;
+}
+.contain-division{
+    display: flex;
+    gap: 20px;
+}
+.contain-division .three-d{
+    width: 30%;
+    /* background-color:#ff004f; */
+    border-radius: 8px;
+    text-align: center;
+    padding: 25px;
+    transition: .5s;
+}
+.contain-division .three-d:hover{
+    transform: translateY(-10px);
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+.contain-division .three-d .logo-div img{
+    width: 80px;
+}
+.heading-div h3{
+    font-size: 22px;
+    margin-top: 10px;
+    color:#4a4646 ;
+}
+.heading-div p{
+    font-size: 16px;
+    text-align: center;
+    margin-top: 10px;
+    font-family: "Poppins", sans-serif
+}
+.faq{
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+.faq-content{
+    /* border: 1px solid #cc2b2b; */
+    border-radius: 8px;
+    border-top: none;
+}
+.faq-content .paragraph-faq p{
+    text-align: justify;
+}
+.faq-heading{
+    background-color: #3c65cc;
+    color: #fff;
+}
+h1,h2,h3,h4,p{
+    font-family: "Poppins", sans-serif
+}
+@media only screen and (max-width:901px){
+    .contain-division{
+        flex-direction: column;
+    }
+    .contain-division .three-d{
+        width: 100%;
+    }
+}
+@media only screen and (min-width:1100px){
+    .contain-division .three-d{
+        width: 32%;
+    }
+}
+@media only screen and (min-width:1300px){
+    .contain-division .three-d{
+        width: 32%;
+    }
+}

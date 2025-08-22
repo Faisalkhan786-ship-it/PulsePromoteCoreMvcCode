@@ -1,0 +1,95 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.ChangeRespomserModel
+@{
+    ViewData["Title"] = "ChangeSponsor";
+    Layout = "~/Views/Shared/_adminlayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<form method="post">
+    <div class="content-wrapper">
+
+        <section class="content">
+            <div class="row">
+
+                <h5 class="content-header">
+                    Change  Introducer
+                </h5>
+
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="panel-heading">
+                            <section class="content">
+                                <div class="row">
+                                    <!-- left column -->
+                                    <div class="col-md-2"></div>
+                                    <div class="col-md-8">
+                                        <!-- general form elements -->
+                                        <div class="box box-primary">
+                                            <div class="box-header with-border">
+                                                <h3 class="box-title">Change Sponsor</h3>
+                                            </div>
+                                            <!-- /.box-header -->
+                                            <!-- form start -->
+                                            <div class="box-body">
+                                                <div class="form-group">
+
+                                                    <div class="col-sm-12">
+                                                        <div class="col-sm-6">
+                                                            <label>Enter User ID</label>
+                                                            <input ID="loginId2" required="required"  asp-for="loginId2" type="text" class="form-control"
+                                                                   runat="server" Placeholder="Enter User ID" onchange="fnCheckUserName()">
+                                                            <label id="Name" style="color:blue"></label>
+                                                            <label style="color:red">@TempData["Errorms"]</label>
+                                                        </div>
+
+                                                        <div class="col-sm-6">
+                                                            <label>New Sponsorid</label>
+
+                                                            <input ID="Sponsorid" required="required" asp-for="Sponsorid" type="text" class="form-control"
+                                                                   runat="server" Placeholder="Enter New Sponsor ID" onchange="fnCheckSponserName()">
+                                                            <label id="SponsorName" style="color:blue"></label>
+                                                            <label style="color:red">@TempData["Errormsg"]</label>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12" style="margin-top: 10px;">
+                                                        <div class="col-md-4">
+                                                            <button type="submit" class="btn form-control btn-success" name="BtnClick" ID="btnchangeSponsor" value="btnchangeSponsor">Change Sponsor</button>
+                                                            <label style="color:green">@TempData["mesg3"]</label>
+                                                            <label style="color:red">@TempData["msgReject3"]</label>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <!-- /.box-body -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2"></div>
+                                </div>
+                            </section>                
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</form>
+
+
+
+

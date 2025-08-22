@@ -1,0 +1,222 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "shopcategory";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+
+<form asp-controller="UsaAdmin" asp-action="shopcategory" method="post">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="panel panel-bd lobidrag">
+                                <div class="panel-heading">
+                                    <div class="panel-title">
+                                        <h4>Shop Category</h4>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <labl>Category Name</labl>
+                                                <input type="text" required="required" asp-for="CategoryName" id="CategoryName" name="CategoryName" class="form-control" placeholder="Enter Category Name" value="@Model.CategoryName" />
+                                                <input type="hidden" asp-for="CategoryId" id="CategoryId" name="CategoryId" value="@Model.CategoryId" />
+                                                @* <input type="hidden" asp-for="ids" id="ids" name="ids" value="@Model.id" />*@
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <labl>Category Url</labl>
+                                                <input type="text" required="required" asp-for="CategoryUrl" id="CategoryUrl" name="CategoryUrl" class="form-control" placeholder="Enter Post Category Url" value="@Model.CategoryUrl" />
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <label>Category Rank</label>
+                                                <input type="number" required="required" asp-for="categoryRank" id="categoryRank" name="categoryRank" class="form-control" placeholder="Enter category Rank" min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                                            </div>
+
+                                            @*<div class="col-lg-4">
+                                                    <labl>Category Rank</labl>
+                                                    <input type="text" required="required" asp-for="categoryRank" id="categoryRank" name="categoryRank" class="form-control" placeholder="Enter category Rank" value="@Model.categoryRank" />
+                                                </div>*@
+                                        </div>
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-lg-2">
+                                            </div>
+                                            @if (Convert.ToInt32(Model.CategoryId) != 0)
+                                            {
+                                                <div class="col-lg-4">
+                                                    <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-primary"
+                                                            style="" id="btnwithdrawal" asp-action="shopcategory" asp-controller="UsaAdmin">
+                                                        Update
+                                                    </button>
+                                                    <a class="btn btn-primary" href="@Url.Action("shopcategory","UsaAdmin")">Refresh</a>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="col-lg-4">
+                                                    <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-primary"
+                                                            style="" id="btnSaveandUpdate" asp-action="shopcategory" asp-controller="UsaAdmin">
+                                                        Submit
+                                                    </button>
+                                                    <a class="btn btn-primary" href="@Url.Action("shopcategory","UsaAdmin")">Refresh</a>
+                                                </div>
+                                            }
+                                            <br /><h4 style="color:orangered">@TempData["CategoryMessage"] </h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box box-primary">
+                            <div class="panel-body">
+                                <div class="panel-heading">
+                                    <div class="panel-title">
+                                        <h4>Shop Category List</h4>
+                                    </div>
+                                </div>
+                                <div class="panel-body" style="overflow:auto;">
+                                    <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                                        <thead>
+                                            <tr class="bg-pale-dark">
+                                                <th style="text-align:center;width:10px">Sr.No.</th>
+                                                @* <th style="text-align:center;width:10px">Select</th>*@
+                                                <th style="text-align:center">Action</th>
+                                                <th style="text-align:left">Category Name</th>
+                                                <th style="text-align:center">Category Url</th>
+                                                <th style="text-align:center">Category Rank</th>
+                                                <th style="text-align:center">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            @{
+                                                int a = 1;
+                                            }
+                                            @if (Model.list != null)
+                                            {
+                                                foreach (var item in Model.list)
+                                                {
+                                                    <tr>
+                                                        <td style="text-align:center;width:10px">@a</td>
+                                                        @*<td style="text-align:center"><input type="checkbox" name="singleCheck" value="@item.CategoryId" id="@item.CategoryId" class="chkres" /></td>*@
+                                                        <td style="text-align:center">
+                                                                <a class="btn btn-info btn-xs" onclick="fnEdit(@item.CategoryId )"><i class="fa fa-pencil"></i></a>
+                                                            </td>
+                                                        <td style="text-align:left"> @item.CategoryName </td>
+                                                        <td style="text-align:center">
+                                                            <a style="color:red" href="@item.CategoryUrl" target="_blank">@item.CategoryUrl</a>
+                                                        </td>
+                                                        @*<td style="text-align:center"> @item.CategoryUrl </td>*@
+                                                        <td style="text-align:center"> @item.categoryRank </td>
+
+                                                        @if (item.IsActive == "1")
+                                                        {
+                                                            <td style="text-align:center">
+                                                                <button style="margin-left: 13px; height: 30px;" type="button" id="catid_@item.CategoryId" class="btn btn-success btn-xs" onclick="fnActivate(@item.CategoryId)">Activate</button>
+                                                            </td>
+                                                        }
+                                                        else
+                                                        {
+                                                            <td style="text-align:center">
+                                                                <button style="margin-left: 13px; height: 30px;" type="button" id="catid_@item.CategoryId" class="btn btn-danger btn-xs" onclick="fnDActivate(@item.CategoryId)">DActivate</button>
+                                                            </td>
+                                                        }
+                                                    </tr>
+                                                    a++;
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+
+
+<script>
+    function fnEdit(CategoryId) {       
+        window.location.href = "/UsaAdmin/shopcategory?CategoryId=" + CategoryId + "";
+    }
+</script>
+
+<script>
+    function fnpause(Id) {
+        alert("Are You sure Pause this URL");
+        window.location.href = "/UsaAdmin/TaskMasterpausefacebook?Id=" + Id + "";
+    }
+</script>
+
+
+@*Activate*@
+<script>
+    function fnActivate(SId) {
+        var r = confirm("Are you sure for DActivate this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/DActivateshopcategory?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task DActivate successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'shopcategory'
+            },
+            error: function () {
+                alert('Some Error To Activate Task.');
+            }
+        });
+    }
+</script>
+
+
+@*Deactivate*@
+<script>
+    function fnDActivate(SId) {
+        var r = confirm("Are you sure for Activate this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/Activateshopcategory?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task Activate successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'shopcategory'
+            },
+            error: function () {
+                alert('Some Error To DActivate Task.');
+            }
+        });
+    }
+</script>

@@ -1,0 +1,27 @@
+﻿@model BussinessLogicLayer.UserModels.TaskModel
+<div>
+    @if (TempData["TaskTypeLists"] != null)
+    {
+    @Html.DropDownList("Name", (IEnumerable<SelectListItem>)TempData["TaskTypeLists"], "Select Task Type", new { @class = "form-control", @required = true, onchange = "fnchangelevelSub(this.value)" })
+    }
+    else
+    {
+    <div class="fname_">
+        <input type="text" value="@ViewBag.Name" placeholder="No Data Available" style="width:220px;" />
+    </div>
+    }
+</div>
+<div class="_name-f common_class">
+    <div class="_name_parent">
+        <div class="fname_">
+            <label>Price:</label>
+            <input type="text" name="Price" id="Price" value="@ViewBag.msg" />
+        </div>
+        <div class="fname_notice">
+            <label>Quantity:</label>
+            <input type="text" />
+        </div>
+
+    </div>
+
+</div>

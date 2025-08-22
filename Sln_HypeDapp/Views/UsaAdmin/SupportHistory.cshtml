@@ -1,0 +1,109 @@
+﻿@model BussinessLogicLayer.UserModels.SupportAdminModel
+@{
+    ViewData["Title"] = "Support";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+<div class="content-wrapper">
+    <section class="content">
+        <br />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                <div class="panel panel-bd lobidrag">
+                    <div class="panel-heading">
+                        <div class="panel-title">
+                            <div class="row container-fluid">
+                                <h4>  Close Tickets </h4>
+                            </div>
+                            <hr style=" margin: 7px;" />
+                        </div>
+                    </div>
+                    <div class="panel-body" style="overflow:auto">
+                        <div class="panel-body" style="overflow:auto">
+                            <table class="table table-bordered my-table" id="dataTables-example" style="overflow:auto">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align: center">
+                                            S. No.
+                                        </th>
+                                        <th style="text-align: center">
+                                            UserName
+                                        </th>
+                                        <th style="text-align: center">
+                                            Ticket#
+                                        </th>
+                                        <th style="text-align: center">
+                                            Date
+                                        </th>
+                                        <th style="text-align: center">
+                                            Category
+                                        </th>
+                                        <th style="text-align: center">
+                                            Subject
+                                        </th>
+                                        <th style="text-align: center">
+                                            Status
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    @{ int a = 1;}
+                                    @if (Model.list != null)
+                                    {
+                                        foreach (var item in Model.list)
+                                        {
+                                            <tr class="input_noborder">
+                                                <td>
+                                                    @a
+                                                </td>
+                                                <td align="left">
+                                                    @item.loginid
+                                                </td>
+                                                <td align="left">
+                                                    @item.TicketId
+                                                </td>
+                                                <td align="left">
+                                                    @item.Date
+                                                </td>
+                                                <td align="left">
+                                                    @item.CatName
+                                                </td>
+                                                <td align="center">
+                                                    @item.Subject
+                                                </td>
+                                                <td align="center">
+                                                    <label style="color:orangered;font:bold">@item.Stauts</label>
+                                                </td>
+                                            </tr>
+                                            a = a + 1;
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- /.row -->
+    </section> <!-- /.content -->
+
+</div>
+
+
+
+

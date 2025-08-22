@@ -1,0 +1,137 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "TaskMasterReturnUrlAll";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<form asp-controller="UsaAdmin" asp-action="AproveUserKyc" method="post">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="box box-primary">
+                                <div class="panel-body">
+                                    <div class="panel-heading">
+                                        <div class="panel-title">
+                                            <h4>Task Master URL List</h4>
+                                        </div>
+                                    </div>
+                                    <div class="panel-body" style="overflow:auto;">
+                                        <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                                            <thead>
+                                                <tr style="white-space: nowrap; ">
+                                                    <th style="text-align:center;width:10px">Sr.No.</th>
+                                                    <th style="text-align:center">Task Tpye</th>
+                                                    <th style="text-align:center">Post Title</th>
+                                                    <th style="text-align:center">Post URL</th>
+                                                    <th style="text-align:center">Post id</th>
+                                                    <th style="text-align:center">Pesttrict View Second</th>
+                                                    <th style="text-align:center">Created Date</th>
+                                                    <th style="text-align:center">Remark</th>
+                                                    <th style="text-align:center">Status</th>
+                                                    @*<th style="text-align:center">Action</th>*@
+                                                    <th style="text-align:center">Action</th>
+                                                    <th style="text-align:center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    int a = 1;
+                                                }
+                                                @if (Model.list != null)
+                                                {
+                                                    foreach (var item in Model.list)
+                                                    {
+                                                <tr>
+                                                    <td style="text-align:center;width:10px">@a</td>
+                                                    <td style="text-align:center"> @item.PackageName </td>
+                                                    <td style="text-align:center">@item.PostTitle</td>
+                                                    <td style="text-align:center">
+                                                        <a style="color:red" href="@item.Posturl" target="_blank">@item.Posturl</a>
+                                                    </td>
+                                                    @* <td style="text-align:center"> @item.Posturl </td>*@
+                                                    <td style="text-align:center"> @item.Postid </td>
+                                                    <td style="text-align:center"> @item.vseconds </td>
+                                                    <td style="text-align:center"> @item.Entrydate </td>
+                                                    <td style="text-align:center"> @item.Remark </td>
+                                                    <td style="text-align:center"> @item.Status </td>
+                                                    <td style="text-align:center">
+                                                        <button style="margin-left: 13px;" type="button" id="catid_@item.id" class="btn btn-danger btn-xs" onclick="fndelete(@item.id)"><i class="fa fa-trash-o"></i></button>
+                                                    </td>
+                                                    @if (item.Status != "1")
+                                                    {
+                                                        <td style="text-align:center">
+                                                            <button style="margin-left: 13px;" type="button" id="catid_@item.id" class="btn btn-success" onclick="fnReturnurl(@item.id)">Active</button>
+                                                        </td>
+                                                    }
+                                                </tr>
+                                                        a++;
+                                                    }
+                                                }
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+
+<script>
+    function fnReturnurl(Id) {
+        alert("Are You sure Pause this URL");
+        window.location.href = "/UsaAdmin/TaskMasterUrlReturnControllerAll?Id=" + Id + "";
+    }
+</script>
+<script>
+    function fndelete(SId) {
+
+
+        var r = confirm("Are you sure for delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/DeleteTaskById?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task deleted successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'TaskMasterReturnUrlAll'
+            },
+            error: function () {
+                alert('Some Error To Delete Task.');
+            }
+
+
+        });
+    }
+
+
+
+</script>

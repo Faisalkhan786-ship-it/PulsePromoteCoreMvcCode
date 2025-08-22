@@ -1,0 +1,185 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "AproveUserKyc";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+<style>
+    .form-group button {
+        margin-top: 10px;
+    }
+
+    .form-group a {
+        margin-bottom: 10px;
+    }
+
+    .form-group .form-control {
+        margin-bottom: 10px;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<form asp-controller="UsaAdmin" asp-action="AproveUserKyc">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="box box-primary">
+                                <div class="panel-body">
+                                    <div class="panel-title">
+                                        <h4>Approve User KYC list </h4>
+                                    </div>
+                                    <div class="form-group" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control", style = "width:200px; margin-right:10px", @placeholder = "Enter Name" })
+                                        @Html.TextBoxFor(m => m.LoginID, new { @class = "form-control", style = "width:250px; margin-right:15px", @placeholder = "Enter Login ID" })
+                                        <input type="submit" value="Search" style=" margin-right:20px" , Style="background-color: #0047d8;" class="btn btn-success" />
+                                        <br />
+                                        <a class="btn btn-warning" style=" margin-right:20px" href="@Url.Action("AproveUserKyc","UsaAdmin")">Refresh</a>
+                                        <button class="btn btn-info"
+                                                style="">
+                                            Approve User KYC : @TempData["Count"]
+                                        </button>
+                                    </div>
+                                    <div class="panel-body" style="overflow:auto;">
+                                        <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                                            <thead>
+                                                <tr style="white-space: nowrap; ">
+                                                    <th>S.No.</th>
+                                                    <th scope="col">Name</th>
+                                                    <th scope="col">LoginId</th>
+                                                    <th scope="col">Action</th>
+                                                    <th scope="col">Action</th>
+                                                    <th scope="col">Status</th>
+                                                    <th scope="col">Bank_Name</th>
+                                                    <th scope="col">Account_Number</th>
+                                                    <th scope="col">Ifsc_Code</th>
+                                                    <th scope="col">PAN_Cardno</th>
+                                                    <th scope="col">PhonePay/GPay/Paytm/UpiNo</th>
+                                                    <th scope="col">Passbook_Image</th>
+                                                    <th scope="col">PAN_Image</th>
+                                                    <th scope="col">DateUserkyc</th>
+                                                </tr>
+                                            </thead>
+
+
+                                            <tbody>
+                                                @{
+                                                    int a = 1;
+                                                }
+                                                @if (Model.list != null)
+                                                {
+                                                    foreach (var item in Model.list)
+                                                    {
+                                                        <tr class="input_noborder" style="white-space: nowrap;">
+                                                            <td align="left">
+                                                                <a href="#">@a</a>
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.Name
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.LoginID
+                                                            </td>
+                                                            <td align="center">
+                                                                <input onclick="return fnDeleteTask(@item.UserId)" type="button" class="btn btn-danger" value="Delete" />
+                                                            </td>
+                                                            <td>
+                                                                <a class="btn btn-warning" onclick="fnEditTask(@item.UserId)">Edit</a>
+                                                            </td>
+                                                            <td align="center">
+                                                                @item.UserStatus
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.BankName
+                                                            </td>
+                                                            <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                                @item.Accountno
+                                                            </td>
+
+                                                            <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                                @item.ifscCode
+                                                            </td>
+                                                            <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                                @item.PANCardno
+                                                            </td>
+                                                            <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                                @item.UPINo
+                                                            </td>
+                                                            <td style="text-align:center">
+                                                                @if (item.PanImage == "")
+                                                                {
+                                                                    <b style="color:orangered">No Image</b>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <a href="/SocialMediaImages/@item.PanImage" target="_blank">
+                                                                        <img src="/SocialMediaImages/@item.PanImage" alt="Comment Image" style=" height: 100px; width: 100px;">
+                                                                    </a>
+                                                                }
+                                                                <input type="hidden" id="hdnUserId_@item.UserId" value="@item.Name">
+                                                            </td>
+
+                                                            <td style="text-align:center">
+                                                                @if (item.PassbookImage == "")
+                                                                {
+                                                                    <b style="color:orangered">No Image</b>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <a href="/SocialMediaImages/@item.PassbookImage" target="_blank">
+                                                                        <img src="/SocialMediaImages/@item.PassbookImage" alt="Comment Image" style=" height: 100px; width: 100px;">
+                                                                    </a>
+                                                                }
+
+                                                            </td>
+                                                            <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                                @item.DateUserkyc
+                                                            </td>
+
+                                                        </tr>
+                                                        a = a + 1;
+                                                    }
+                                                }
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+<script>
+    function fnDeleteTask(userid) {
+        var Confirmation = confirm("Are you sure Delete this record");
+        if (Confirmation) {
+            alert("Are you sure Delete this User Records");
+            window.location.href = "/UsaAdmin/DeletekycApprove?userid=" + userid + "";
+        }
+    }
+</script>
+
+
+<script>
+    function fnEditTask(userid) {
+        window.location.href = "/UsaAdmin/EditKyc?Id=" + userid + "";
+    }
+</script>

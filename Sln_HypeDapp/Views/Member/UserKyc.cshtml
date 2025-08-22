@@ -1,0 +1,542 @@
+﻿@model BussinessLogicLayer.UserModels.TaskModel
+@{
+    ViewData["Title"] = "UserKyc";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
+
+    @@media(max-width:996px) {
+        .dnone-md {
+            display: none;
+        }
+    }
+
+    #btnanimationconfirm {
+        /* font-size: 2rem;*/
+        font-family: 'Montserrat', sans-serif;
+        background-color: #256EFF;
+        box-shadow: 0px 15px 27px 2px rgba(37,110,255,0.28);
+        border: none;
+        outline: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 1rem 3rem;
+        border-radius: 1rem;
+        color: #fff;
+        cursor: pointer;
+    }
+
+
+    #btnanimation {
+        /* font-size: 2rem;*/
+        font-family: 'Montserrat', sans-serif;
+        background-color: #256EFF;
+        box-shadow: 0px 15px 27px 2px rgba(37,110,255,0.28);
+        border: none;
+        outline: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 1rem 3rem;
+        border-radius: 1rem;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    .btn-ring {
+        display: none;
+    }
+
+        .btn-ring:after {
+            content: "";
+            display: block;
+            width: 25px;
+            height: 25px;
+            /*margin: 8px;*/
+            border-radius: 50%;
+            border: 3px solid #fff;
+            border-color: #fff transparent #fff transparent;
+            animation: ring 1.2s linear infinite;
+        }
+
+    @@keyframes ring {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .bs-example {
+        margin: 20px;
+    }
+
+    .dark-skin .modal-content {
+        background-color: #fff;
+    }
+
+    .modal-open .modal {
+        opacity: 1;
+    }
+
+    .modal-confirm {
+        color: #636363;
+        width: 100%;
+    }
+
+        .modal-confirm .modal-content {
+            padding: 20px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .modal-confirm .modal-header {
+            border-bottom: none;
+            position: relative;
+        }
+
+        .modal-confirm h4 {
+            text-align: center;
+            font-size: 26px;
+            margin: 30px 0 -15px;
+        }
+
+        .modal-confirm .form-control, .modal-confirm .btn {
+            min-height: 40px;
+            border-radius: 3px;
+        }
+
+        .modal-confirm .close {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        .modal-confirm .modal-footer {
+            border: none;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .modal-confirm .icon-box {
+            color: #fff;
+            position: absolute;
+            margin: 0 auto;
+            left: 0;
+            right: 0;
+            top: -70px;
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            z-index: 9;
+            background: #f1f4fb;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);
+        }
+
+            .modal-confirm .icon-box i {
+                font-size: 58px;
+                position: relative;
+                top: 3px;
+            }
+
+            .modal-confirm .icon-box img {
+                display: block;
+                margin-bottom: 10px;
+            }
+
+        .modal-confirm.modal-dialog {
+            margin-top: 80px;
+        }
+
+        .modal-confirm .btn {
+            color: #fff;
+            border-radius: 4px;
+            background: #1b55e2;
+            text-decoration: none;
+            transition: all 0.4s;
+            line-height: normal;
+            border: none;
+        }
+
+            .modal-confirm .btn:hover, .modal-confirm .btn:focus {
+                background: #e2ca1b;
+                outline: none;
+            }
+
+    .trigger-btn {
+        display: inline-block;
+        margin: 100px auto;
+    }
+
+    .floating-input:not(:placeholder-shown) {
+        color: #020202;
+        border: 1px solid #6387bd;
+    }
+
+    .floating-label {
+        position: relative;
+        margin-bottom: 20px;
+        margin-top: 15px;
+    }
+</style>
+
+<form enctype="multipart/form-data" asp-controller="Member" asp-action="UserKyc" method="post">
+    <div class="content-page">
+        <div class="container-fluid">          
+            @if (Model.tasklistSingleAds != null)
+            {
+                foreach (var item in Model.tasklistSingleAds)
+                {
+                    @if (item.Remark != null)
+                    {
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>Article</h5>
+                                    </div>
+                                    <div class="card-body" style=" height: 150px; overflow: auto;">
+                                        <div class="d-flex">
+                                            @if (item.CategoryImage != null)
+                                            {
+                                                <a href="/AdsContentImage/@item.CategoryImage" target="_blank">
+                                                    <img src="/AdsContentImage/@item.CategoryImage" alt="Comment Image" class="img-80 img-fluid m-r-60">
+                                                </a>
+                                            }
+                                        </div>
+                                        <p>
+                                            <div class="block-item-text">
+                                                <input type="checkbox" hidden class="read-more-state" id="read-more">
+                                                <div class="read-more-wrap">
+                                                    <p class="read-more-target">
+                                                        @Html.Raw(item.Remark.Replace("<br>", "\n"))
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            }
+            <div class="page-titles">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="javascript:void(0)"> User KYC</a></li>
+                    <li class="breadcrumb-item active"><a href="javascript:void(0)">Dashboard</a></li>
+                </ol>
+            </div>
+            <div class="card">
+                <div class="card-header d-flex justify-content-between">
+                    <div class="header-title">
+                        <h4 class="card-title">User Kyc</h4>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <section class="login-content" style="height:100%;">
+                            <div class="container h-100">
+                                <div class="row align-items-center justify-content-center h-100">
+                                    <div class="col-12">
+                                        <div class="row align-items-center">
+                                            <div class="col-lg-6 rmb-30 dnone-md">
+                                                <img src="https://cdn.dribbble.com/users/368135/screenshots/5713705/media/e13f1e2ddeebf3884e07979bde4a7974.gif" class="img-fluid w-80" alt="" />
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div>
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <div class="floating-label form-group">
+                                                                <input type="text" required="required" class="floating-input form-control" id="txtName" asp-for="Name">
+                                                                <label>Name</label>
+                                                                <input type="hidden" asp-for="Id" id="Id" name="Id" value="@Model.Id" />
+                                                                <input type="hidden" asp-for="UserStatus" id="UserStatus" name="UserStatus" value="@Model.UserStatus" />
+                                                            </div>
+
+                                                            <div class="floating-label form-group">
+                                                                <input type="text" required="required" class="floating-input form-control" id="BankName" asp-for="BankName">
+                                                                <label>Bank Name</label>
+                                                            </div>
+                                                            <div class="floating-label form-group">
+                                                                <input type="text" required="required" class="floating-input form-control" id="txtcommentsss" asp-for="Accountno">
+                                                                <label>Account_Number</label>
+                                                            </div>
+
+                                                            <div class="floating-label form-group">
+                                                                <input type="text" required="required" class="floating-input form-control" id="IFSC" asp-for="ifscCode">
+                                                                <label id="bankNameDisplay">IFSC Code</label>
+                                                            </div>
+
+                                                            <div class="floating-label form-group">
+                                                                <input type="text" required="required" class="floating-input form-control" id="txtcommentsss" asp-for="PANCardno">
+                                                                <label>PAN_Cardno</label>
+                                                            </div>
+
+
+
+                                                            @*PassbookImage*@
+                                                            @if (Model.PassbookImage != null)
+                                                            {
+                                                                <div class="floating-label form-group">
+                                                                    <input type="file" class="floating-input form-control " style=" line-height: 1; padding: 17px;" asp-for="ImageBase64" name="ImageBase64" id="proffileUpload">
+                                                                    <label>Upload Pasbook Image</label>
+                                                                    <input type="hidden" asp-for="PassbookImage" id="PassbookImage" name="PassbookImage" value="@Model.PassbookImage" />
+                                                                </div>
+                                                                <div>
+                                                                    <img src="~/SocialMediaImages/@Model.PanImage"
+                                                                         class="rounded-square"
+                                                                         height="50" width="75"
+                                                                         style="border:1px"
+                                                                         asp-append-version="true" accept="image/*" />
+                                                                    <span><a href="@Model.PanImage"></a></span>
+                                                                </div>
+
+                                                            }
+                                                            else
+                                                            {
+                                                                <div class="floating-label form-group">
+                                                                    <input type="file" required="required" class="floating-input form-control " style=" line-height: 1; padding: 17px;" asp-for="ImageBase64" name="ImageBase64" id="proffileUpload">
+                                                                    <label>Upload Pasbook Image</label>
+                                                                    <input type="hidden" asp-for="PassbookImage" id="PassbookImage" name="PassbookImage" value="@Model.PassbookImage" />
+                                                                </div>
+                                                            }
+
+
+
+                                                            @*pan image*@
+                                                            @if (Model.PanImage != null)
+                                                            {
+                                                                <div class="floating-label form-group">
+                                                                    <input type="file" class="floating-input form-control" style=" line-height: 1; padding: 17px;" asp-for="ImageBase128" name="ImageBase128" id="ImageBase128">
+                                                                    <label>Upload PAN Image</label>
+                                                                    <input type="hidden" asp-for="PanImage" id="PanImage" name="PanImage" value="@Model.PanImage" />
+                                                                </div>
+                                                                <div>
+                                                                    <img src="~/SocialMediaImages/@Model.PassbookImage"
+                                                                         class="rounded-square"
+                                                                         height="50" width="75"
+                                                                         style="border:1px"
+                                                                         asp-append-version="true" accept="image/*" />
+                                                                    <span><a href="@Model.PassbookImage"></a></span>
+                                                                </div>
+                                                            }
+                                                            else
+                                                            {
+
+                                                                <div class="floating-label form-group">
+                                                                    <input type="file" required="required" class="floating-input form-control" style=" line-height: 1; padding: 17px;" asp-for="ImageBase128" name="ImageBase128" id="ImageBase128">
+                                                                    <label>Upload PAN Image</label>
+                                                                    <input type="hidden" asp-for="PanImage" id="PanImage" name="PanImage" value="@Model.PanImage" />
+                                                                </div>
+                                                            }
+
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="floating-label form-group">
+                                                        <input type="text" class="floating-input form-control" id="txtcommentsss" asp-for="UPINo">
+                                                        <label>PhonePay/GPay/Paytm/UpiId</label>
+                                                    </div>
+                                                    @if (ViewBag.hideshowbutton == 0)
+                                                    {
+                                                        <button class="btn btn-primary" id="AddButtton" required="required" style="float:right" onclick="return fnValidateForm()" type="submit" formmethod="post"
+                                                                asp-action="UserKyc" asp-controller="Member">
+                                                            Submit
+                                                        </button>
+                                                        <h4 style="color:red"> @TempData["Message"]</h4>
+                                                    }
+                                                    else
+                                                    {
+                                                        <h4 style="color:red">KYC Approved</h4>
+                                                        <h4 style="color:brown"> User KYC Edit on 1st and 2nd of Every Month</h4>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-md-12" style="margin-top:25px; overflow:auto;">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="dataTables-example2" style="width:100%">
+                                <thead>
+                                    <tr style="white-space: nowrap; ">
+                                        <th>S.No.</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Bank_Name</th>
+                                        <th scope="col">Account_Number</th>
+                                        <th scope="col">Ifsc_Code</th>
+                                        <th scope="col">PAN_Cardno</th>
+                                        <th scope="col">Pasbook_Image</th>
+                                        <th scope="col">PAN_Image</th>
+                                        <th scope="col">PhonePay/GPay/Paytm/UpiId</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+
+
+                                <tbody>
+                                    @{
+                                        int a = 1;
+                                    }
+                                    @if (Model.list != null)
+                                    {
+                                        foreach (var item in Model.list)
+                                        {
+                                            <tr class="input_noborder" style="white-space: nowrap;">
+                                                <td align="left">
+                                                    <a href="#">@a</a>
+                                                </td>
+                                                <td align="left">
+                                                    @item.Name
+                                                </td>
+                                                <td align="left">
+                                                    @item.BankName
+                                                </td>
+                                                <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                    @item.Accountno
+                                                </td>
+
+                                                <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                    @item.ifscCode
+                                                </td>
+                                                <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                    @item.PANCardno
+                                                </td>
+
+                                                <td style="text-align:center">
+                                                    @if (item.PanImage == "")
+                                                    {
+                                                        <b style="color:orangered">No Image</b>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a href="/SocialMediaImages/@item.PanImage" target="_blank">
+                                                            <img src="/SocialMediaImages/@item.PanImage" alt="Comment Image" style=" height: 100px; width: 150px;">
+                                                        </a>
+                                                    }
+
+                                                </td>
+
+                                                <td style="text-align:center">
+                                                    @if (item.PassbookImage == "")
+                                                    {
+                                                        <b style="color:orangered">No Image</b>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a href="/SocialMediaImages/@item.PassbookImage" target="_blank">
+                                                            <img src="/SocialMediaImages/@item.PassbookImage" alt="Comment Image" style=" height: 100px; width: 150px;">
+                                                        </a>
+                                                    }
+
+                                                </td>
+                                                <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                    @item.UPINo
+                                                </td>
+
+                                                @if (item.UserStatus == 1)
+                                                {
+                                                    <td>
+                                                        <a class="btn btn-success">Approved</a>
+                                                    </td>
+
+                                                }
+                                                else
+                                                {
+                                                    <td>
+                                                        <a class="btn btn-warning" onclick="fnEdit(@item.UserId)">Edit</a>
+                                                    </td>
+                                                }
+
+                                            </tr>
+                                            a = a + 1;
+                                        }
+                                    }
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6320732434042461"
+                    crossorigin="anonymous"></script>-->
+            <!-- First -->
+            <!--<ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-6320732434042461"
+                 data-ad-slot="8908584120"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>-->
+
+            @if (Model.tasklistAds != null)
+            {
+                foreach (var item in Model.tasklistAds)
+                {
+                    @if (item.Remark != null)
+                    {
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>Article</h5>
+                                    </div>
+                                    <div class="d-flex">
+                                        @if (item.CategoryImage != null)
+                                        {
+                                            <a href="/AdsContentImage/@item.CategoryImage" target="_blank">
+                                                <img src="/AdsContentImage/@item.CategoryImage" alt="Comment Image" class="img-80 img-fluid m-r-60">
+                                            </a>
+                                        }
+                                    </div>
+                                    <p>
+                                        <div class="flex-grow-1">
+                                            <div class="read-more-wrap">
+                                                <p class="read-more-target">
+                                                    @*@Html.Raw(item.Remark.Replace("\n", "<br>"))*@
+                                                    @Html.Raw(item.Remark.Replace("<br>", "\n"))
+
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            }
+        </div>
+    </div>
+
+</form>
+<script>
+    function fnEdit(userid) {
+        window.location.href = "/Member/UserKyc?Id=" + userid + "";
+    }
+</script>
+
+<!-- PP Horizontal -->
+
+<script>
+    (adsbygoogle = window.adsbygoogle || []).push({});
+</script>

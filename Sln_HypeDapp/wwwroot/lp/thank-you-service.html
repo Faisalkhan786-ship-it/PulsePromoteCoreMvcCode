@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-366387422"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'AW-366387422');
+    </script>
+    <!-- Event snippet for Lead_DM Services conversion page -->
+    <script>
+        gtag('event', 'conversion', { 'send_to': 'AW-366387422/bnFlCJmn2OUZEN7B2q4B' });
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You for Submitting Your Details</title>
+    <meta name="description" content="Thank You for Submitting Your Details, we will contact you soon.">
+    <meta name="keywords" content="thank you">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://pulsepromote.world/thank-you.html">
+    <link rel="stylesheet" href="../bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/media.css">
+    <link rel="stylesheet" href="../css/mobilenav.css">
+    <link rel="stylesheet" href="../css/nav.css">
+    <link rel="stylesheet" href="../css/owl.carousel.css">
+    <link rel="stylesheet" href="../css/owl.theme.green.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style-head.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <style>
+        @media(max-width:996px) {
+            .nav_____list {
+                margin-top: 80px;
+            }
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <!----------------------NAV BAR----------------------------->
+
+    <div id="header"></div>
+
+    <!----------------------NAV BAR end----------------------------->
+
+    <div class="container-fluid">
+        <div class="container">
+            <div class="thankyou_container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <img src="https://pulsepromote.world/images/thanku.jpg" alt="">
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="tanks_againg">
+                            <div class="h1">Thank You!</div>
+                            <p>Someone Will Call You Soon.</p>
+                            <p>We Look Forward to taking to you.</p>
+                            <a href="https://pulsepromote.world/">Go Back Home</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!--------------------Footer Section--------------------->
+
+    <div id="footer"></div>
+    <div class="container-fluid" id="footer_icon">
+        <div class="my_footer_call">
+            <div class="fix_call_c">
+                <a href="tel:+919625392952" class="fix_call calling-fix">
+                    <p><i class="fa-solid fa-phone"></i><span>Call Us</span></p>
+                </a>
+            </div>
+            <div class="fix_call_c whatsapp-fix">
+                <a href="https://wa.me/+919625392952" class="fix_call">
+                    <p><i class="fa-brands fa-whatsapp"></i><span>Message Us</span></p>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid" id="footer_icon">
+        <div class="my_footer_call">
+            <div class="fix_call_c">
+                <a href="tel:+919625392952" class="fix_call calling-fix">
+                    <p><i class="fa-solid fa-phone"></i><span>Call Us</span></p>
+                </a>
+            </div>
+            <div class="fix_call_c whatsapp-fix">
+                <a href="https://wa.me/+919625392952" class="fix_call">
+                    <p><i class="fa-brands fa-whatsapp"></i><span>Message Us</span></p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../script.js"></script>
+    <script src="../bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/script.js"></script>
+    <script>
+        window.addEventListener('scroll', function () {
+            const navigation_bar = document.getElementsByClassName("navigation_bar")[0];
+            const navigation_mobile = document.getElementsByClassName("nevigation_mobile")[0];
+            if (window.scrollY > 50) {
+                navigation_bar.classList.add('nav_header');
+            } else if (window.scrollY > 0) {
+                navigation_mobile.classList.add('nav_header');
+            } else {
+                navigation_bar.classList.remove('nav_header');
+                navigation_mobile.classList.remove('nav_header');
+            }
+        });
+
+    </script>
+
+    <script>
+        // Function to set up the event listeners based on viewport width
+        function setupDropdowns() {
+            const dropdowns = document.querySelectorAll('.dropdown');
+    
+            // Check screen width
+            if (window.innerWidth < 768) {
+                // Mobile: Show dropdowns on click
+                dropdowns.forEach(dropdown => {
+                    const toggleButton = dropdown.querySelector('.dropdown-toggle');    
+                    // Ensure no duplicate event listeners are added
+                    toggleButton.onclick = function (e) {
+                        e.preventDefault(); // Prevent default action if it's a link
+                        dropdown.classList.toggle('active');
+                    };
+                });
+            } else {
+                // Desktop: Remove click events to avoid conflicts with hover
+                dropdowns.forEach(dropdown => {
+                    const toggleButton = dropdown.querySelector('.dropdown-toggle');
+                    toggleButton.onclick = null;
+                });
+            }
+        }
+    
+        // Run on page load
+        setupDropdowns();
+    
+        // Update on resize
+        window.addEventListener('resize', setupDropdowns);
+    
+    
+    </script>
+    <script>
+        // Function to load content from an HTML file
+        function loadHTML(elementId, url) {
+            fetch(url)
+                .then(response => response.text())
+                .then(data => document.getElementById(elementId).innerHTML = data)
+                .catch(error => console.error('Error loading HTML:', error));
+        }
+
+        // Load header and footer
+        loadHTML('header', '../header.html');
+        loadHTML('footer', '../footer.html');
+    </script>
+    <script>
+        function toggleDropdown(id) {
+            const dropdown = document.getElementById(id);
+            // Toggle the visibility of the main dropdown
+            if (dropdown.style.display === "none" || dropdown.style.display === "") {
+                dropdown.style.display = "block";
+            } else {
+                dropdown.style.display = "none";
+            }
+        }
+        function toggleSubmenu(id, parentId) {
+            const parent = document.getElementById(parentId);
+            const submenus = parent.querySelectorAll('.dropdown-items');
+            // Close other submenus within the same parent
+            submenus.forEach(submenu => {
+                if (submenu.id !== id) {
+                    submenu.style.display = 'none';
+                }
+            });
+            // Toggle the clicked submenu
+            const selectedSubmenu = document.getElementById(id);
+            if (selectedSubmenu.style.display === "none" || selectedSubmenu.style.display === "") {
+                selectedSubmenu.style.display = "block";
+            } else {
+                selectedSubmenu.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

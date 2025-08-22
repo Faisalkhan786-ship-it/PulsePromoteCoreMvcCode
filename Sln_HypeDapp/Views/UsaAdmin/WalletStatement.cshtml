@@ -1,0 +1,241 @@
+﻿@model BussinessLogicLayer.UserModels.AccountStatementModel
+@{
+    ViewData["Title"] = "WalletStatement";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+<form method="post">
+    <div class="content-wrapper">
+
+        <section class="content">
+            <div class="row">
+
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <h4>Income Wallet Statment</h4>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+
+                                        <div class="form-group">
+                                            <div class="col-md-4">
+                                                <label>Select Wellet</label>
+                                                @Html.DropDownList("Walletlist", new List<SelectListItem>
+                                                    {
+
+                                                    new SelectListItem{ Text="Vedic Wallet", Value="1"},
+                                                    new SelectListItem{ Text="Deposit Wallet", Value="2"},
+                                                    new SelectListItem{ Text="Income Wallet", Value="3"},
+                                                    new SelectListItem{ Text="Discount Wallet", Value="4"}
+                                                    }, "-Select Wallet-", new { @class = "form-control" }
+                                                    )
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label>Transtype:</label>
+                                                @Html.DropDownListFor(m => m.TransType, (IEnumerable<SelectListItem>)ViewBag.TransactionList, "Select Transaction", new { @class = "form-control" })
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label>User ID:</label>
+
+                                                @Html.TextBoxFor(m => m.loginid, new { @class = "form-control", placeholder = "Enter User Id", @onkeyup = "fnCheckSponserName()", @onchange = "fnCheckSponserName()" })
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+
+                                        <div class="form-group">
+                                            <div class="col-md-4">
+                                                <br />
+                                                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "Enter Name", @readonly = "readonly" })
+
+                                            </div>
+
+                                            <div class="col-md-3">
+
+                                                <br />
+                                                <input onclick="return fnValidate()" type="submit" id="btnSearch" class="btn btn-primary" value="Search" style="background:green;" />
+
+                                                <button type="button" class="btn btn-info" onclick="ExportExcel()">Export Excel</button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="box box-primary">
+
+                            <div class="panel-body">
+                                <div class="panel-body" style="overflow:auto;">
+
+                                    <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                                        <thead>
+                                            <tr class="repHeader">
+                                                <th style="width: 50px">
+                                                    S. No.
+                                                </th>
+                                                <th align="center" style="width: 80px">
+                                                    Userid
+                                                </th>
+                                                <th align="center" style="width: 80px">
+                                                    Name
+                                                </th>
+                                                <th align="center" style="width: 80px">
+                                                    TransType
+                                                </th>
+                                                <th align="center" style="width: 80px">
+                                                    Credit(₹)
+                                                </th>
+                                                <th align="center" style="width: 80px">
+                                                    Debit(₹)
+                                                </th>
+
+                                                <th align="center" style="width: 80px">
+                                                    Date
+                                                </th>
+                                                <th align="center" style="width: 80px">
+                                                    Remark
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{ int a = 1;}
+                                            @if (Model.list != null)
+                                            {
+                                                foreach (var item in Model.list)
+                                                {
+                                                    <tr class="input_noborder">
+                                                        <td>
+                                                            @a
+                                                        </td>
+                                                        <td align="left">
+                                                            @item.loginid
+                                                        </td>
+                                                        <td align="left">
+                                                            @item.Name
+                                                        </td>
+                                                        <td align="left">
+                                                            @item.TransType
+                                                        </td>
+                                                        <td align="left">
+                                                            @String.Format("{0:0.00}", Convert.ToDecimal(item.Credit))
+                                                        </td>
+                                                        <td align="left">
+                                                            @String.Format("{0:0.00}", Convert.ToDecimal(item.Debit))
+
+                                                        </td>
+                                                        <td align="center">
+                                                            @item.TransDate
+                                                        </td>
+                                                        <td align="center">
+                                                            @item.Remark
+                                                        </td>
+                                                    </tr>
+                                                    a = a + 1;
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+
+@*<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.4.1/jquery.min.js"></script>*@
+
+<script>
+
+    function fnCheckSponserName() {
+        var refferalId = $("#loginid").val();
+        var objRegisterRequest = {};
+        objRegisterRequest.RAddress = refferalId;
+        jQuery.ajax({
+            type: "POST",
+            url: "/Home/GetSponserNameBySponserId",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+                $("#Name").val(Result.message);
+            },
+            error: function (d) {
+            }
+        });
+        return false;
+    }
+</script>
+<script>
+
+    function fnValidate() {
+
+
+        var Walletlist = $("#Walletlist option:selected").val();
+        var TransactionType = $("#TransType option:selected").val();
+        var loginid = $("#loginid").val();
+        var Name = $("#Name").val();
+
+
+        if (Walletlist == "" || Walletlist == "-Select Wallet-") {
+            alert("Please Select Wallet.");
+            return false;
+        }
+        //if (TransactionType == "-Select Type-" || TransactionType == "") {
+        //    alert("Please Select Type.");
+        //    return false;
+        //}
+
+        //if (loginid == "" || loginid == undefined) {
+        //    alert("Please Enter UserId.");
+        //    return false;
+        //}
+
+        //if (Name == "" || Name == undefined) {
+
+        //    alert("Please Enter UserId.");
+
+        //    return false;
+        //}
+        //if (Name == "SponserId does not exists." || Name == undefined) {
+
+        //    alert("Please Enter Correct UserId.");
+
+        //    return false;
+        //}
+
+    }
+</script>
+
+<script>
+
+    function ExportExcel() {
+        window.location.href = "/UsaAdmin/Export";
+    }
+
+</script>

@@ -1,0 +1,301 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "UserContactDetails";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+<style>
+    .form-group button {
+        margin-top: 10px;
+    }
+
+    .form-group .form-control {
+        margin-bottom: 10px;
+    }
+
+    .text_area_td {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+        .text_area_td input {
+            width: 130px;
+            border: none;
+            background: #fff;
+            box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 5px;
+            border-radius: 4px;
+            padding: 6px;
+            outline: none;
+        }
+
+        .text_area_td button {
+            border: none;
+            padding: 5px 10px;
+            background: #32a525;
+            color: #fff;
+            border-radius: 4px;
+            width: 80px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+    #dataTables-example thead tr th {
+        background-color: rgb(241 19 19) !important;
+        color: #fff !important;
+    }
+
+    .same_top_btn {
+        position: relative;
+        padding: 8px 20px;
+        border: none;
+        outline: none;
+        border-radius: 4px;
+        text-align:center;
+    }
+
+    .same-span {
+        position: absolute;
+        border-radius: 6px;
+        padding: 4px;
+        background-color: #ed3636bf;
+        color: #fff;
+        top: -12px;
+        right: -5px;
+        font-size: 10px;
+        font-weight: 500;
+    }
+
+    .card.card-custom {
+        padding: 10px;
+        background: #fff;
+        border-radius: 5px;
+        box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 5px;
+    }
+
+    .f-col {
+        background-color: #1ebb2b;
+        color: #fff;
+    }
+
+    .same_top_btn.s-col {
+        background: #2f9eff;
+        color: #fff;
+    }
+    .my-control {
+        width: 105%;
+        height: 100%;
+        border: none;
+        outline: none;
+        background: none;
+        color: #ffffff;
+    }
+    .my-control option{
+        color:#000 !important;
+    }
+    .e-col {
+        background: #03a9f4;
+    }
+        .same-width-in {
+            width: 16%;
+        }
+    .t-col {
+        background: #d99518;
+        color: #fff;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+<div class="content-wrapper">
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                <div class="panel panel-bd lobidrag">
+                    <div class="col-xs-12 col-sm-12 p-0">
+                        <div class="box box-primary">
+                            <div class="panel-body p-0">
+                                <div class="card card-custom">
+                                    <div class="panel-title">
+                                        <h4>User Services Details</h4>
+                                    </div>
+                                    <div class="page_buttuns mt-3">
+                                        <div class="d-flex align-items-center" style="gap: 10px;display:flex;align-items:center;">
+                                            <h4 class="same_top_btn same-width-in e-col">
+                                                @Html.DropDownList("Pacakagename", (IEnumerable<SelectListItem>)TempData["TaskTypeList"], "Select Services", new { @class = "my-control", @required = true, onchange = "fnchangelevel(this.value)" })
+                                            </h4>
+                                            <h4 class="same_top_btn same-width-in e-col">All User Services<span class="same-span">@TempData["Count"]</span></h4>
+                                            <h4 class="same_top_btn same-width-in t-col">User Completed Services <span class="same-span">@TempData["Completed"]</span></h4>
+                                            <h4 class="same_top_btn same-width-in s-col">User Pending Services <span class="same-span">@TempData["Pending"]</span></h4>
+                                            <a class="btn btn-default same-width-in" style="margin-left:10px; margin-top:10px" href="@Url.Action("ExporttoexcelTasksocialservices","UsaAdmin")">Export to Excel</a>
+                                            <a class="btn btn-danger same-width-in" style="margin-left:10px; margin-top:10px" href="@Url.Action("dashboardservices","UsaAdmin")">Refresh</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="divView">
+                                    @Html.Partial("_dashboardservices")
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>*@
+<script>
+    function updateUserDiscussion() {
+        var id = $('#Id').val();
+        var Admindiscussion = $('#Admindiscussion').val().trim(); // Trim any extra spaces
+    // Check if userDiscussion is empty or null
+        if (Admindiscussion === "") {
+        alert("Please Enter Discussion");
+        return; // Stop further execution
+        }
+    $.ajax({
+        url: '@Url.Action("services", "UsaAdmin")', // Controller method URL
+        type: 'POST',
+        data: {
+            id: id,
+            userDiscussion: userDiscussion
+        },
+        success: function (response) {
+            if (response.success) {
+                // Redirect to UserContactQuery page on success
+                window.location.href = '@Url.Action("services", "UsaAdmin")';
+            } else {
+                alert('Successfully updated!');
+            }
+        },
+        error: function (xhr, status, error) {
+            console.log(error);
+        }
+    });
+}
+</script>
+
+
+<script>
+    function fnApproved(SId) {
+        var r = confirm("Are you sure for Approved this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/TaskByApprovedscialmediaservices?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Approve Record successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'DashboardServices'
+            },
+            error: function () {
+                alert('Some Error To Approved Task.');
+            }
+        });
+    }
+</script>
+
+<script>
+    function fnDelete(SId) {
+        var r = confirm("Are you sure for Delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/TaskByDeletebuysocialServices?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Delete Record successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'DashboardServices'
+            },
+            error: function () {
+                alert('Some Error To Delete Task.');
+            }
+        });
+    }
+</script>
+
+<script>
+    function copyToClipboard(element) {
+        var textArea = document.createElement("textarea");
+        textArea.value = element.textContent.trim(); // Get the text content of the clicked element
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert("Copied: " + element.textContent.trim());
+    }
+</script>
+
+<script>
+    function fnchangelevel(selectedValue) {
+        $.ajax({
+            type: "GET",
+            url: "/UsaAdmin/DashboardBuyServices",
+            data: { selectedValue: selectedValue },
+            success: function (result) {
+                $("#divView").html(result);
+            },
+            error: function (error) {
+                console.log(error);
+            }
+        });
+    }
+</script>
+
+
+
+<script>
+    function updateUserDiscussion() {
+        var id = $('#Id').val();
+        var Updateuserstatus = $('#Updateuserstatus').val().trim(); // Trim any extra spaces
+        // Check if userDiscussion is empty or null
+        if (Updateuserstatus === "") {
+        alert("Please Enter Discussion");
+        return; // Stop further execution
+        }
+    $.ajax({
+        url: '@Url.Action("DashboardServices", "UsaAdmin")', // Controller method URL
+        type: 'POST',
+        data: {
+            id: id,
+            Updateuserstatus: Updateuserstatus
+        },
+        success: function (response) {
+            if (response.success) {
+                // Redirect to UserContactQuery page on success
+                window.location.href = '@Url.Action("dashboardservices", "UsaAdmin")';
+            } else {
+                alert('Successfully updated!');
+            }
+        },
+        error: function (xhr, status, error) {
+            console.log(error);
+        }
+    });
+}
+</script>

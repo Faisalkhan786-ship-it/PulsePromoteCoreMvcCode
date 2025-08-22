@@ -1,0 +1,138 @@
+img.img-fluid.team-member-img {
+    width: 250px;
+    border-radius: 4px;
+}
+
+.team-member-div::after {
+    content: "";
+    width: 85%;
+    height: 100%;
+    position: absolute;
+    top: 15px;
+    left: -15px;
+    z-index: -1;
+    border: 1px solid #313c4c29;
+    border-radius: 4px;
+}
+
+.team-member-div {
+    position: relative;
+}
+
+.team-member-text-div h3 {
+    font-family: 'Montserrat';
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-size: 30px;
+    color: #393b41
+}
+
+.team-member-text-div h5 {
+    font-size: 13px;
+    margin-bottom: 12px;
+    color: gray;
+    font-family: 'Montserrat';
+}
+
+.team-member-text-div p {
+    font-size: 15px;
+    font-family: 'Montserrat';
+}
+
+.member-social-media-div i {
+    font-size: 16px;
+    margin-right: 15px;
+    margin-top: 12px;
+}
+
+    .member-social-media-div i:hover {
+        color: gray;
+        cursor: pointer;
+    }
+
+.redirect-div {
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid #80808047;
+}
+
+    .redirect-div:hover {
+        background: #e3e6eb;
+    }
+
+    .redirect-div a i {
+        font-size: 13px
+    }
+
+    .redirect-div a i {
+        font-size: 13px;
+        color: #212529;
+    }
+
+.member-social-media-flexing-div {
+    padding: 0px 15px 0px 0px;
+}
+
+/*h3.team-member-heading {
+    margin: 20px 0px;
+    text-align: center;
+    font-size: 30px;
+    font-family: 'Montserrat';
+    color: #393b41;
+}*/
+
+h5.team-member-name {
+    margin: 0;
+    margin-top: 20px;
+    font-size: 15px;
+    margin-bottom: 5px;
+    font-family: 'Montserrat';
+    color: #23262b;
+    text-align: center;
+}
+
+p.team-member-label {
+    text-align: center;
+    font-family: 'Montserrat';
+    font-size: 12px;
+}
+
+.team-div {
+    margin: 30px;
+}
+
+    .team-div .team-member-div img.img-fluid.team-member-img {
+        width: 100px;
+    }
+
+@media(max-width:996px) {
+    img .img-fluid.team-member-img {
+        width: 100%;
+        margin-bottom: 15px;
+        margin-top: 15px;
+    }
+
+    .team-member-div::after {
+        border: none;
+    }
+
+    .member-md-card {
+        border-radius: 15px;
+        background: #dedada9c;
+        padding: 20px 10px;
+    }
+
+    .team-div .team-member-div img.img-fluid.team-member-img {
+        width: auto;
+    }
+
+    .team-div {
+        width: 100%;
+    }
+
+    img.img-fluid.team-member-img {
+        width: auto;
+        border-radius: 4px;
+        margin-top: 15px;
+    }
+}

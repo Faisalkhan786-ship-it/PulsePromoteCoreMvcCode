@@ -1,0 +1,164 @@
+﻿@model BussinessLogicLayer.UserModels.PersonalTeamListModel
+@{
+    ViewData["Title"] = "PersoalTeam";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<script type="text/javascript" charset="utf-8">
+    $(document).ready(function () {
+        var table = $('#example').DataTable({
+            rowReorder: {
+                selector: 'td:nth-child(0)'
+            },
+            responsive: true
+        });
+    });
+</script>
+
+
+
+<div class="content-page">
+    <div class="container-fluid">
+        <!-- PP Horizontal -->
+        <!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6320732434042461"
+                crossorigin="anonymous"></script>-->
+        <!-- First -->
+        <!--<ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-6320732434042461"
+             data-ad-slot="8908584120"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>-->
+
+        <div class="page-titles">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:void(0)">Team</a></li>
+                <li class="breadcrumb-item active"><a href="javascript:void(0)">My Team Details</a></li>
+            </ol>
+        </div>
+
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+
+                    <div class="card-header">
+                        <br />
+                        <div class="d-sm-flex align-items-center justify-content-between mb-2 container-fluid">
+                            <h1 class="h5 mb-0 text-gray-900">My Team Statement</h1>
+
+                        </div>
+                        <hr />
+
+                        <div class="row">
+                            <div class="col-lg-3"></div>
+                            <div class="col-lg-3">
+                                @*<select id="ddlSelect" class="form-control" onclick="fnChangeLevel()">
+                                    <option value="0">Select Level</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                </select>*@
+                                <select id="ddlSelect" class="form-control" onchange="fnChangeLevel()">
+                                    <option value="0">Select Level</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                </select>
+                            </div>
+                            <div class="col-lg-3"></div>
+
+
+                        </div>
+                        <hr />
+
+                    </div>
+                    <div class="card-body with-border" style="overflow-x: auto; width: 100%;">
+                        <div class="table-responsive">
+
+                            <table width="100%" class="table table-striped table-bordered table-hover" id="example">
+                                <thead>
+                                    <tr>
+                                        <th class="col-md-2">Sr.No</th>
+                                        <th class="col-md-2">LoginId</th>
+                                        <th class="col-md-2">Name</th>
+                                        <th class="col-md-2">RegisterDate</th>
+                                        <th class="col-md-2">Mobile</th>
+                                        <th class="col-md-2">Today's Task Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{ int a = 1;}
+                                    @if (Model.directmemberlist != null)
+                                    {
+                                        @foreach (var item in Model.directmemberlist)
+                                        {
+                                            <tr>
+                                                <td>@a</td>
+                                                <td>@item.loginid</td>
+                                                <td>@item.name </td>
+                                                <td>@item.Regdate   </td>
+                                                <td>@item.mobile</td>
+                                                <td>@item.TotdayTaskAttempt</td>
+
+
+                                            </tr>
+
+                                            a++;
+                                        }
+                                    }
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6320732434042461"
+                crossorigin="anonymous"></script>-->
+        <!-- First -->
+        <!--<ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-6320732434042461"
+             data-ad-slot="8908584120"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>-->
+
+    </div>
+</div>
+
+<script>
+    function fnChangeLevel() {
+        var transtype = $('#ddlSelect option:selected').val();
+        //alert(transtype);
+        if (transtype == "0") {
+            alert("Please select level.");
+            return false;
+        }
+        window.location.href = "/Member/PersonalTeam?level=" + transtype + "";
+    }
+</script>
+
+

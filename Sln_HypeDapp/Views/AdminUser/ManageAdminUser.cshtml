@@ -1,0 +1,150 @@
+﻿@model Sln_HypeDapp.Models.AdminUserModel
+@{
+    ViewData["Title"] = "MasterAdminUser";
+    Layout = "~/Views/Shared/_adminlayout.cshtml";
+}
+
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<style>
+    input.largerCheckbox {
+        width: 20px;
+        height: 20px;
+        background-color: blue;
+    }
+</style>
+<div class="content-wrapper">
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                <div class="panel panel-bd lobidrag">
+                    <div class="panel-heading">
+                        <div class="panel-title">
+                            <h4>Manage Admin User</h4>
+                        </div>
+                    </div>
+                    @using (Html.BeginForm("ManageAdminUser", "AdminUser", FormMethod.Post))
+                    {
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <div class="panel-title">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>User ID : </label>
+                                                @Html.TextBoxFor(m => m.UserName, new { @class = "form-control", @placeholder = "Enter User ID", @required = "required" })
+                                                @Html.HiddenFor(m => m.UserID)
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Password : </label>
+                                                @Html.TextBoxFor(m => m.Password, new { @class = "form-control", @placeholder = "Enter Password", @required = "required" })
+                                            </div>
+                                        </div>
+                                        @*<div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Name : </label>
+                                                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control", @placeholder = "Enter Name", @required = "required" })
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Contact No : </label>
+                                                    @Html.TextBoxFor(m => m.contactno, new { @class = "form-control", @placeholder = "Enter Contact No" })
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Email Id : </label>
+                                                    @Html.TextBoxFor(m => m.Emailid, new { @class = "form-control", @placeholder = "Enter Email Id" })
+                                                </div>
+                                            </div>*@
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>Active : </label>
+                                                @Html.CheckBoxFor(m => m.IsActive, new { @class = "largerCheckbox" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <input type="submit" value="Submit" name="btntype" Style="background-color: #0047d8;" class="btn btn-success" />
+                                            <input id="btncancel" onclick="fnRefereshPage()" class="btn btn-warning" type="button" name="btncancel" value="REFRESH">
+                                            <p class="temp" style="font-size:15px; color:red"> @TempData["Message"] </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                    <div class="panel-body">
+                        <div class="panel-body">
+                            <table class="table table-bordered table-hover" id="dataTables-example" style="width:100%">
+                                <thead>
+                                    <tr class="bg-pale-dark">
+                                        <th style="text-align:center">Sr.No.</th>
+                                        <th style="text-align:center">User ID</th>
+                                        @*<th style="text-align:center">Name</th>
+                                            <th style="text-align:center">Contact Number</th>
+                                            <th style="text-align:center">Email Id</th>*@
+                                        <th style="text-align:center">IsActive</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    @{
+                                        int a = 1;
+                                    }
+                                    @if (Model.list.Count != 0)
+                                    {
+                                        @foreach (var item in Model.list)
+                                        {
+                                            <tr>
+                                                <td>@a</td>
+                                                <td>@item.UserName</td>
+                                                @*<td>@item.Name</td>
+                                                    <td>@item.contactno</td>
+                                                    <td>@item.Emailid</td>*@
+                                                <td>@item.UserStatus</td>
+                                                <td>
+                                                    <button style="font-size: 10px;" type="button" class="btn btn-primary btn-sm" onclick="EditAdminUser(@item.UserID);">Edit </button>
+                                                </td>
+                                            </tr>
+                                            a++;
+                                        }}
+                                </tbody>
+                            </table> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+@*<script>
+
+    function EditAdminUser(ID) {
+        window.location.href = "/AdminUser/ManageAdminUser?id=" + ID + "";
+    }
+    function fnRefereshPage() {
+        window.location.href = "/AdminUser/ManageAdminUser";
+    }
+</script>*@
+

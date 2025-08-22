@@ -1,0 +1,180 @@
+﻿@model BussinessLogicLayer.UserModels.TicketReplyModel
+
+@{
+    ViewData["Title"] = "Ticket Reply Model";
+    Layout = "~/Views/Shared/_adminlayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+
+<script>
+    $(document).ready(function () {
+
+
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+
+
+
+    });
+</script>
+
+
+<div class="content-wrapper">
+
+    <section class="content">
+
+        <br />
+        <div class="row">
+
+            <div class="col-xs-12 col-sm-12">
+                <div class="panel panel-bd lobidrag">
+                    <form method="post">
+                        <div class="panel-heading">
+                            <div class="panel-title">
+
+                                <div class="row container-fluid">
+                                    <br />
+                                    <div class="col-lg-2"></div>
+                                    <div class="col-lg-10">
+
+                                        <h4>  Reply On Ticket No. <b>@ViewBag.TicketId </b></h4>
+                                    </div>
+
+                                </div>
+                                <hr style=" margin: 7px;" />
+                                <div class="row">
+                                    <div class="col-lg-3" style="text-align:right">
+                                        <h4>Category : </h4>
+                                    </div>
+
+                                    <div class="col-lg-3" style="text-align:left">
+                                        <label id="lblcategory">@ViewBag.CatName</label>
+                                        @*<textarea id="CatName" asp-for="CatName" name="CatName" cols="20" rows="2" readonly="readonly" class="form-control"></textarea>*@
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="row">
+                                    <div class="col-lg-3" style="text-align:right">
+                                        <h4>Subjetc  : </h4>
+                                    </div>
+                                    <div class="col-lg-3" style="text-align:left">
+                                        <label id="lblsubject">@ViewBag.Subject</label>
+                                        @*<textarea id="Subject" asp-for="Subject" name="Subject" cols="20" readonly="readonly" rows="2" class="form-control"></textarea>*@
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="row">
+                                    <div class="col-lg-3" style="text-align:right">
+                                        <h4>Query  : </h4>
+                                    </div>
+                                    <div class="col-lg-3" style="text-align:left">
+                                        <label id="lblsubject">@ViewBag.Message</label>
+                                        @*<textarea id="Query" asp-for="Query" name="Query" cols="20" readonly="readonly" rows="2" class="form-control"></textarea>*@
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="row">
+                                    <div class="col-lg-3" style="text-align:right">
+                                        <h4>Status  : </h4>
+                                    </div>
+                                    <div class="col-lg-3" style="text-align:left">
+                                        <select class="form-control" asp-for="Stauts" id="Stauts" name="Stauts" required>
+                                            <option value="0">Select Status</option>
+                                            <option value="1">Running</option>
+                                            <option value="2">Close</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="row">
+                                    <div class="col-lg-3" style="text-align:right">
+                                        <h4>Reply  : </h4>
+                                    </div>
+                                    <div class="col-lg-3" style="text-align:left">
+                                        <textarea id="Message" asp-for="Message" name="Message" cols="20" rows="4" required class="form-control" maxlength="200"></textarea>
+                                        <label id="id" asp-for="id" name="id" style="display:none">@ViewBag.id</label>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <br />
+                                    <div class="col-lg-3" style="text-align:right">
+                                        @TempData["Message"]
+                                    </div>
+                                    <div class="col-lg-3" style="text-align:left">
+                                        <input type="submit" value="Submit" class="btn btn-primary" />
+                                    </div>
+                                </div>
+                                <hr style=" margin: 7px;" />
+
+
+                            </div>
+                        </div>
+
+                    </form>
+                    <div class="panel-body" style="overflow:auto">
+                        <div class="panel-body" style="overflow:auto">
+                            <table class="table table-bordered my-table" id="dataTables-example" style="overflow:auto">
+                                <thead>
+                                    <tr>
+                                        <th>S.No.</th>
+                                        <th>  loginid  </th>
+                                        <th>Name</th>
+                                        <th>TicketId </th>
+                                        <th>Datex  </th>
+                                        <th>CatName  </th>
+                                        <th>Subject</th>
+                                        <th>Message</th>
+                                        <th>Stauts</th>
+
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int a = 1;
+                                    }
+                                    @if (Model.list != null)
+                                    {
+                                        @foreach (var item in Model.list)
+                                        {
+                                            <tr>
+                                                <td>@a</td>
+                                                <td>@item.loginid</td>
+                                                <td>  @item.Name </td>
+                                                <td>  @item.TicketId </td>
+                                                <td>  @item.Datex </td>
+                                                <td>  @item.CatName </td>
+                                                <td>  @item.Subject </td>
+                                                <td>  @item.Message </td>
+                                                <td>  @item.Stauts </td>
+
+                                            </tr>
+                                            a = a + 1;
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- /.row -->
+    </section> <!-- /.content -->
+
+</div>
+
+
+
+
+
+

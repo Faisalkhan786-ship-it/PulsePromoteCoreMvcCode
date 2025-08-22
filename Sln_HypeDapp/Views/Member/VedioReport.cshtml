@@ -1,0 +1,733 @@
+﻿@model BussinessLogicLayer.UserModels.TaskModel
+
+@{
+    ViewData["Title"] = "GoogleReviews";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/user-panel/assets/css/css-js/style.css" rel="stylesheet" />
+<style>
+
+    main .content {
+        background-color: #fff;
+        border-radius: 0px 0px 5px 5px;
+        padding: 25px 34px 10px;
+        position: relative;
+        overflow: auto;
+        height: 140px;
+    }
+
+        main .content .line {
+            position: absolute;
+            top: 0;
+            left: 21px;
+            width: 3px;
+            height: 100%;
+            background-color: #ebebeb;
+        }
+
+        main .content .box:nth-child(3) {
+            margin: 30px 0;
+        }
+
+        main .content .box {
+            transition: 0.2s;
+        }
+
+            main .content .box:hover {
+                color: #5f98cd;
+                cursor: pointer;
+            }
+
+            main .content .box .circle {
+                width: 11px;
+                height: 11px;
+                border-radius: 50%;
+                border: 2px solid #5f98cd;
+                z-index: 2;
+                background-color: #fff;
+                position: absolute;
+                left: 17px;
+                box-shadow: 0 0 0 3px #fff;
+            }
+
+            main .content .box .info time {
+                display: block;
+                font-size: 11px;
+                margin-bottom: 3px;
+            }
+
+    .menu-list {
+        position: absolute;
+        top: 50%;
+        transform: translate(30px, -50%);
+        background-color: #43627d;
+        width: 200px;
+        height: calc(298.8px - 25px);
+        color: #93b2cd;
+        padding: 13px 0;
+        z-index: -1;
+        border-radius: 5px;
+        pointer-events: none;
+        opacity: 0;
+        transition: 0.6s;
+    }
+
+        .menu-list.active {
+            transform: translate(-10px, -50%);
+            box-shadow: 7px 7px 10px rgb(0 0 0 / 20%);
+            pointer-events: all;
+            opacity: 1;
+        }
+
+        .menu-list ul li {
+            font-size: 14px;
+            padding: 16px;
+            Upload Command letter-spacing: 1px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+            .menu-list ul li i {
+                width: 20px;
+            }
+
+            .menu-list ul li:hover {
+                color: #fff;
+                background: #385269;
+            }
+
+
+
+    .iconshere {
+        padding: 10px;
+        background: #007bff;
+        border-radius: 4px;
+        margin-right: 4px;
+        margin-left: 5px;
+        color: #fff;
+    }
+
+
+    .star-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(180deg);
+        margin-top: 10px;
+    }
+
+    .star-check {
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        -o-appearance: none !important;
+        -ms-appearance: none !important;
+        appearance: none !important;
+        width: 24px;
+        height: 24px;
+        background-image: url('https://www.worthschools.net/userfiles/197/my%20files/4-stars.jpg?id=29736');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: right 0;
+        cursor: pointer;
+        outline: 0;
+        transform: rotate(180deg);
+    }
+
+        .star-check:checked, .star-check:checked ~ input {
+            background-position: left 0;
+        }
+</style>
+<style>
+    #playerContainer {
+        position: relative;
+        pointer-events: none;
+    }
+
+    #overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1;
+        pointer-events: auto;
+        display: none;
+    }
+</style>
+<style>
+    .cta span,
+    .contact p {
+        margin-top: 20px;
+    }
+
+    .theme-container .contact-con {
+        margin: 50px auto;
+    }
+
+    .bs-example {
+        margin: 20px;
+    }
+
+    .dark-skin .modal-content {
+        background-color: #fff;
+    }
+
+    .modal-open .modal {
+        opacity: 1;
+    }
+
+    .modal-confirm {
+        color: #636363;
+        width: 100%;
+    }
+
+        .modal-confirm .modal-content {
+            padding: 20px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .modal-confirm .modal-header {
+            border-bottom: none;
+            position: relative;
+        }
+
+        .modal-confirm h4 {
+            text-align: center;
+            font-size: 26px;
+            margin: 30px 0 -15px;
+        }
+
+        .modal-confirm .form-control, .modal-confirm .btn {
+            min-height: 40px;
+            border-radius: 3px;
+        }
+
+        .modal-confirm .close {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        .modal-confirm .modal-footer {
+            border: none;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .modal-confirm .icon-box {
+            color: #fff;
+            position: absolute;
+            margin: 0 auto;
+            left: 0;
+            right: 0;
+            top: -70px;
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            z-index: 9;
+            background: #f1f4fb;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);
+        }
+
+            .modal-confirm .icon-box i {
+                font-size: 58px;
+                position: relative;
+                top: 3px;
+            }
+
+        /*  .modal-confirm .icon-box img {
+                                            display: block;
+                                            margin-bottom: 10px;
+                                        }*/
+
+        .modal-confirm.modal-dialog {
+            margin-top: 80px;
+        }
+
+        .modal-confirm .btn {
+            color: #fff;
+            border-radius: 4px;
+            background: #1b55e2;
+            text-decoration: none;
+            transition: all 0.4s;
+            line-height: normal;
+            border: none;
+        }
+
+            .modal-confirm .btn:hover, .modal-confirm .btn:focus {
+                background: #e2ca1b;
+                outline: none;
+            }
+
+    .trigger-btn {
+        display: inline-block;
+        margin: 100px auto;
+    }
+</style>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<div class="content-page">
+    <div class="container-fluid">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-6320732434042461"
+             data-ad-slot="5938833134"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6320732434042461"
+                crossorigin="anonymous"></script>
+        <!-- PP Horizontal -->
+        <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <i class="fa-brands fa-youtube"></i><label>Video URL.</label>
+                        <div class="event-info ml-3 d-flex justify-content-between">
+                            @if (Model.pendingTaskList != null)
+                            {
+                                foreach (var item in Model.pendingTaskList)
+                                {
+                                    <a target="_blank" href="@item.Taskurl" id="myInput" style="width:90%; border: 0; font-family: Roboto,sans-serif; font-weight: 500; margin: 0; line-height: 1.5; color: #303030; font-size: 1.1em;">@item.Taskurl</a>
+                                    <input type="hidden" id="TaskUrl_@item.Id" value="@item.Taskurl" asp-for="Taskurl">
+                                    <input type="hidden" id="PackageId_@item.Id" value="@item.PackageId" asp-for="PackageId">
+                                    <input type="hidden" id="AssigneeId_@item.Id" value="@item.AssigneeId" asp-for="AssigneeId">
+                                    <input type="hidden" id="Task_@item.Id" value="@item.Id" asp-for="Id">
+                                }
+                            }
+                            <div class="d-flex align-items-center font-size-18">
+                                <span><a style="cursor:pointer" onclick="copyToClipboardURL()"><i class="fas fa-copy"></i></a></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <i class="fa-solid fa-comment"></i> <label style="padding-left:15px;">Comments </label>
+                        <div class="event-info ml-3 d-flex justify-content-between">
+                            @if (Model.pendingTaskList != null)
+                            {
+                                foreach (var item in Model.pendingTaskList)
+                                {
+                                    <div class="event-info ml-3">
+                                        <label id="commentLabel" style="width:90%; border: 0; font-family: Roboto,sans-serif; font-weight: 500; margin: 0; line-height: 1.5; color: #303030; font-size: 1.1em;">@item.Comment</label>
+                                    </div>
+
+                                    <div class="d-flex align-items-center font-size-18">
+                                        <span><a style="cursor: pointer" onclick="copyToClipboard()"><i class="fas fa-copy"></i></a></span>
+                                    </div>
+
+
+                                    <input type="hidden" id="hdnVideoId_@item.Id" value="@item.VideoId">
+                                    <input type="hidden" id="hdnVSecond_@item.Id" value="@item.VSeconds">
+                                    <input type="hidden" id="TaskUrl_@item.Id" value="@item.Taskurl">
+                                    <input type="hidden" id="PackageId_@item.Id" value="@item.PackageId">
+                                    <input type="hidden" id="AssigneeId_@item.Id" value="@item.AssigneeId">
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-md-12">
+                <form enctype="multipart/form-data" asp-controller="Member" asp-action="VedioReport" method="post">
+                    @if (Model.pendingTaskList != null)
+                    {
+                        foreach (var item in Model.pendingTaskList)
+                        {
+
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <p class="m-0" style=" font-size: 15px; margin-bottom: 5px !important;">Upload Comment Screenshot</p>
+                                        <div>
+                                            <div class="row">
+                                                <div class="col-lg-4">
+                                                    <input type="file" class="form-control" asp-for="ImageBase64" name="ImageBase64" id="proffileUpload">
+                                                    <div class="form-group">
+                                                        <label id="lblpicExtn" style="color:orangered;display:none">Upload only Formates jpg and jpeg.</label>
+                                                        <label id="lblpicSize" style="color: orangered; display: none">Upload Only Less then 10 Mb File.</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <input type="text" class="form-control" readonly="readonly" value="@item.Comment" id="txtcommentsss" asp-for="Comment">
+                                                </div>
+                                                <div class="col-lg-2">
+                                                    <input type="button" id="btnCinfirmLike_@item.Id" class="btn btn-primary" value="Submit" onclick="return fnUpdateLikePoints(@item.Id);">
+                                                    <h6 style="display: none" id="hdngSeconds_@item.Id"><span id="countdown_@item.Id" style="color:rebeccapurple"></span> Seconds.</h6>
+                                                    <br />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </form>
+            </div>
+
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="row">
+                        <div class="card-body" style="overflow:auto;">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover" id="dataTables-example" style="width:100%">
+
+                                    <thead>
+                                        <tr>
+                                            <th style="font-size: 12pt; width: 30px;">
+                                                S.No.
+                                            </th>
+                                            <th scope="col">Date</th>
+                                            <th scope="col">Package</th>
+                                            <th scope="col">URL</th>
+                                            <th scope="col">Task Amount</th>
+                                            <th scope="col">Status</th>
+                                        </tr>
+                                    </thead>
+
+
+                                    <tbody>
+                                        @{
+                                            int a = 1;
+                                        }
+                                        @if (Model.tasklist != null)
+                                        {
+                                            foreach (var item in Model.tasklist)
+                                            {
+                                                <tr class="input_noborder">
+                                                    <td>
+                                                        @a
+                                                    </td>
+                                                    <td align="left">
+                                                        @item.Date
+                                                    </td>
+                                                    <td align="left">
+                                                        @item.PackagName
+                                                    </td>
+                                                    <td align="left">
+                                                        @item.Taskurl
+                                                    </td>
+                                                    <td align="center">
+                                                        @item.Points
+                                                    </td>
+                                                    <td align="center">
+                                                        <b style="color:darkgreen"> @item.TaskStatus</b>
+                                                    </td>
+
+                                                </tr>
+                                                a = a + 1;
+                                            }
+                                        }
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-6320732434042461"
+             data-ad-slot="5938833134"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6320732434042461"
+                crossorigin="anonymous"></script>
+        <!-- PP Horizontal -->
+        <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+</div>
+
+<script>
+    // Using JavaScript to make the input field readonly
+    document.addEventListener("DOMContentLoaded", function () {
+        var txtCommentField = document.getElementById('txtcommentsss');
+        if (txtCommentField) {
+            txtCommentField.readOnly = true;
+        }
+    });
+</script>
+
+<script>
+    function fnValidateForm() {
+        var catName = $("#txtcomment").val();
+        if (catName == "") {
+            $("#myModal2").modal('show');
+            $("#lblmessageInfo2").html("Please Paste comment.");
+
+            return false;
+        }
+    }
+</script>
+
+<script>
+    function fnValidateForm() {
+        var catName = $("#txtcomment").val();
+        if (catName == "") {
+            $("#myModal2").modal('show');
+            $("#lblmessageInfo2").html("Please Paste comment.");
+            return false;
+        }
+    }
+</script>
+<script>
+    document.getElementById("proffileUpload").addEventListener("change", myFunction);
+
+    function myFunction() {
+
+        var ext = $('#proffileUpload').val().split('.').pop().toLowerCase();
+
+        if ($.inArray(ext, ['jpg', 'jpeg', 'png']) == -1) {
+            $('#proffileUpload').focus();
+            $("#lblpicExtn").css("display", "block")
+            $("#lblpicSize").css("display", "none")
+        }
+        var fi = document.getElementById('proffileUpload');
+
+        if (fi.files.length > 0) {
+
+            for (var i = 0; i <= fi.files.length - 1; i++) {
+
+                var fsize = fi.files.item(i).size;      // THE SIZE OF THE FILE.
+
+                if (fsize > 9097152) {
+                    $("#lblpicExtn").css("display", "none")
+                    $("#lblpicSize").css("display", "block")
+                }
+            }
+        }
+
+
+
+    }
+</script>
+
+<script>
+    function copyToClipboard() {
+        var copyText = document.getElementById("commentLabel");
+        var textArea = document.createElement("textarea");
+
+        textArea.value = copyText.textContent;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+    }
+</script>
+<script>
+    function copyToClipboardURL() {
+        var copyText = document.getElementById("myInput");
+        var textArea = document.createElement("textarea");
+
+        textArea.value = copyText.textContent;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+    }
+</script>
+@if (TempData["Message"] != null)
+{
+    <script>
+        $(document).ready(function () {
+            $("#myModal2").modal('show');
+        });
+    </script>
+}
+<div id="myModal2" class="modal fade" tabindex="-1">
+    <div class="modal-dialog modal-confirm  text-center">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="icon-box" style="height: 100px; width: 100px;">
+
+
+                    <img alt="logo" src="~/user-panel/assets/images/logo-blk.png" style="width: 100%;">
+                </div>
+            </div>
+            <div>
+                <div class="layout-spacing">
+                    <div class="widget widget-activity-three" style="padding: 0 10px; margin-top: 20px;">
+                        <div class="widget-heading">
+                            <label id="lblmessageInfo2" style=" font-size: 20px; color: #3131bb;" class="text-center">@TempData["Message"]</label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer" style="margin-top: 20px; padding: 0;">
+                <button style="margin: 0 auto; width: 219px; background-color: #1b55e2;"
+                        class="btn btn-info btn-block" data-dismiss="modal">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.slim.js" integrity="sha256-UgvvN8vBkgO0luPSUl2s8TIlOSYRoGFAX4jlCIm9Adc=" crossorigin="anonymous"></script>
+<script>
+    function fnShowYouTubeModel() {
+        $("#myModal").modal('show');
+    }
+</script>
+
+<script>
+    function fnShowYouTubeModel2() {
+        $("#myModal2").modal('show');
+        $("#lblmessageInfo2").html("You have already rated current video ,Please wait for next task.");
+    }
+</script>
+<script>
+    function fnGenerateuserCodeForComment(id) {
+        debugger;
+        var refferalId = "comment"; //$("#UserId").val();
+
+
+        var VideoId = $("#hdnVideoId_" + id + "").val();
+
+        var VideoURL = $("#TaskUrl_" + id + "").val();
+        var PackageId = $("#PackageId_" + id + "").val();
+        var TaskId = id;
+        var AssigneeId = $("#AssigneeId_" + id + "").val();
+        var comment = $("#txtcomment").val();
+
+
+        //var videourl = $("#hdnurl").val();
+        //var videoid = $("#hdnvideoId").val();
+
+        var objRegisterRequest = {};
+        objRegisterRequest.RAddress = refferalId;
+        objRegisterRequest.videourl = VideoURL;
+        objRegisterRequest.videoid = VideoId;
+        objRegisterRequest.PackageId = PackageId;
+        objRegisterRequest.TaskId = TaskId;
+        objRegisterRequest.AssigneeId = AssigneeId;
+
+        objRegisterRequest.RAddress = refferalId;
+        objRegisterRequest.comment = comment;
+
+        jQuery.ajax({
+            type: "POST",
+            url: "/Member/GenerateuserCodeForComment",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+                window.location.href = Result.message;
+            },
+            error: function (d) {
+            }
+        });
+        return false;
+    }
+</script>
+<script>
+    function fnUpdateLikePointssss(id) {
+        var refferalId = "Comment";
+        var VideoId = $("#hdnVideoId_" + id + "").val();
+        var VideoURL = $("#TaskUrl_" + id + "").val();
+        var PackageId = $("#PackageId_" + id + "").val();
+        var TaskId = id;
+
+        var AssigneeId = $("#AssigneeId_" + id + "").val();
+        var comment = $("#txtcommentsss").val(); // Get the comment value
+        // Get the selected file
+        var fileInput = document.getElementById("proffileUpload");
+        var file = fileInput.files[0];
+
+        var objRegisterRequest = {};
+
+        objRegisterRequest.videourl = VideoURL;
+        objRegisterRequest.videoid = VideoId;
+        objRegisterRequest.PackageId = PackageId;
+        objRegisterRequest.TaskId = TaskId;
+        objRegisterRequest.AssigneeId = AssigneeId;
+        //objRegisterRequest.append("Comment", comment);
+        objRegisterRequest.comment = comment;
+        // Append the file to the FormData
+        if (file) {
+            objRegisterRequest.append("ImageBase64", file);
+        }
+        jQuery.ajax({
+            type: "POST",
+            url: "/Member/SaveVedioReportImages",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+                //fnChekTimer();
+                window.location.href = "/member/VedioReport";
+            },
+            error: function (d) {
+            }
+        });
+        return false;
+    }
+</script>
+
+
+
+<script>
+    function fnUpdateLikePoints(id) {
+        var refferalId = "like";
+        var VideoId = $("#hdnVideoId_" + id + "").val();
+        var VideoURL = $("#TaskUrl_" + id + "").val();
+        var PackageId = $("#PackageId_" + id + "").val();
+        var TaskId = id;
+        var AssigneeId = $("#AssigneeId_" + id + "").val();
+        var comment = $("#txtcommentsss").val();
+
+        var fileInput = document.getElementById("proffileUpload");
+        var file = fileInput.files[0];
+
+        var formData = new FormData();
+
+        formData.append("videourl", VideoURL);
+        formData.append("videoid", VideoId);
+        formData.append("PackageId", PackageId);
+        formData.append("TaskId", TaskId);
+        formData.append("AssigneeId", AssigneeId);
+        formData.append("comment", comment);
+
+        if (file) {
+            formData.append("ImageBase64", file, file.name);
+        }
+
+        jQuery.ajax({
+            type: "POST",
+            url: "/Member/SaveVedioReportImages",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (Result) {
+                window.location.href = "/member/VedioReport";
+            },
+            error: function (d) {
+                // Handle error
+            }
+        });
+
+        return false;
+    }
+</script>
+

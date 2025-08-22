@@ -1,0 +1,169 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+<div class="panel-body" style="overflow:auto;">
+    <table class="table table-bordered table-hover" id="dataTables-example" style="width:100%">
+        @if (Model.list1 != null)
+        {
+            <thead>
+                <tr style="white-space: nowrap; ">
+                    <th>S.No.</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">User_Name</th>
+                    <th scope="col">User_Email</th>
+                    <th scope="col">WebsiteName</th>
+                    <th scope="col">ContactNo</th>
+                    <th scope="col">Services</th>
+                    <th scope="col">Organization</th>
+                    <th scope="col">CreatedDate</th>
+                    <th scope="col">Messagae</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int a = 1;
+                }
+                @*Query pacakageid=1*@
+                @if (Model.list1 != null)
+                {
+                    foreach (var item in Model.list1)
+                    {
+                        <tr class="input_noborder" style="white-space: nowrap;">
+                            <td align="left">
+                                <a href="#">@a</a>
+                            </td>
+                            @if (item.Status == "Completed")
+                            {
+                                <td align="left">
+                                    <button style="color:green" disabled="disabled">@item.Status</button>
+                                </td>
+                            }
+                            else
+                            {
+                                <td align="left">
+                                    <button style="color:red" id="catid_@item.Id" onclick="fnAprovedQuery(@item.Id,@item.PacakageId)">@item.Status</button>
+                                </td>
+                            }
+                            <td align="left">
+                                @item.FirstName
+                            </td>
+                            <td align="left">
+                                @item.Email
+                            </td>
+                            <td align="center">
+                                @item.WebsiteName
+                            </td>
+                            <td align="center">
+                                @item.ContactNo
+                            </td>
+                            <td align="left">
+                                @item.Services
+                            </td>
+                            <td align="left">
+                                @item.Organization
+                            </td>
+                            <td align="left">
+                                @item.CreatedDate
+                            </td>
+                            <td align="left">
+                                @item.Messagae
+                            </td>
+                            <td style="text-align:center">
+                                <button style="margin-left: 13px;" type="button" id="catid_@item.Id" class="btn btn-danger" onclick="fndeletequery(@item.Id)"><i class="fa fa-trash-o"></i></button>
+                            </td>
+                        </tr>
+                        a = a + 1;
+                    }
+                }
+
+            </tbody>
+        }
+
+        @*Contact Details pacakageid=2*@
+        @if (Model.list != null)
+        {
+            <thead>
+                <tr style="white-space: nowrap; ">
+                    <th>S.No.</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">User_Name</th>
+                    <th scope="col">User_Email</th>
+                    <th scope="col">ContactNo</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">CreatedDate</th>
+                    <th scope="col">Messagae</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int b = 1;
+                }
+                @if (Model.list != null)
+                {
+                    foreach (var item in Model.list)
+                    {
+                        <tr class="input_noborder" style="white-space: nowrap;">
+                            <td align="left">
+                                <a href="#">@b</a>
+                            </td>
+                            @if (item.Status == "Completed")
+                            {
+                                <td align="left">
+                                    <button style="color:green" disabled="disabled" >@item.Status</button>
+                                </td>
+                            }
+                            else
+                            {
+                                <td align="left">
+                                    <button style="color:red" id="catid_@item.Id" onclick="fnAproved(@item.Id,@item.PacakageId)">@item.Status</button>
+                                </td>
+                            }
+
+                            <td align="left">
+                                @item.Name
+                            </td>
+                            <td align="left">
+                                @item.Email
+                            </td>
+                            <td align="center">
+                                @item.MobileNo
+                            </td>
+                            <td align="left">
+                                @item.Department
+                            </td>
+                            <td align="left">
+                                @item.CreateDate
+                            </td>
+                            <td align="left">
+                                @item.Messagae
+                            </td>
+                            <td style="text-align:center">
+                                <button style="margin-left: 13px;" type="button" id="catid_@item.Id" class="btn btn-danger" onclick="fndeleteContact(@item.Id)"><i class="fa fa-trash-o"></i></button>
+                            </td>
+                        </tr>
+                        b = b + 1;
+                    }
+                }
+
+            </tbody>
+        }
+
+    </table>
+</div>
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>

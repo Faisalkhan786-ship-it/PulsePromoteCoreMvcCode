@@ -1,0 +1,206 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "shopping";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+
+<form asp-controller="UsaAdmin" asp-action="shopping" method="post">
+    <div class="content-wrapper">
+
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="panel panel-bd lobidrag">
+                                <div class="panel-heading">
+                                    <div class="panel-title">
+                                        <h4>All Shopping Categories</h4>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="panel-body">
+                                        <div class="row">
+                                           
+                                            <div class="col-lg-4" id="myDropdown">
+                                                <labl>Categories</labl>
+                                                @Html.DropDownList("CategoryId", (IEnumerable<SelectListItem>)TempData["TaskTypeList"], "Select Category Id", new { @class = "form-control", @required = true, onchange = "fnchangelevel(this.value)" })
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <labl> Shop Name</labl>
+                                                <input type="text" asp-for="ShopName" id="ShopName" required="required" name="ShopName" class="form-control" placeholder="Enter Shop Name" value="@Model.ShopName" />
+                                                <input type="hidden" asp-for="ShopId" id="ShopId" name="ShopId" value="@Model.ShopId" />
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <labl> Shop Url</labl>
+                                                <input type="text" asp-for="ShopUrl" id="ShopUrl" name="ShopUrl" required="required" class="form-control" placeholder="Enter Shop Url" value="@Model.ShopUrl" />
+                                            </div>
+                                        </div>
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-lg-2">
+                                            </div>
+                                            @if (Convert.ToInt32(Model.ShopId) != 0)
+                                            {
+                                                <div class="col-lg-4">
+                                                    <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-primary"
+                                                            style="" id="btnwithdrawal" asp-action="shopping" asp-controller="UsaAdmin">
+                                                        Update
+                                                    </button>
+                                                    <a class="btn btn-primary" href="@Url.Action("shopping","UsaAdmin")">Refresh</a>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="col-lg-4">
+                                                    <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-primary"
+                                                            style="" id="btnSaveandUpdate" asp-action="shopping" asp-controller="UsaAdmin">
+                                                        Submit
+                                                    </button>
+                                                    <a class="btn btn-primary" href="@Url.Action("shopping","UsaAdmin")">Refresh</a>
+                                                </div>
+                                            }
+                                            <br /><h4 style="color:orangered">@TempData["CategoryMessage"] </h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box box-primary">
+                            <div class="panel-body">
+                                <div class="panel-heading">
+                                    <div class="panel-title">
+                                        <h4>Shop List</h4>
+                                    </div>
+                                </div>
+                                <div class="panel-body" style="overflow:auto;">
+                                    <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                                        <thead>
+                                            <tr class="bg-pale-dark">
+                                                <th style="text-align:center;width:10px">Sr.No.</th>
+                                                @*<th style="text-align:center;width:10px">Select</th>*@
+                                                <th style="text-align:center">Action</th>
+                                                <th style="text-align:left">Shop Name</th>
+                                                <th style="text-align:center">Shop Url</th>
+                                                @*<th style="text-align:center">Shop Rank</th>*@
+                                                <th style="text-align:center">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{
+                                                int a = 1;
+                                            }
+                                            @if (Model.list != null)
+                                            {
+                                                foreach (var item in Model.list)
+                                                {
+                                                    <tr>
+                                                        <td style="text-align:center;width:10px">@a</td>
+                                                        <td style="text-align:center">
+                                                            <a class="btn btn-info btn-xs" onclick="fnEdit(@item.ShopId )"><i class="fa fa-pencil"></i></a>
+                                                        </td>
+                                                        <td style="text-align:left"> @item.ShopName </td>
+                                                        <td style="text-align:center"> @item.ShopUrl </td>
+                                                        @if (item.IsActive == "1")
+                                                        {
+                                                            <td style="text-align:center">
+                                                                <button style="margin-left: 13px; height: 30px;" type="button" id="catid_@item.ShopId" class="btn btn-success btn-xs" onclick="fnActivate(@item.ShopId)">Activate</button>
+                                                            </td>
+                                                        }
+                                                        else
+                                                        {
+                                                            <td style="text-align:center">
+                                                                <button style="margin-left: 13px; height: 30px;" type="button" id="catid_@item.ShopId" class="btn btn-danger btn-xs" onclick="fnDActivate(@item.ShopId)">DActivate</button>
+                                                            </td>
+                                                        }
+                                                    </tr>
+                                                    a++;
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+
+<script>
+    function fnEdit(ShopId) {
+        window.location.href = "/UsaAdmin/shopping?ShopId=" + ShopId + "";
+    }
+</script>
+
+
+@*Activate*@
+<script>
+    function fnActivate(SId) {
+        var r = confirm("Are you sure for DActivate this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/DActivateshop?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task DActivate successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'shopping'
+            },
+            error: function () {
+                alert('Some Error To Activate Task.');
+            }
+        });
+    }
+</script>
+
+
+@*Deactivate*@
+<script>
+    function fnDActivate(SId) {
+        var r = confirm("Are you sure for Activate this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/Activateshop?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task Activate successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'shopping'
+            },
+            error: function () {
+                alert('Some Error To DActivate Task.');
+            }
+        });
+    }
+</script>
+
+
+

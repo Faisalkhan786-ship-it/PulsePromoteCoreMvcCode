@@ -1,0 +1,467 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- External CSS libraries -->
+    <title>Real Time Cash</title>
+    <link type="text/css" rel="stylesheet" href="~/assets/login/assets/css/bootstrap.min.css">
+    <link type="text/css" rel="stylesheet" href="~/assets/login/assets/fonts/font-awesome/css/font-awesome.min.css">
+    <link type="text/css" rel="stylesheet" href="~/assets/login/assets/fonts/flaticon/font/flaticon.css">
+    <!-- Google fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Custom Stylesheet -->
+    <link href="~/assets/login/assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/assets/login/assets/css/style.css" rel="stylesheet" />
+    <!-- Favicon icon -->
+    <link type="image/x-icon" rel="icon" href="~/assets/login/assets/img/login-fav.png">
+
+    <style>
+        .form-group.clearfix.login-pass {
+            position: relative;
+        }
+
+        span#eyeIcon {
+            position: absolute;
+            top: 50%;
+            right: 5%;
+            transform: translate(0px, 5px);
+        }
+
+        body {
+            background: #040b0b;
+        }
+
+        label {
+            margin-left: 2px;
+            color: #000;
+            font-size: 16px;
+            font-weight: 500;
+            font-family: 'Jost';
+        }
+
+        strong {
+            color: #000;
+        }
+
+        .login-2 .form-section {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+            .login-2 .form-section::after {
+                position: absolute;
+                top: 0;
+                left: 100px;
+                /*background-image: url(/assets/login/assets/img/login-img.png);*/
+                content: "";
+                height: 100%;
+                width: 100%;
+                opacity: .1;
+                z-index: -1;
+            }
+
+        .login-2.login-background::after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            content: "";
+            width: 100%;
+            height: 100%;
+            background: #0000007a;
+        }
+
+        .login-2.login-background {
+            /* background-image: url(https://cdn.arongroups.co/uploads/2024/03/1711785793630.webp); */
+            background-image: url(/assets/login/bg-login.png);
+            /* background-image: url(wwwroot ssetsimagesg-login.png); */
+            position: relative;
+            background-size: cover;
+            background-position: 200px 0px;
+            background-repeat: no-repeat;
+        }
+
+        @@media(max-width:996px) {
+            .login-2 .form-section::after {
+                height: 100vh;
+            }
+
+            .login-2.login-background::after {
+                height: 100vh
+            }
+
+            .login-2.login-background {
+                height: 100vh !important;
+            }
+
+            .login-2.login-background {
+                background-position: center center !important;
+            }
+        }
+
+        .toggle_btn {
+            background: none;
+            border: none;
+            color: #337ab7;
+            /*display: none;*/
+            /*font-size: .9em;*/
+            font-weight: 600;
+            /*padding: .5em;*/
+            position: absolute;
+            right: .75em;
+            top: 2.25em;
+            z-index: 9;
+        }
+
+        .login-pass {
+            position: relative;
+        }
+
+            .login-pass svg {
+                position: absolute;
+                right: 15px;
+                font-size: 18px;
+                top: 40px;
+                opacity: 0.5;
+                cursor: pointer;
+            }
+
+                .login-pass svg:hover {
+                    opacity: 1;
+                }
+    </style>
+</head>
+<body id="top">
+    <div class="page_loader"></div>
+    <div id="myModal" class="modal fade" tabindex="-1" onclick="fnHideModelPopup()" style="cursor:pointer">
+        <div class="modal-dialog modal-confirm  text-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="icon-box" style="width: 100px; margin: 0 auto">
+                        <img src="~/assets/login/assets/img/login-fav.png" style=" margin: -2px 0px; width: 100%;">
+                    </div>
+                </div>
+                <div>
+                    <div class="layout-spacing">
+                        <div class="widget widget-activity-three" style="padding: 0 10px; margin-top: 20px;">
+                            <div class="widget-heading">
+                                <label id="lblmessageInfo" style=" font-size: 20px; color: #000;" class="text-center">@TempData["Message"]</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer" style="margin-top: 20px; padding: 5px 0;">
+                    <button style="margin: 0 auto; width: 219px;" class="btn btn-primary btn-block" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <form method="post" onsubmit="return checkform(this)">
+        <div class="login-2 login-background">
+            <div class="container">
+                <div class="row d-flex justify-content-start">
+                    <div class="col-lg-5" style="margin: 50px ">
+                        <div class="form-section align-self-center card">
+                            <div class="logo-2 logo">
+                                <a href="~/index.html">
+                                    <img src="~/assets/login/login-logo-black.png" class="img-fluid" />
+                                    @*<img src="~/assets/login/login-logo.png" class="img-fluid" />*@
+                                </a>
+                            </div>
+                            <h3 style="color:#000;">Login your Account!</h3>
+                            <div class="clearfix"></div>
+                            <form action="#" method="GET">
+                                <div class="form-group">
+                                    <label style="color:#000;">User ID</label>
+                                    @*@Html.TextBoxFor(m => m.userid, new { @placeholder = "User ID", @class = "form-control" })*@
+                                </div>
+                                <div class="form-group clearfix login-pass">
+                                    <label style="color:#000;">Password</label>
+                                    @*@Html.TextBoxFor(m => m.password, new { @placeholder = "Password", @type = "password", @class = "form-control", @id = "passwordField" })*@
+                                    <span class="fa fa-eye" id="eyeIcon"></span>
+                                </div>
+
+                                <script>
+                                    document.addEventListener('DOMContentLoaded', function () {
+                                        const eyeIcon = document.getElementById('eyeIcon');
+                                        const passwordField = document.getElementById('passwordField');
+
+                                        eyeIcon.addEventListener('click', function () {
+                                            if (passwordField.type === 'password') {
+                                                passwordField.type = 'text';
+                                                eyeIcon.classList.remove('fa-eye');
+                                                eyeIcon.classList.add('fa-eye-slash');
+                                            } else {
+                                                passwordField.type = 'password';
+                                                eyeIcon.classList.remove('fa-eye-slash');
+                                                eyeIcon.classList.add('fa-eye');
+                                            }
+                                        });
+                                    });
+                                </script>
+
+
+
+                                <div class="row">
+                                    <div class="col-8">
+                                        <div class="form-group clearfix">
+                                            <input type="text" placeholder="Enter Captcha" name="CaptchaInput" id="CaptchaInput" class="form-control" style="color: #000;" />
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div id="CaptchaDiv"></div>
+                                        <input type="hidden" id="txtCaptcha" style="display: none;">
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between flex-wrap">
+                                    <div class="rememberme" style="margin-top:10px;">
+                                        <input type="checkbox">
+                                        <label style="margin-left: 0px; color: #000;">Remember Me</label>
+                                    </div>
+                                    <a href="@Url.Action("RecoverPassword", "Home")" class="forgot-password float-end" style=" color: #000; font-weight: bold;">Forgot Password</a>
+                                </div>
+
+                                <div class="form-group clearfix">
+                                    <input type="submit" onclick="javascript:return fnCheckValidate();" id="btnLogin" value="Sign in" class="btn btn-lg btn-info btn-theme new-stylebtn" />
+                                    <button style=" padding: 6px;display:none" class="btn btn-lg btn-info btn-theme" id="btnanimation">
+                                        Please Wait....
+                                    </button>
+                                </div>
+                            </form>                          
+                            <p class="mb-0" style="color: #000;">Don't have an account? <a href="@Url.Action("Register", "Home")" style=" color: #000; text-decoration: underline; font-weight: bold;">Sign Up Here</a></p>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+    </form>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <!-- Bootstrap-5 -->
+
+    <script src="~/assets/login/assets/js/jquery-3.6.0.min.js"></script>
+    <script src="~/assets/login/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="~/assets/login/assets/js/jquery.validate.min.js"></script>
+    <script src="~/assets/login/assets/js/app.js"></script>
+
+    <script>
+
+        function fnCheckValidate() {
+            var UserId = $("#userid").val();
+            var Password = $("#passwordField").val();
+            var CaptchaInput = $("#CaptchaInput").val();
+            if (UserId == "" || UserId == undefined) {
+                $("#myModal").modal('show');
+                $("#lblmessageInfo").html("Please Enter User Id");
+                return false;
+            }
+            if (Password == "" || Password == undefined) {
+                $("#myModal").modal('show');
+                $("#lblmessageInfo").html("Please Enter Password.");
+                return false;
+            }
+
+            if (CaptchaInput == "" || CaptchaInput == undefined) {
+                $("#myModal").modal('show');
+                $("#lblmessageInfo").html("Please Enter Captcha Code.");
+                return false;
+            }
+        }
+    </script>
+
+    <script type="text/javascript">
+        function ShowPopupSucess(message) {
+
+            $("#myModalSucess").modal("show");
+            $("#lblmessageInfo").html(message);
+        }
+
+    </script>
+
+    <script type="text/javascript">
+        // Captcha Script
+        function checkform(theform) {
+            var why = "";
+            if (theform.CaptchaInput.value == "") {
+                why += "- Please Enter CAPTCHA Code.\n";
+            }
+            if (theform.CaptchaInput.value != "") {
+                if (ValidCaptcha(theform.CaptchaInput.value) == false) {
+                    why += "- The CAPTCHA Code Does Not Match.\n";
+                }
+            }
+            if (why != "") {
+                $("#myModal").modal('show');
+                $("#lblmessageInfo").html(why);
+                return false;
+            }
+            else {
+            }
+        }
+
+        var a = Math.ceil(Math.random() * 9) + '';
+        var b = Math.ceil(Math.random() * 9) + '';
+        var c = Math.ceil(Math.random() * 9) + '';
+        var d = Math.ceil(Math.random() * 9) + '';
+        var e = Math.ceil(Math.random() * 9) + '';
+
+        var code = a + b + c + d + e;
+        document.getElementById("txtCaptcha").value = code;
+        document.getElementById("CaptchaDiv").innerHTML = code;
+
+        // Validate input against the generated number
+        function ValidCaptcha() {
+            var str1 = removeSpaces(document.getElementById('txtCaptcha').value);
+            var str2 = removeSpaces(document.getElementById('CaptchaInput').value);
+            if (str1 == str2) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        // Remove the spaces from the entered and generated code
+        function removeSpaces(string) {
+            return string.split(' ').join('');
+        }
+    </script>
+    <script>
+        function fnHideModelPopup() {
+            $("#myModal").modal('hide');
+        }
+
+        function fnHideModel2Popup() {
+            $("#myModal2").modal('hide');
+        }
+    </script>
+
+
+
+    @if (TempData["JavaScriptFunction"] != null)
+    {
+        <script>
+            $(document).ready(function () {
+                $("#myModal").modal('show');
+            });
+        </script>
+    }
+
+    <style>
+        .bs-example {
+            margin: 20px;
+        }
+
+        .dark-skin .modal-content {
+            background-color: #fff;
+        }
+
+        .modal-open .modal {
+            opacity: 1;
+            z-index: 9999999;
+        }
+
+        .modal-confirm {
+            color: #636363;
+            width: 100%;
+        }
+
+            .modal-confirm .modal-content {
+                padding: 20px;
+                border-radius: 5px;
+                border: none;
+            }
+
+            .modal-confirm .modal-header {
+                border-bottom: none;
+                position: relative;
+            }
+
+            .modal-confirm h4 {
+                text-align: center;
+                font-size: 26px;
+                margin: 30px 0 -15px;
+            }
+
+            .modal-confirm .form-control, .modal-confirm .btn {
+                min-height: 40px;
+                border-radius: 3px;
+            }
+
+            .modal-confirm .close {
+                position: absolute;
+                top: -5px;
+                right: -5px;
+            }
+
+            .modal-confirm .modal-footer {
+                border: none;
+                text-align: center;
+                border-radius: 5px;
+                font-size: 13px;
+            }
+
+            .modal-confirm .icon-box {
+                color: #fff;
+                position: absolute;
+                margin: 0 auto;
+                left: 0;
+                right: 0;
+                top: -70px;
+                width: 95px;
+                height: 95px;
+                border-radius: 50%;
+                z-index: 9;
+                background: #e9e9e9;
+                padding: 15px;
+                border: 3px solid #fff;
+                padding: 15px;
+                text-align: center;
+                box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);
+            }
+
+                .modal-confirm .icon-box i {
+                    font-size: 58px;
+                    position: relative;
+                    top: 3px;
+                }
+
+                .modal-confirm .icon-box img {
+                    display: block;
+                    margin-bottom: 10px;
+                }
+
+            .modal-confirm.modal-dialog {
+                margin-top: 80px;
+            }
+
+            .modal-confirm .btn {
+                color: #fff;
+                border-radius: 4px;
+                background: #002920;
+                text-decoration: none;
+                transition: all 0.4s;
+                line-height: normal;
+                border: none;
+            }
+
+        .login-screen {
+            margin-top: 43%;
+        }
+    </style>
+</body>
+
+</html>
+

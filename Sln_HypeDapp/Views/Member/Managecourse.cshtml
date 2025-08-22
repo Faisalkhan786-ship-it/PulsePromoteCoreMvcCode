@@ -1,0 +1,189 @@
+﻿@model BussinessLogicLayer.UserModels.TaskModel
+@{
+    ViewData["Title"] = "Managecourse";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="content-page">
+    <div class="container-fluid">
+        <div class="page-titles">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
+                <li class="breadcrumb-item active"><a href="javascript:void(0)">Managecourse Question Answer </a></li>
+            </ol>
+        </div>
+        <form asp-controller="Member" asp-action="Managecourse" method="post">
+            <div class="row">
+                <div class="col-md-12" style="margin:0 auto">
+                    <div class="card panel-bd lobidrag">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Course</label>
+                                        @Html.DropDownList("CategoryName", (IEnumerable<SelectListItem>)TempData["TaskTypeListCategory"], "Select Type", new { @class = "form-control", @required = true, onchange = "fnchangelevel(this.value)" })
+                                    </div>
+                                </div>
+                                @*<div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Course Type</label>
+                                            @if (TempData["TaskTypeListsubCategory"] != null && ((IEnumerable<SelectListItem>)TempData["TaskTypeListsubCategory"]).Any())
+                                            {
+                                                @Html.DropDownList("SubCategoryName", (IEnumerable<SelectListItem>)TempData["TaskTypeListsubCategory"], "Select Type", new { @class = "form-control", @required = true, onchange = "fnchangelevel(this.value)" }) }
+                                            else
+                                            {
+                                                @Html.DropDownList("SubCategoryName", Enumerable.Empty<SelectListItem>(), "No SubCategory Available", new { @class = "form-control", @required = true })}
+                                        </div>
+                                    </div>*@
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Course Type</label>
+                                        @Html.DropDownList("SubCategoryName", (IEnumerable<SelectListItem>)TempData["TaskTypeListsubCategory"], "Select Type", new { @class = "form-control", @required = true, onchange = "fnchangelevel(this.value)" })
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Product</label>
+                                        @Html.DropDownList("ProductName", (IEnumerable<SelectListItem>)TempData["TaskTypeListProduct"], "Select Type", new { @class = "form-control", @required = true, onchange = "fnchangelevel(this.value)" })
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Question</label>
+                                        <textarea name="content1" class="form-control" asp-for="Question1"></textarea>
+                                        <input type="hidden" asp-for="Id" id="Id" name="Id" value="@Model.Id" />
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Answer</label>
+                                        <textarea name="content2" rows="3" cols="5" class="form-control" asp-for="Answer1"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <label>Question-1</label>
+                                    <textarea name="content3" class="form-control" asp-for="Question1"></textarea>
+                                </div>
+                                <div class="col-md-12">
+                                    <label>Question-2</label>
+                                    <textarea name="content4" class="form-control" asp-for="Question2"></textarea>
+                                </div>
+                                <div class="col-md-12">
+                                    <label>Question-3</label>
+                                    <textarea name="content5" class="form-control" asp-for="Question3"></textarea>
+                                </div>                              
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <button type="submit" class="btn btn-primary" style="width:100%">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12" style="margin-top:25px; overflow:auto;">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover" id="dataTables-example2" style="width:100%">
+                                        <thead>
+                                            <tr style="white-space: nowrap; ">
+                                                <th>S.No.</th>
+                                                <th scope="col">Name</th>
+                                                <th scope="col">Login_Id</th>
+                                                <th scope="col">Course</th>
+                                                <th scope="col">Course_Type</th>
+                                                <th scope="col">Product_Type</th>
+                                                <th scope="col">Question1</th>
+                                                <th scope="col">Question2</th>
+                                                <th scope="col">Question3</th>
+                                                <th scope="col">Question4</th>
+                                                <th scope="col">Answer</th>
+                                                <th scope="col">CreatedDate</th>
+                                                @*<th scope="col">Action</th>*@
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            @{
+                                                int a = 1;
+                                            }
+                                            @if (Model.list != null)
+                                            {
+                                                foreach (var item in Model.list)
+                                                {
+                                                    <tr class="input_noborder" style="white-space: nowrap;">
+                                                        <td align="left">
+                                                            <a href="#">@a</a>
+                                                        </td>
+                                                        <td align="left">
+                                                            @item.Name
+                                                        </td>
+                                                        <td align="left">
+                                                            @item.LoginId
+                                                        </td>
+                                                        <td align="left">
+                                                            @item.Cours
+                                                        </td>
+                                                        <td align="left">
+                                                            @item.Courstype
+                                                        </td>
+                                                        <td align="left">
+                                                            @item.ProductName
+                                                        </td>
+                                                        <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                            @item.Question1
+                                                        </td>
+                                                        <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                            @item.Question2
+                                                        </td>
+                                                        <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                            @item.Question3
+                                                        </td>
+                                                        <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                            @item.Question4
+                                                        </td>
+                                                        <td align="left" style="width: 250px; text-wrap: wrap;">
+                                                            @item.Answer1
+                                                        </td>
+                                                        <td align="left">
+                                                            @item.CreateDate
+                                                        </td>
+                                                        @*<td align="left">
+                                                                <a class="btn btn-warning" onclick="fnEdit(@item.Id)">Edit</a>
+                                                            </td>*@
+                                                    </tr>
+                                                    a = a + 1;
+                                                }
+                                            }
+
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    function fnEdit(Id) {
+        window.location.href = "/Member/Managecourse?Id=" + Id + "";
+    }
+</script>
+<script src="https://cdn.ckeditor.com/4.19.1/standard/ckeditor.js"></script>
+
+<script>
+    CKEDITOR.replace('content1');
+</script>
+<script>
+    CKEDITOR.replace('content2');
+</script>
+<script>
+    CKEDITOR.replace('content3');
+</script>
+<script>
+    CKEDITOR.replace('content4');
+</script>
+<script>
+    CKEDITOR.replace('content5');
+</script>

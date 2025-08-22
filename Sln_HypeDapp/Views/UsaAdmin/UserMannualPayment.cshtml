@@ -1,0 +1,179 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "UserMannualPayment";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<style>
+    .form-group button {
+        margin-top: 10px;
+    }
+
+
+    .form-group .form-control {
+        margin-bottom: 10px;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<form asp-controller="UsaAdmin" asp-action="UserContactDetails">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="box box-primary">
+                                <div class="panel-body">
+                                    <div class="panel-title">
+                                        <h4>User Mannual Payment</h4>
+                                    </div>
+                                    @*<div class="form-group" style="display:flex; gap:15px;">
+                                            <button class="btn btn-info">
+                                                All User Contact List : @TempData["Count"]
+                                            </button>
+                                            <button class="btn btn-success">
+                                                User Pending List : @TempData["pending"]
+                                            </button>
+                                            <button class="btn btn-warning">
+                                                User Completed List : @TempData["Completed"]
+                                            </button>
+                                            <a class="btn btn-default" style="margin-left:10px; margin-top:10px" href="@Url.Action("ExporttoexcelTaskservicedetails","UsaAdmin")">Export to Excel</a>
+                                            <a class="btn btn-danger" style="margin-left:10px; margin-top:10px" href="@Url.Action("UserEnquiry","UsaAdmin")">Refresh</a>
+                                        </div>*@
+
+                                    <div class="panel-body" style="overflow:auto;">
+                                        <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%;">
+                                            <thead>
+                                                <tr style="white-space: nowrap; ">
+                                                    <th>S.No.</th>
+                                                    <th scope="col">Status</th>
+                                                    <th scope="col">Amount</th>
+                                                    <th scope="col">UTR</th>
+                                                    <th scope="col">Remark</th>
+                                                    <th scope="col">Pay slip</th>
+                                                    <th scope="col">Date</th>
+                                                    <th scope="col">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    int a = 1;
+                                                }
+                                                @if (Model.list != null)
+                                                {
+                                                    foreach (var item in Model.list)
+                                                    {
+                                                        <tr class="input_noborder" style="white-space: nowrap;">
+                                                            <td align="left">
+                                                                <a href="#">@a</a>
+                                                            </td>
+                                                            @if (item.Status == "1")
+                                                            {
+                                                                <td style="text-align:center">
+                                                                    <button disabled style="margin-left: 13px;" type="button" class="btn btn-success">Completed Pay</button>
+                                                                </td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td style="text-align:center">
+                                                                    <button style="margin-left: 13px;" type="button" id="catid_@item.Id" onclick="fnApproved(@item.Id)" class="btn btn-info">Pending Pay</button>
+                                                                </td>
+                                                            }
+                                                            <td align="left">
+                                                                @item.Amount
+                                                            </td>
+                                                            <td align="center">
+                                                                @item.UTR
+                                                            </td>
+                                                            <td align="center">
+                                                                @item.Remark
+                                                            </td>
+                                                            <td align="left">
+                                                                <a href="/CategoriesImages/@item.payslip" target="_blank">
+                                                                    <img src="/CategoriesImages/@item.payslip" alt="Comment Image" style=" height: 50px; width: 50px;">
+                                                                </a>
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.CreatedDate
+                                                            </td>
+                                                            <td style="text-align:center">
+                                                                <button style="margin-left: 13px;" type="button" id="catid_@item.Id" onclick="fnApproveddelete(@item.Id)" class="btn btn-red"><i class="fa fa-trash" aria-hidden="true"></i></button>
+                                                            </td>
+                                                        </tr>
+                                                        a = a + 1;
+                                                    }
+                                                }
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+
+<script>
+    function fnApproveddelete(SId) {
+        var r = confirm("Are you sure for Delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/TaskByApprovedMannualDelete?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Delete Record successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'UserMannualPayment'
+            },
+            error: function () {
+                alert('Some Error To Approved Task.');
+            }
+        });
+    }
+</script>
+
+
+<script>
+    function fnApproved(SId) {
+        var r = confirm("Are you sure for Approved this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/TaskByApprovedMannual?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Approve Record successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'UserMannualPayment'
+            },
+            error: function () {
+                alert('Some Error To Approved Task.');
+            }
+        });
+    }
+</script>
+
+

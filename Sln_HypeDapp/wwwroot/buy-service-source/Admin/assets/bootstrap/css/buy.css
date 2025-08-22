@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+.header{
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+.logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+.logo img{
+    width: 80px;
+}
+.form-wrapper{
+    padding: 30px;
+    /* background-color: aqua; */
+    margin-top: 80px;
+}
+.form-wrapper .form-container{
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 25px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+.form-content{
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* text-align: center; */
+}
+.form-content form{
+    /* padding: 10px; */
+    width: 600px;
+}
+
+.heading h2{
+    color: #000;
+    font-size: 35px;
+}
+
+.sample-btn button{
+    float: right;
+    padding: 7px;
+    font-size: 18px;
+    border-radius: 5px;
+    border: none;
+    font-weight: 600;
+    background-color: #4578ef;
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    /* width: 180px; */
+}
+.sample-btn button span{
+    background-color: #fff;
+    border-radius: 70%;
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    color: #4578ef;
+    /* display: flex; */
+    /* justify-content: center; */
+    /* align-items: center; */
+}
+div input{
+    width: 100%;
+    /* display: block; */
+}
+.form-input input{
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 3px;
+    border: 1px solid #4578ef;
+}
+.form-input input:focus{
+    box-shadow: #45ef8c 0px 5px 15px;
+    border: 1px solid #45ef8c;
+    outline: none;
+}
+.form-input input[type="submit"]{
+    background-color: #4578ef;
+    color: #fff;
+    font-size: 24px;
+    
+}
+.sample-link{
+    width: 100%;
+}
+.link-wrapper{
+    border-radius: 8px;
+    background-color: #4578ef;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.link-wrapper ul li{
+    list-style: none;
+    text-align: left;
+    margin-top: 10px;
+    color: #fff;
+}
+.link-wrapper ul li i{
+    margin-right: 10px;
+    color: #fff;
+}
+.cross img{
+    width: 20px;
+    float: right;
+    cursor: pointer;
+}
+.heading-link{
+    margin-left: 30px;
+    margin-top: 0;
+}
+.heading-link h3{
+    font-size: 25px;
+    color: #fff;
+    float: left;
+}
+.img-sapn span img{
+    width: 20px;
+}
+.img-sapn{
+    font-size: 18px;
+    color: #fff;
+    width: 100%;
+}

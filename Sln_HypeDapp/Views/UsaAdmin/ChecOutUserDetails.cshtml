@@ -1,0 +1,91 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "UnApproveUserKyc";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<form asp-controller="UsaAdmin" asp-action="ChecOutUserDetails" method="post">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="box box-primary">
+                                <div class="panel-body">
+                                    <div class="panel-heading">
+                                        <div class="panel-title">
+                                            <h4>ChecOut User Details list </h4>
+                                        </div>
+                                    </div>
+                                    <div class="panel-body" style="overflow:auto;">
+                                        <table class="table table-bordered table-hover" id="dataTables-example" style="width:100%">
+                                            <thead>
+                                                <tr style="white-space: nowrap; ">
+                                                    <th>S.No.</th>                                                   
+                                                    @*<th scope="col">Action</th>*@
+                                                    @* <th scope="col">Status</th>*@
+                                                    <th scope="col">LoginId</th>
+                                                    <th scope="col">URL</th>
+                                                    <th scope="col">Created_Date</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    int a = 1;
+                                                }
+                                                @if (Model.list != null)
+                                                {
+                                                    foreach (var item in Model.list)
+                                                    {
+                                                        <tr class="input_noborder" style="white-space: nowrap;">
+                                                            <td align="left">
+                                                                <a href="#">@a</a>
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.EmailId
+                                                            </td>
+                                                            @*<td align="center">
+                                                                    <input onclick="return fnDeleteTask(@item.UserId)" type="button" class="btn btn-warning" value="Delete" />
+                                                                </td>
+                                                                <td align="center">
+                                                                    @item.UserStatus
+                                                                </td>*@
+                                                            <td align="center">
+                                                                @item.Url
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.CreatedDate
+                                                            </td>
+                                                        </tr>
+                                                        a = a + 1;
+                                                    }
+                                                }
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>

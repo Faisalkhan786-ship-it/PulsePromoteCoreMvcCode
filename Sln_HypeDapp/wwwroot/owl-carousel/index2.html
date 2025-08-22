@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        .grid_slider-item_header{
+            padding: 20px;
+            /* padding-bottom: 20px; */
+            width: 400px;
+            background-color: #ebf1f4;
+            /* box-shadow: rgba(0, 0, 0, 0.4) 0px 5px 10px; */
+            border-radius: 10px;
+            margin: 40px;
+            border: 1px solid #b6b6b6;
+        }
+        .all_items{
+            display: flex;
+        }
+        .all_items .left-items,
+        .all_items .right-items{
+            width: 50%;
+        }
+        .all_items .left-items{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .all_items .left-items .image-profile{
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+        }
+        .all_items .left-items .image-profile img{
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .name-profile .name_item{
+            font-size: 18px;
+            font-weight: 600;
+            font-family: "Roboto",sans-serif;
+            text-wrap: nowrap;
+        }
+        .name-profile .sub_name_item{
+            font-size: 12px;
+            font-family: "Roboto",sans-serif;
+        }
+        .all_items .right-items .profession_number,
+        .all_items .right-items .profession_name{
+            display: flex;
+            justify-content: end;
+        }
+        .all_items .right-items .profession_number p{
+            color: blueviolet;
+            font-family: "Roboto",sans-serif;
+            font-weight: 600;
+            font-size: 24px;
+        }
+        .all_items .right-items .profession_name p{
+            font-size: 14px;
+            font-family: "Roboto",sans-serif;
+            font-weight: 500;
+        }
+        .all_paragraph_item p{
+            margin-top: 20px;
+            font-family: "Roboto",sans-serif;
+            font-size: 14px;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid_slider-item_header">
+        <div class="all_items">
+            <div class="left-items">
+                <div class="image-profile">
+                    <img src="images/Jack-Albert100x100.jpg" alt="">
+                </div>
+                <div class="name-profile">
+                    <p class="name_item">
+                        Abhishek Tiwari
+                    </p>
+                    <p class="sub_name_item">
+                        Artist | Better Musician Everyday
+                    </p>
+                </div>
+            </div>
+            <div class="right-items">
+                <div class="profession_number">
+                    <p>62K</p>
+                </div>
+                <div class="profession_name">
+                    <p>Instagram Followers</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="all_paragraph_item">
+            <p>
+                I've tried several platforms, but Graphy stands out from the rest. The intuitive interface, robust features, & overall user experience make it my top choice for selling courses online.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

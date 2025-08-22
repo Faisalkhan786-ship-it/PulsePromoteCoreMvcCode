@@ -1,0 +1,124 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "Approved Task List Youtube Subscribe";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<div class="content-wrapper">
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                <div class="panel panel-bd lobidrag">
+                    <div class="col-xs-12 col-sm-12">
+                        <div class="panel panel-bd lobidrag">
+                            <div class="panel-heading">
+                                <div class="panel-title">
+                                    <h4>Approved Youtube Subscribe Task  List</h4>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="panel-body">
+                                    <div class="panel-body">
+                                        <div class="panel-body">
+
+                                            <div class="row">
+                                                @*<div class="col-lg-2">
+                                                    </div>*@
+                                                <button class="btn btn-success"
+                                                        style="">
+                                                    Approved  Youtube Subscribe Task Count : @TempData["Count"]
+                                                </button>
+                                                @* <a class="btn btn-green" href="@Url.Action("ExporttoexcelAproveTask","UsaAdmin")">Export TO Excell</a>*@
+                                                <br /><h4 style="color:orangered">@TempData["CategoryMessage"] </h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="box box-primary">
+
+                        <div class="panel-body">
+
+                            <div class="panel-body" style="overflow:auto;">
+                                <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                                    <thead>
+                                        <tr class="bg-pale-dark">
+                                            <th style="text-align:center">Sr.No.</th>
+                                            <th style="text-align:center">LoginId</th>
+                                            <th style="text-align:center">Name</th>
+                                            <th style="text-align:center">PackagName</th>
+                                            <th style="text-align:center">Taskurl</th>
+                                            <th style="text-align:center">Date</th>
+                                            <th style="text-align:center">TaskAmount </th>
+                                            <th style="text-align:center">Uploaded Image  </th>
+                                            <th style="text-align:center">Comment</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        @{ int a = 1;}
+                                        @if (Model.list != null)
+                                        {
+                                            foreach (var item in Model.list)
+                                            {
+                                                <tr>
+                                                    <td style="text-align:center">@a</td>
+
+                                                    <td style="text-align:center">@item.LoginID </td>
+                                                    <td style="text-align:center"> @item.Name  </td>
+
+                                                    <td style="text-align:center"> @item.PackagName  </td>
+
+                                                    <td style="text-align:center">@item.Taskurl </td>
+                                                    <td style="text-align:center"> @item.Date  </td>
+                                                    <td style="text-align:center">@item.TaskAmount </td>
+
+                                                    <td style="text-align:center">
+                                                        @if (item.Image == "")
+                                                        {
+                                                            <b style="color:orangered">It Is Youtube URL Task</b>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a href="/YoutubeFbInstaCaptimg/@item.Image" target="_blank">
+                                                                <img src="/YoutubeFbInstaCaptimg/@item.Image" alt="Comment Image" style=" height: 50px; width: 50px;">
+                                                            </a>
+                                                        }
+
+                                                    </td>
+                                                    <td style="text-align:center"> @item.Comment  </td>
+                                                </tr>
+                                                a++;
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+
+

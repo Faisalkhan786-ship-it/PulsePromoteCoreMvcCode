@@ -1,0 +1,70 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+<div class="box box-primary">
+    <div class="panel-body">
+        <div class="panel-heading">
+            <div class="panel-title">
+                <h4>Youtube like Task  List</h4>
+            </div>
+        </div>
+        <div class="panel-body" style="overflow:auto;">
+            <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                <thead>
+                    <tr class="bg-pale-dark">
+                        <th>Sr.No.</th>
+                        <th>Action</th>
+                        <th>Action</th>
+                        <th>Task Tpye</th>
+                        <th>Post Title</th>
+                        <th>Post URL</th>
+                        <th>Pts</th>
+                        <th>Post id</th>
+                        <th>Channel_Name</th>
+                        <th>Second</th>
+                        <th>Date</th>
+                        <th>Stop Counter</th>
+                        <th>Stop Daily Counter</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @{
+                        int a = 1;
+                    }
+                    @if (Model.list != null)
+                    {
+                        foreach (var item in Model.list)
+                        {
+                    <tr>
+                        <td>@a</td>
+                        <td style="text-align:center"><input type="checkbox" name="singleCheck" value="@item.id" id="@item.id" class="chkres" /></td>
+                        <td>
+                            <a class="btn btn-info btn-xs" onclick="fnEdit(@item.id )"><i class="fa fa-pencil"></i></a>
+                        </td>
+                        <td> @item.PackageName </td>
+                        <td>@item.PostTitle</td>
+                        <td style="text-align:center">
+                            <a href="@item.Posturl" target="_blank">@item.Posturl</a>
+                        </td>
+                        @* <td> @item.Posturl </td>*@
+                        <td> @item.Points </td>
+                        <td> @item.Postid </td>
+                        <td> @item.Remark </td>
+                        <td> @item.vseconds </td>
+                        <td> @item.Entrydate </td>
+                        <td> @item.totaltask </td>
+                        <td> @item.Todaytask </td>
+                        <td> @item.Status </td>
+                        <td>
+                            <button style="margin-left: 13px;" type="button" id="catid_@item.id" class="btn btn-danger btn-xs" onclick="fndelete(@item.id)"><i class="fa fa-trash-o"></i></button>
+                        </td>
+                    </tr>
+                            a++;
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

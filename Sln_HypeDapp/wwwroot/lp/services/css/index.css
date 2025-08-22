@@ -1,0 +1,734 @@
+*{
+    font-family: "Urbanist", serif;
+}
+html{
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+body{
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+.first-section {
+    background: linear-gradient(359deg, #000000, #051446);
+}
+
+span.headspan {
+    color: #f5a91a;
+}
+
+h1.headh1.text-center.text-white {
+    font-size: 30px;
+}
+
+p.headp.text-center.text-white {
+    font-size: 13px;
+}
+
+span.registerspan {
+    color: #ff4343;
+}
+
+.secondimg {
+    width: 216px;
+}
+
+.seconimgtag {
+    width: 100%;
+    position: relative;
+    bottom: -14px;
+    right: 120px;
+}
+
+.firstimg {
+    width: 228px;
+}
+
+img.firstimgtag {
+    width: 100%;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    position: relative;
+    left: 103px;
+    top: 36px;
+}
+
+.imgcontainer {
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    background-color: #030a23;
+    color: #fff;
+    border: 1px solid #5d5d5d;
+    border-radius: 14px;
+}
+
+.cardc {
+    display: flex;
+    gap: 10px;
+}
+
+p.date {
+    margin-bottom: 0;
+    font-size: 12px;
+}
+
+.coni12 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    background-color: #9b7501;
+    border-radius: 10px;
+}
+
+button.btn.btn-warning {
+    background-color: #e3b013;
+    border: 1px solid #e3b013;
+    width: 100%;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.card-body.scard-b {
+    padding: 10px;
+}
+
+h2.cardh2 {
+    font-size: 20px;
+    text-align: center;
+}
+
+p.cardp {
+    font-size: 12px;
+    text-align: center;
+}
+
+h2.text-center.seccardh2 {
+    font-size: 15px;
+    margin-top: 13px;
+}
+
+.hrsecond {
+    width: 19%;
+    margin: 0 auto;
+}
+
+p.text-white.seccardp {
+    border: 1px dotted;
+    border-radius: 10px;
+    padding: 7px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+span.seccard-span {
+    width: 31px;
+}
+
+p.text-center.seconsechedp {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 77px;
+}
+
+img.seccardimg.img-fluid {
+    margin-top: -61px;
+    border-radius: 10px;
+}
+
+@media(max-width:996px) {
+    .secsectioncol {
+        margin-top: 75px;
+    }
+    #cleint-testi.owl-theme .owl-dot{
+        display: none !important;
+    }
+    .mt-sm-3{
+        margin-top: 20px !important;
+    }
+    .footer-para{
+        text-align: center !important;
+    }
+    .seconimgtag {        
+        right: 95px !important;
+    }
+    .fixed-menu-call{
+        display: flex !important;
+    }
+    p.text-center.seconsechedp {
+        font-size: 25px;
+        font-weight: 900;
+        margin-bottom: 18px;
+    }
+
+    .mentor-img {
+        width: 330px !important;
+    }
+
+    .row.mt-4.mobile-row {
+        text-align: center;
+    }
+
+    .mobiledatecard {
+        margin-top: 43px !important;
+    }
+
+    .card.awardcard {
+        margin-bottom: 10px;
+    }
+    p.hoursbutton {
+        width: 66% !important;
+    }
+    img.firstimgtag{
+        left: 76px !important;
+    }
+}
+
+/* Remove default checkbox style */
+input[type="checkbox"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Style for checked checkbox */
+input[type="checkbox"]:checked {
+    background-color: #051446;
+    border: 2px solid #051446;
+}
+
+.form-check .form-check-input {
+    float: left;
+    margin-left: -2.5em;
+}
+
+/* Custom black check mark */
+
+
+i.fa-solid.fa-play {
+    width: 38px;
+    height: 38px;
+    background-color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #000;
+    margin-top: -37px;
+    position: relative;
+    top: -64px;
+    left: 94px;
+}
+
+.mentor-img {
+    width: 389px;
+    height: 377px !important;
+    border-right: 10px solid green;
+    border-bottom: 10px solid green;
+    border-radius: 33px;
+}
+
+img.img-fluid.mentor-imgreal {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px 10px 23px 10px;
+}
+
+h5.h5pur {
+    color: #16a216;
+    text-align: center;
+}
+
+hr.greenhr.mt-3.text-white {
+    border-top: 5px solid #0c800c;
+    opacity: 1.25;
+    width: 23%;
+    margin: 0 auto;
+}
+
+.cardowl {
+    background-color: #fff;
+    color: #000;
+    border: none;
+    border-radius: 14px;
+}
+
+.owl-dots button span {
+    color: #686565 !important;
+    width: 10px !important;
+    display: block;
+    height: 10px;
+    background: #ffffff;
+    border: 1px solid #000;
+    border-radius: 50%;
+}
+
+.cardowlcontainer {
+    display: flex;
+    justify-content: space-between;
+}
+
+h5.cardh5money {
+    font-size: 13px;
+    font-family: system-ui;
+}
+
+p.cardh5p {
+    font-size: 14px;
+    font-family: -webkit-body;
+    color: #303030;
+}
+
+b.cardbdate {
+    color: #323232;
+    margin-right: 6px;
+    font-size: 13px;
+}
+
+p.cardpdate {
+    font-size: 12px;
+}
+
+span.usefulspan {
+    margin-right: 14px;
+}
+
+.owl-dots {
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+i.fa-regular.fa-thumbs-up {
+    color: #6c6c6c;
+}
+
+i.fa-solid.fa-share-nodes {
+    color: #6c6c6c;
+}
+
+i.fa-solid.fa-star {
+    color: #bfa400;
+}
+
+i.fa-solid.fa-location-dot {
+    color: #6c6c6c;
+}
+
+li.faqlil {
+    color: #000;
+    list-style: none;
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-bottom: 22px;
+    border-radius: 13px;
+    cursor: pointer;
+}
+
+.submenu {
+    display: none;
+}
+
+p.toggle {
+    margin-bottom: 0;
+}
+
+p.submenu {
+    margin-bottom: 0;
+    padding-top: 13px;
+}
+
+/* =================Faq Css========================== */
+.accordion button:hover,
+.accordion button:focus {
+    cursor: pointer;
+    color: #040404;
+}
+
+.accordion button .accordion-title {
+    padding: 0em 1.5em 0em 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.accordion button .icon {
+    display: inline-block;
+    position: absolute;
+    top: 25px;
+    right: 15px;
+    width: 22px;
+    height: 22px;
+    border: 1px solid;
+    border-radius: 22px;
+    background-color: #e3b013;
+    color: #fff;
+}
+
+.accordion button .icon::before {
+    display: block;
+    position: absolute;
+    content: '';
+    top: 9px;
+    left: 5px;
+    width: 10px;
+    height: 2px;
+    background: currentColor;
+}
+
+.accordion-item {
+    border: 1px solid #010932 !important;
+}
+
+.accordion button .icon::after {
+    display: block;
+    position: absolute;
+    content: '';
+    top: 5px;
+    left: 9px;
+    width: 2px;
+    height: 10px;
+    background: currentColor;
+}
+
+.accordion button[aria-expanded='true'] {
+    color: #1b1b24;
+    padding: 20px;
+    font-weight: 600;
+    background: linear-gradient(160.25deg, #8bcbfe, rgb(126 143 255) 63.9%);
+}
+
+.accordion button[aria-expanded='true'] .icon::after {
+    width: 0;
+}
+
+.accordion button[aria-expanded='true']+.accordion-content {
+    opacity: 1;
+    max-height: 9em;
+    transition: all 200ms linear;
+    will-change: opacity, max-height;
+    padding: 15px;
+}
+
+.accordion .accordion-content {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 200ms linear, max-height 200ms linear;
+    will-change: opacity, max-height;
+}
+
+.accordion .accordion-content p {
+    font-size: 1rem;
+    font-weight: 400;
+    margin: 0em 0;
+    display: flex;
+    gap: 10px;
+    margin-left: 5px;
+}
+
+span.que-span {
+    padding: 10px 12px;
+    background: #fff;
+    border-radius: 5px;
+    color: #0a0a0a;
+    font-size: 20px;
+    font-weight: bold;
+    border: 1px solid #ac75e42e;
+}
+
+span.que-span.ans-span {
+    height: 35px;
+    width: 35px;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    border: 1px solid #ac75e42e;
+}
+
+.accordion button[aria-expanded='true'] {
+    color: #000000;
+    padding: 10px 20px;
+    font-weight: 600;
+    background: linear-gradient(49.12deg, #ffc74b 0%, #e39600 22%);
+}
+
+.accordion button {
+    position: relative;
+    display: block;
+    text-align: left;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    color: #414346;
+    font-size: 1.15rem;
+    font-weight: 400;
+    border: none;
+    background: none;
+    outline: none;
+}
+p.hoursbutton {
+    color: #fff;
+    border: 1px dotted gray;
+    border-radius: 21px;
+    padding: 8px;
+    width: 23%;
+    text-align: center;
+    margin: 15px auto;
+    background-color: #041038;
+}
+section.container-fluid.pt-5.pb-5.second-section.different-bg-color {
+    background-color: #fff1c8;
+}
+.coni12.user {
+    border-radius: 50%;
+}
+img.img-fluid.user-img {
+    width: 100%;
+    border-radius: 50%;
+}
+.copyright{
+    background-image:linear-gradient(180deg, #000b3e 0%, #020202 59%);
+    color: #fff;
+}
+.copyright a{
+    color: #fff;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.5s;
+}
+.copyright a:hover{
+    text-decoration: underline;
+}
+.footer-list{
+    list-style: none;
+}
+.footer-list li a{
+    color: #fff;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.5s;
+}
+.footer-list li a:hover{
+    text-decoration: underline;
+}
+.marquee-span {
+    position: relative;
+}
+
+.marquee-span svg {
+    position: absolute;
+    left: -8px;
+    top: -4px;
+    width: 130%;
+    overflow: visible;
+    height: 130%;
+}
+
+/* Ensure paths have correct initial stroke settings */
+.path-animate {
+    stroke-dasharray: 1000;
+    /* Set a high enough value to cover the entire path length */
+    stroke-dashoffset: 1000;
+    /* Initially hide the path */
+    animation: draw-path 3s linear infinite;
+    /* Animation applied */
+}
+
+/* Define the animation */
+@keyframes draw-path {
+    0% {
+        stroke-dashoffset: 1000;
+        /* Start with the path hidden */
+    }
+
+    50% {
+        stroke-dashoffset: 0;
+        /* Path is fully drawn halfway */
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        /* Path returns to hidden position */
+    }
+}
+
+/* Apply sequential animations by adding delays */
+.path-circle {
+    animation-delay: 0s;
+    /* This starts immediately */
+}
+/* Ensure paths have correct initial stroke settings */
+.path-animate1 {
+    stroke-dasharray: 1000;
+    /* Set a high enough value to cover the entire path length */
+    stroke-dashoffset: 1000;
+    /* Initially hide the path */
+    animation: draw-path 3s linear infinite;
+}
+
+/* Define the animation */
+@keyframes draw-path {
+    0% {
+        stroke-dashoffset: 1000;
+        /* Start with the path hidden */
+    }
+
+    50% {
+        stroke-dashoffset: 0;
+        /* Path is fully drawn halfway */
+    }
+
+    100% {
+        stroke-dashoffset: 1000;
+        /* Path returns to hidden position */
+    }
+}
+
+.listing-new li {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 15px 0px;
+    list-style: none;
+    position: relative;
+    color: #ffffff;
+}
+.listing-new li::before {
+    position: absolute;
+    left: -35px;
+    width: 20px;
+    height: 20px;
+    top: 5px;
+    content: "";
+    border-radius: 50%;
+    background-image: url(../images/check-tick.png);
+    filter: invert(1);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+.form-wrapper{
+    padding: 15px 20px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 5px 8px;
+}
+.form-heading{
+    font-size:32px ;
+    font-weight: 500;
+    color: #000b3e;
+    text-transform: capitalize;
+}
+.form-wrapper p{
+    font-size: 18px;
+    color: #000b3e;
+    margin-top: 10px;
+}
+.form-wrapper input.form-control,
+.form-wrapper textarea.form-control{
+    padding: 8px 15px;
+    width: 100%;
+    border-radius: 0px;
+
+}
+.form-wrapper .form-control:focus,
+.form-wrapper .form-control:active{
+    box-shadow: none;
+    border: 1px solid #051446;
+}
+.form-check {
+    padding-left: 2.5em;
+}
+.submit-btn button{
+    background-color: #051446;
+    color: #fff;
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 18px;
+    border: none;
+    outline: none;
+}
+.fixed-menu-call{
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(282deg,#1d4deb, #051446);
+    z-index: 123;
+    justify-content: space-between;
+    align-items: center;
+    display: none;
+    padding: 0 0;
+    box-shadow: 0 0 8px 0 rgb(0 0 0 / 47%);
+    z-index: 9999 !important;
+}
+.fixed-menu-call a{
+    color: #fff;
+    padding: 6px 10px;
+    text-transform: uppercase;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    text-decoration: none;
+}
+.fixed-menu-call a span{
+    background: #000;
+        border-radius: 30px;
+        padding: 2px 15px 3px;
+        display: inline-block;
+        margin-left: 4px;
+        display: flex;
+        gap: 5px;
+        align-items: center;
+}
+.fixed-menu-call a span svg{
+    width: 15px;
+    fill: #fff;
+}
+.fixed-whatsapp{
+    background-color: #0c800c;
+    position: fixed;
+    right: 10px;    
+    bottom: 75px;
+    border-radius: 50%;
+    z-index: 999 !important;
+}
+.fixed-whatsapp a{
+    width: 100%;
+    width: 55px;
+    height: 55px;
+    align-items: center;
+    justify-content: center;
+    display:flex ;
+    border-radius: 50%;
+}
+.fixed-whatsapp a svg{
+    width: 25px;
+    fill: #fff;
+}
+.mt-lg-0{
+    margin-top: 0px;
+}
+#cleint-testi .owl-stage-outer .owl-item .item img{
+    width: 100px;
+    object-fit: contain;
+}
+#cleint-testi.owl-theme .owl-dots .owl-dot.active span, .owl-theme .owl-dots .owl-dot:hover span {
+    background: #000000;
+}

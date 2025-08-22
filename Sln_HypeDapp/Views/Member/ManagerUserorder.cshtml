@@ -1,0 +1,933 @@
+﻿@model BussinessLogicLayer.UserModels.TaskModel
+@{
+    ViewData["Title"] = "ManagerUserorder";
+}
+<!DOCTYPE html>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage User Order</title>
+<link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<script src="js/jquery.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Outfit:wght@100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+    body {
+        background: linear-gradient(90deg, #fff,#84a0e9);
+    }
+
+    .manage-order-design {
+        display: flex;
+        gap: 20px;
+        flex-direction: column;
+    }
+
+    .manage-order-design_left {
+        width: 100%;
+        background-color: #fff;
+        box-shadow: rgba(0, 0, 0,0.4) 0px 5px 10px;
+        border-radius: 0px 0px 10px 10px;
+        padding: 15px 15px 15px 15px;
+    }
+
+    .manage-order-design_right {
+        width: 100%;
+        background-color: #fff;
+        box-shadow: rgba(0, 0, 0,0.4) 0px 5px 10px;
+        border-radius: 10px;
+        padding: 10px;
+        padding-bottom: 40px;
+    }
+
+    .common_class label {
+        display: block;
+        margin-top: 10px;
+        font-family: "Roboto", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .common_class select,
+    .common_class input {
+        width: 100%;
+        margin-top: 10px;
+        padding: 7px;
+        border: 1px solid #ccc;
+        outline: none;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .common_class select {
+        font-weight: 600;
+    }
+
+    ._submit-button input {
+        padding: 5px 40px;
+        background: #4b86de;
+        border: none;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 18px;
+        text-transform: uppercase;
+        font-weight: 500;
+    }
+
+    ._submit-button {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        justify-content: end;
+    }
+
+    .edit_button,
+    .delete_button {
+        border: none;
+        padding: 10px 25px;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: "Roboto", sans-serif;
+        color: #fff;
+    }
+
+    .edit_button {
+        background: #1da71d;
+    }
+
+    .delete_button {
+        background: #ff004f;
+    }
+
+    .proceed_button- {
+        width: 100%;
+    }
+
+    .grand_button input {
+        padding: 7px;
+        font-size: 14px;
+        font-weight: 500;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .grand_button label {
+        font-size: 18px;
+        font-weight: 600;
+        font-family: "Roboto", sans-serif;
+    }
+
+    .proceed_button- .my_buttons {
+        float: right;
+    }
+
+    .next_button {
+        margin-top: 10px;
+    }
+
+        .next_button button {
+            float: right;
+            border: none;
+            padding: 8px 20px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 6px;
+            background: #1f5dd4;
+            color: #fff;
+        }
+
+    ._name_parent {
+        display: flex;
+        gap: 2%;
+    }
+
+    .fname_ {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .fname_notice {
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+    }
+
+    ._type-select {
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+    }
+
+    ._category-select {
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+    }
+
+    .tble_design {
+        width: 100%;
+    }
+
+    .table_button {
+        border: 1px solid #ea2033;
+        outline: none;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 700;
+        background: #ea2033;
+        color: #fff;
+        padding: 4px 8px;
+    }
+
+    .all_total {
+        display: flex;
+        gap: 1%;
+    }
+
+    .price_div,
+    .quantity_div,
+    .total_div {
+        width: 33%;
+    }
+
+        .price_div label,
+        .quantity_div label,
+        .total_div label {
+            display: block;
+            margin-top: 10px;
+            font-family: "Roboto", sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .price_div input,
+        .quantity_div input,
+        .total_div input {
+            width: 100%;
+            margin-top: 10px;
+            padding: 7px;
+            border: 1px solid #ccc;
+            outline: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+    ._five_div_all {
+        display: flex;
+        gap: 10px;
+    }
+
+        ._five_div_all ._first_cat {
+            width: 18%;
+        }
+
+            ._five_div_all ._first_cat label,
+            ._five_div_all ._second_cat label,
+            ._five_div_all ._third_cat label,
+            ._five_div_all ._fourth_cat label,
+            ._five_div_all ._fifth_cat label {
+                display: block;
+                margin-top: 10px;
+                font-family: "Roboto", sans-serif;
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+            ._five_div_all ._first_cat select,
+            ._five_div_all ._second_cat select,
+            ._five_div_all ._third_cat input,
+            ._five_div_all ._fourth_cat input,
+            ._five_div_all ._fifth_cat input {
+                width: 100%;
+                margin-top: 10px;
+                padding: 7px;
+                border: 1px solid #ccc;
+                outline: none;
+                border-radius: 4px;
+                font-size: 14px;
+            }
+
+        ._five_div_all ._second_cat {
+            width: 25%;
+        }
+
+        ._five_div_all ._third_cat {
+            width: 18%;
+        }
+
+        ._five_div_all ._fourth_cat {
+            width: 18%;
+        }
+
+        ._five_div_all ._fifth_cat {
+            width: 18%;
+        }
+
+    .middle_heading_trip {
+        width: 100%;
+        background: #0a58ca;
+        border-radius: 10px 10px 0px 0px;
+        padding: 10px 0px;
+    }
+
+    .url_wrap {
+        text-wrap: wrap !important;
+        word-wrap: break-word;
+    }
+
+    .proceedbutton {
+        width: 100%;
+    }
+
+    .button_proceed_q {
+        display: flex;
+        justify-content: end;
+        gap: 15px;
+        float: right;
+    }
+
+    .quantity_all {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+        .quantity_all input {
+            border: 1px solid #ccc;
+            padding: 6px;
+            border-radius: 5px;
+            font-size: 18px;
+            color: green;
+            outline: none;
+            font-weight: 500;
+        }
+
+        .quantity_all span {
+            font-weight: 600;
+            font-size: 22px;
+        }
+
+    .proceed_all {
+        display: inline-flex;
+        align-items: end;
+    }
+
+        .proceed_all button {
+            border: none;
+            background: #09a409;
+            color: #fff;
+            padding: 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+    @@media only screen and (min-width:1200px) {
+        .my-container.container {
+            max-width: 100% !important;
+        }
+    }
+
+    @@media only screen and (max-width:996px) {
+        .all_total {
+            display: flex;
+            gap: 1%;
+            flex-wrap: wrap;
+        }
+
+        .price_div,
+        .quantity_div,
+        .total_div {
+            width: 100%;
+        }
+
+        .tble_design {
+            overflow-x: auto;
+        }
+
+        ._five_div_all {
+            flex-wrap: wrap;
+        }
+
+            ._five_div_all ._first_cat {
+                width: 100% !important;
+            }
+
+                ._five_div_all ._first_cat label,
+                ._five_div_all ._second_cat label,
+                ._five_div_all ._third_cat label,
+                ._five_div_all ._fourth_cat label,
+                ._five_div_all ._fifth_cat label {
+                    display: block;
+                    margin-top: 10px;
+                    font-family: "Roboto", sans-serif;
+                    font-size: 14px;
+                    font-weight: 600;
+                }
+
+                ._five_div_all ._first_cat select,
+                ._five_div_all ._second_cat select,
+                ._five_div_all ._third_cat input,
+                ._five_div_all ._fourth_cat input,
+                ._five_div_all ._fifth_cat input {
+                    width: 100%;
+                    margin-top: 10px;
+                    padding: 7px;
+                    border: 1px solid #ccc;
+                    outline: none;
+                    border-radius: 4px;
+                    font-size: 14px;
+                }
+
+            ._five_div_all ._second_cat {
+                width: 100% !important;
+            }
+
+            ._five_div_all ._third_cat {
+                width: 100% !important;
+            }
+
+            ._five_div_all ._fourth_cat {
+                width: 100% !important;
+            }
+
+            ._five_div_all ._fifth_cat {
+                width: 100% !important;
+            }
+
+        .button_proceed_q {
+            display: flex;
+            justify-content: start;
+            flex-direction: column;
+            gap: 15px;
+            float: left;
+        }
+
+        .my_design_container {
+            flex-direction: column !important;
+            align-items: start !important;
+            gap: 15px;
+        }
+
+        .information_header {
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<style>
+    .whatsapp-logo {
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        margin-top: 8px;
+        margin-left: 16px;
+    }
+
+    .first_nevigation__ {
+        display: flex;
+        justify-content: right;
+        align-items: center;
+        position: relative;
+        z-index: 56;
+    }
+
+        .first_nevigation__ ul {
+            display: inline-flex;
+            gap: 15px;
+            line-height: 2.2;
+            margin: 0;
+        }
+
+            .first_nevigation__ ul li {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+                .first_nevigation__ ul li i {
+                    font-size: 20px;
+                    color: #fff;
+                }
+
+                .first_nevigation__ ul li a {
+                    text-decoration: none;
+                    font-size: 14px;
+                    color: #e5e9f2;
+                    position: relative;
+                    font-weight: 500;
+                    font-family: 'Montserrat';
+                }
+
+        .first_nevigation__::before {
+            position: absolute;
+            content: '';
+            right: -10%;
+            top: 0;
+            /*width: 53%;*/
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(129deg, rgba(255, 255, 255, 1) 13%, #2196F3 13%, #2196F3 100%);
+            background-image: linear-gradient(129deg, rgb(255, 255, 255) 13%, rgb(66 123 222) 13%, rgb(58, 142, 245) 100%);
+            background-position-x: initial;
+            background-position-y: initial;
+            background-size: initial;
+            background-repeat: initial;
+            background-attachment: initial;
+            background-origin: initial;
+            background-clip: initial;
+            background-color: initial;
+            z-index: -1;
+        }
+
+    .information_header {
+        float: right;
+        display: flex;
+        gap: 15px;
+    }
+
+    .header-logo-pulse {
+        float: left;
+        display: flex;
+        gap: 15px;
+    }
+
+    .whatsapp-head,
+    .email-head {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        font-size: 18px;
+        text-decoration: none;
+        color: #000;
+        font-weight: 500;
+        position: relative;
+    }
+
+    .more-before {
+        transition: all 0.5s;
+    }
+
+        .more-before::before {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            content: '';
+            width: 0%;
+            background: #000;
+            height: 2px;
+            transition: all 0.5s;
+        }
+
+        .more-before:hover::before {
+            width: 100%;
+        }
+</style>
+
+
+
+<div class="container-fluid" style="background-color: #fff; border-bottom: 1px solid #396df2;">
+    <div class="container my_design_container" style="display:flex; flex-direction:row; justify-content:space-between; align-items:center;">
+        <div class="header-logo-pulse" style="display: flex; flex-direction: row; ">
+            <h1 style="color: #3888cd">Manage Orders</h1>
+            @*<div class="alert alert-primary" role="alert">
+                    @TempData["Message"];
+                </div>*@
+            <h3 style="color:black"></h3>
+
+            <a href="https://wa.me/7037959312?text=hello,PulsePromoteServices" target="_blank">
+                <img src="~/images/whatsapp-logo.png.webp" alt="WhatsApp" class="whatsapp-logo" />
+            </a>
+        </div>
+        <div class="information_header">
+            <a class="whatsapp-head more-before" href="https://wa.me/+919625392952"><i style="font-size: 24px; color: #0ee700;" class="fa-brands fa-whatsapp"></i> <span>+91-9625392952</span></a>
+            <a class="email-head more-before" href="mailto:contact@pulsepromote.world"><i style="font-size: 24px; color: #005aff;" class="fa-solid fa-envelope"></i> <span>contact@pulsepromote.world</span></a>
+        </div>
+    </div>
+</div>
+
+
+<div class="container-fluid mt-3">
+    <div class="container my-container">
+        <div class="h3 mb-3 mt-3">@TempData["Message"]</div>
+        <div class="mt-3 text-center ps-4 middle_heading_trip">
+            <span class="h3" style="color: #fff;padding: 10px;font-family:'Roboto', sans-serif;font-size: 22px;">Billing Address</span>
+        </div>
+        <div class="manage-order-design">
+            <div class="manage-order-design_left pe-2 ps-2">
+                <form asp-controller="Member" asp-action="ManagerUserorder" method="post">
+                    <div class="my_quantity">
+                        <div class="all_total">
+                            <div class="quantity_div">
+                                <label>
+                                    Name*
+                                </label>
+                                <input type="text" asp-for="Name" name="Name" value="@Model.Name" required="required" />
+                            </div>
+                            <div class="price_div">
+                                <label>
+                                    Email*
+                                </label>
+                                <input type="text" asp-for="Emailid" name="Emailid" value="@Model.Emailid" required="required" />
+                            </div>
+                            <div class="total_div">
+                                <label>
+                                    Mobile No*
+                                </label>
+                                <input type="text" asp-for="MobileNo" name="MobileNo" value="@Model.MobileNo" required="required" maxlength="10" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="my_quantity">
+                        <div class="all_total">
+                            <div class="quantity_div">
+                                <label>
+                                    Address*
+                                </label>
+                                <input type="text" asp-for="Address" name="Address" value="@Model.Address" required="required" />
+                            </div>
+                            <div class="price_div">
+                                <label>
+                                    URL-1*
+                                </label>
+                                <input type="text" asp-for="URL1" name="URL1" value="@Model.URL1" required="required" />
+                            </div>
+                            <div class="total_div">
+                                <label>
+                                    URL-2
+                                </label>
+                                <input type="text" asp-for="URL2" name="URL2" value="@Model.URL2" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="_five_div_all">
+                        <div class="_first_cat">
+                            <label>
+                                Category*
+                            </label>
+                            <div>
+                                <select id="categories" name="CategoryName" required="required">
+                                    <option value="@Model.Services" required="required">Select Category</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="_second_cat">
+                            <label>
+                                SubCategory*
+                            </label>
+                            <div>
+                                <select id="packages" name="PID" required="required">
+                                    <option value="@Model.servicetype" required="required">Select Sub Category</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="_third_cat">
+
+                            <label for="packagePrice">
+                                Price
+                            </label>
+                            <div id="packageDetails">
+                                <input value="@Model.Price" asp-for="Price" name="Price" required="required" id="packagePrice" readonly>
+                            </div>
+                        </div>
+                        <div class="_fourth_cat">
+                            <label>
+                                Quantity
+                            </label>
+                            <div>
+                                <input type="text" asp-for="Quantity" id="Quantity" name="Quantity" required="required" oninput="calculateTotalAmount()" />
+                            </div>
+                        </div>
+                        <div class="_fifth_cat">
+                            <label>Total Amount*</label>
+                            <input type="text" asp-for="TotalAmount" id="TotalAmount" name="TotalAmount" required="required" readonly />
+                        </div>
+
+                    </div>
+                    <div class="_submit-button mt-4">
+                        <input type="submit" value="Add" id="liveAlertBtn" />
+                        <a class="btn btn-warning" style="margin-right: 10px; color: #fff; font-size: 18px; font-weight: 600; padding: 5px 10px;" href="@Url.Action("ManagerUserorder","member")">Refresh</a>
+                    </div>
+                </form>
+
+            </div>
+
+            <form id="emailForm" method="post" action="/Member/ManagerUserorder">
+                <div class="manage-order-design_right">
+                    <div class="quantity_div">
+                        <label>
+                            Enter Email (Check previous Details)
+                        </label>
+                        <input type="text" asp-for="ChekEmailDetails" id="ChekEmailDetails" name="ChekEmailDetails" placeholder="Enter your Email" required="required" style="width: 70%;" />
+                        <button class="btn btn-success" style="margin-left:14px;">search</button>
+                    </div>
+                </div>
+
+            </form>
+            <div class="manage-order-design_right">
+                <div class="tble_design">
+                    <table class="table table-striped table-hover" id="dataTables-example2">
+                        <thead>
+                            <tr>
+                                <th scope="col">SR</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Mobile No</th>
+                                <th scope="col">Service</th>
+                                <th scope="col">Service_Type</th>
+                                <th scope="col">URL</th>
+                                <th scope="col">Quantity</th>
+                                <th scope="col">TotalAmount</th>
+                                <th scope="col">Date</th>
+                                @*<th scope="col">Payment</th>*@
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{ int a = 1;}
+                            @if (Model.tasklist != null)
+                            {
+                                foreach (var item in Model.tasklist)
+                                {
+                                    <tr>
+                                        <td>
+                                            <label>@a</label>
+                                        </td>
+                                        <td>@item.Name</td>
+                                        <td>@item.Emailid</td>
+                                        <td>@item.MobileNo</td>
+                                        <td>@item.Service</td>
+                                        <td>@item.ServiceType</td>
+                                        <td>@item.URL1</td>
+                                        <td>@item.Quantity</td>
+                                        <td style="color:green">@item.TotalAmount</td>
+                                        <td>@item.CreateDate</td>
+                                       @* <td>@item.Payment</td>*@
+                                        @if (item.Stats == "1")
+                                        {
+                                            <td>
+                                                <a class="btn btn-success" onclick="fnInvoice(@item.Id)">Download Invoice</a>
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td>
+                                                <a class="btn btn-danger" onclick="fnDelete(@item.Id)">Remove</a>
+                                            </td>
+                                        }
+                                    </tr>
+                                    a = a + 1;
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                @*<div class="proceed_all">
+                    <a asp-action="mpayment" class="btn btn-success" asp-controller="Member">Proceed To Payment</a>
+
+                    <button asp-action="mpayment" asp-controller="Member">Proceed To Payment</button>
+                </div>*@
+                @if (ViewBag.TotalAmount != null)
+                    {
+                        <div class="mt-2 proceedbutton">
+                            <div class="button_proceed_q">
+                                <div class="quantity_all">
+                                    <span>Total Quantity</span>
+                                    <input type="text" disabled value="@ViewBag.TotalAmount" />
+                                </div>
+                                <div class="proceed_all">
+                                    <button id="rzp-button1">Proceed To Payment</button>
+                                </div>
+                                <form action="/Member/PaymentSuccess" method="post" name="razorpayForm">
+                                    <input id="razorpay_payment_id" type="hidden" name="razorpay_payment_id" />
+                                    <input id="razorpay_order_id" type="hidden" name="razorpay_order_id" />
+                                    <input id="razorpay_signature" type="hidden" name="razorpay_signature" />
+                                </form>
+                            </div>
+                        </div>
+                    }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<script>
+    function calculateTotalAmount() {
+        var quantity = document.getElementById('Quantity').value;
+        var price = document.getElementById('packagePrice').value;
+        var totalAmount = quantity * price;
+        document.getElementById('TotalAmount').value = totalAmount;
+    }
+
+</script>
+
+<script>
+    function fnchangelevelSub(selectedValue) {
+        $.ajax({
+            type: "GET",
+            url: "/Member/TaskMasterDetailsSub",
+            data: { selectedValue: selectedValue },
+            success: function (result) {
+                $("#divView").html(result);
+                console.log(result);
+            },
+            error: function (error) {
+                // Handle errors if any
+                console.log(error);
+            }
+        });
+    }
+</script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        // Load categories
+        $.getJSON('/Member/GetCategories', function (data) {
+            $.each(data, function (index, item) {
+                $('#categories').append($('<option>', {
+                    value: item.CatID,
+                    text: item.CategoryName
+                }));
+            });
+        });
+
+        // Load packages based on selected category
+        $('#categories').change(function () {
+            var catID = $(this).val();
+            $('#packages').empty().append('<option value="">Select Package</option>').prop('disabled', true);
+            if (catID) {
+                $.getJSON('/Member/GetPackages', { catid: catID }, function (data) {
+                    $.each(data, function (index, item) {
+                        $('#packages').append($('<option>', {
+                            value: item.PID,
+                            text: item.Name
+                        }));
+                    });
+                    $('#packages').prop('disabled', false);
+                });
+            }
+        });
+
+        // Show package details on package selection
+        $('#packages').change(function () {
+            var packageID = $(this).val();
+            if (packageID) {
+                $.getJSON('/Member/GetPackageById', { id: packageID }, function (data) {
+                    if (data) {
+                        $('#packageDetails').show();
+                        $('#packageName').val(data.Name);
+                        $('#packagePrice').val(data.Price);
+                    } else {
+                        $('#packageDetails').hide();
+                    }
+                });
+            } else {
+                $('#packageDetails').hide();
+            }
+        });
+    });
+</script>
+<script>
+    function fnEdit(Id) {
+        window.location.href = "/Member/ManageOrder?Id=" + Id + "";
+    }
+</script>
+
+
+
+<script>
+    function fnInvoice(Id) {
+        window.location.href = "/Member/DownloadPdfonybyone?Id=" + Id + "";
+    }
+</script>
+<script>
+    function fnDelete(SId) {
+        var r = confirm("Are you sure for delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/Member/DeleteTaskById?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task deleted successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'ManagerUserorder'
+            },
+            error: function () {
+                alert('Some Error To Delete Task.');
+            }
+
+
+        });
+    }
+</script>
+
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+        document.getElementById('rzp-button1').onclick = function (e) {
+            e.preventDefault();
+
+            // Fetch the order details from the server
+            fetch('/member/CreateOrder')
+                .then(response => response.json())
+                .then(data => {
+                    var options = {
+                        "key": "rzp_live_3s4U4fzkubS0DY",
+                        "amount": data.Amount,
+                        "currency": "INR",
+                        "name": "pulse Promote",
+                        "description": "Buy Package",
+                        "order_id": data.OrderId,
+                        "handler": function (response) {
+                            document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+                            document.getElementById('razorpay_order_id').value = response.razorpay_order_id;
+                            document.getElementById('razorpay_signature').value = response.razorpay_signature;
+                            document.razorpayForm.submit();
+                        },
+                        "prefill": {
+                            "name": "@Html.DisplayFor(model => model.Name)",
+                            "email": "@Html.DisplayFor(model => model.EmaiId)",
+                            "contact": "@Html.DisplayFor(model => model.Mobile)"
+                        },
+                        "notes": {
+                            "address": "Customer Address"
+                        },
+                        "theme": {
+                            "color": "#3399cc"
+                        }
+                    };
+                    var rzp1 = new Razorpay(options);
+                    rzp1.open();
+                })
+                .catch(error => {
+                    console.error('Error fetching order:', error);
+                });
+        };
+</script>

@@ -1,0 +1,168 @@
+﻿@model Sln_HypeDapp.Models.UserPermissionModel
+@{
+    ViewData["Title"] = "UserPermission";
+    Layout = "~/Views/Shared/_adminlayout.cshtml";
+}
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+    <link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+    <script src="~/datatables/js/jquery.js"></script>
+    <script src="~/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+    <script src="~/datatables/js/dataTables.responsive.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<style>
+    input.largerCheckbox {
+        width: 20px;
+        height: 20px;
+        background-color: blue;
+    }
+</style>
+<div class="content-wrapper">
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                <div class="panel panel-bd lobidrag">
+                    <div class="panel-heading">
+                        <div class="panel-title">
+                            <h4>Manage Admin User</h4>
+                        </div>
+                    </div>
+                    @using (Html.BeginForm("UserPermission", "AdminUser", FormMethod.Post))
+                    {
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <div class="panel-title">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>User Name:</label>
+                                                @Html.DropDownListFor(m => m.UserID, (IEnumerable<SelectListItem>)ViewBag.User, "Select User", new { @class = "form-control", style = "width:100%;", required = "Required", @onchange = "btnSearch()" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row" style="padding-top: 28px;">
+                                                <label> </label>
+                                                <input type="button" value="Save" name="btntype" Style="background-color: #0047d8;" class="btn btn-success" onclick="BtnSubmit()" />
+                                                <input id="btncancel" onclick="fnRefereshPage()" class="btn btn-warning" type="button" name="btncancel" value="REFRESH">
+                                                <p class="temp" style="font-size:15px; color:red"> @TempData["Message"] </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <input style="margin-top: 28px;" id="btRedirect" onclick="fnRedirectpage()" class="btn btn-default" type="button" name="btRedirect" value="Manage User">
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                    <div class="panel-body">
+                        <div class="panel-body">
+                            <table class="table table-bordered table-hover" id="example" style="width:100%">
+                                <thead>
+                                    <tr class="bg-pale-dark">
+                                        <th style="text-align:center">Sr.No.</th>
+                                        <th style="text-align:center"><input type="checkbox" id="selectall" class="selectall" /></th>
+                                        <th style="text-align:center">Form Type</th>
+                                        <th style="text-align:center">Form Name</th>
+                                        <th style="text-align:center">Permission</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    @{
+                                        int a = 1;
+                                    }
+                                    @if (Model.list.Count != 0)
+                                    {
+                                        @foreach (var item in Model.list)
+                                        {
+                                            <tr>
+                                                <td>@a</td>
+                                                <td><input type="checkbox" checked="@item.IsActive" id="@item.ModuleId" value="@item.ModuleId" class="selectedId" name="selectedId" /></td>
+                                                <td>@item.FormType</td>
+                                                <td>@item.FormName</td>
+                                                <td>@item.UserPermission</td>
+                                            </tr>
+                                            a++;
+                                        }}
+                                </tbody>
+                            </table>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+<script>
+    function btnSearch() {
+        var UserID = $("#UserID option:selected").val();
+        window.location.href = "/AdminUser/UserPermission?UserId=" + UserID;
+    }
+    $(document).ready(function () {
+        $(".selectall").click(function () {
+            $(".selectedId").prop("checked", $(this).prop("checked"));
+        });
+    });
+
+    function fnRefereshPage() {
+        window.location.href = "/AdminUser/UserPermission";
+    }
+    function fnRedirectpage() {
+        window.location.href = "/AdminUser/ManageAdminUser";
+    }
+    function BtnSubmit() {
+        var result = $('input[type=checkbox]:checked:lt(5000)').map(function (_, el) {
+            return $(el).val();
+        }).get();
+        if ($.inArray("on", result) !== -1) {
+            var itemtoRemove = "on";
+            result.splice($.inArray(itemtoRemove, result), 1);
+        }
+
+
+        if (result != "") {
+            if (confirm("Do you want to give permission..! If yes then click OK")) {
+                var Userid = $("#UserID").val();
+                jQuery.ajax({
+                    type: "POST",
+                    url: "/AdminUser/SaveUserPermission",
+                    data: {
+                        List: result, UserId: Userid
+                    },
+                    contentType: "application/x-www-form-urlencoded",
+                    dataType: "json",
+                    success: function (Result) {
+                        alert("Permission Sucessfully Updated")
+                        window.location.href = "/AdminUser/UserPermission";
+                    },
+                    error: function (d) {
+                        alert("Permission Sucessfully Updated")
+                        window.location.href = "/AdminUser/UserPermission";
+
+                    }
+                });
+            }
+        }
+        else {
+            alert('Please select permission from list.');
+        }
+    }
+
+</script>
+

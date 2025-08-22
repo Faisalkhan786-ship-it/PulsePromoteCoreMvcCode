@@ -1,0 +1,117 @@
+﻿@model IEnumerable<FXTCoreDApp.Models.WithdrawalModel>
+@{
+    ViewData["Title"] = "WithdrawalHistory";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+ 
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<form asp-controller="UsaAdmin" asp-action="WithdrawalHistory" method="post">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="panel panel-bd lobidrag">
+                                <div class="panel-heading">
+                                    <div class="panel-title">
+                                        <h4 style="color:brown">Fund Withdrawal Hisory</h4>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <label for="startDate">Start Date:</label>
+                                            <input type="date" id="startDate" name="startDate" />
+                                            <label for="startDate">End Date:</label>
+                                            <input type="date" id="startDate" name="endDate" />
+                                            <button type="submit" class="btn btn-primary">Search</button>
+                                            <a class="btn btn-warning" href="@Url.Action("Exporttoexcelwitdrawalhistory","UsaAdmin")">Export TO Excell</a>
+                                            <a class="btn btn-danger" href="@Url.Action("WithdrawalHistory","UsaAdmin")">Refresh</a>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <h4>Fund Withdrawal History </h4>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="panel-body" style="overflow:auto;">
+                                <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No.</th>
+                                            <th>Name</th>
+                                            <th>A/C No</th>
+                                            <th>IFSC Code</th>
+                                            <th>Total Amount</th>
+                                            <th>LoginId</th>
+                                            <th>Mobile No</th>
+                                            <th>Total pts</th>
+                                            <th>Charges pts(15%)</th>
+                                            <th>Release pts</th>
+                                            <th>Point Values</th>
+
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{ int a = 1;}
+                                        @if (Model != null)
+                                        {
+                                            @foreach (var item in Model)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        <label>@a</label>
+                                                    </td>
+                                                    <td>@item.Name</td>
+                                                    <td>@item.Accountno</td>
+                                                    <td>@item.ifscCode</td>
+                                                    <td>@item.TotalTokenValue</td>
+                                                    <td>@item.LoginID</td>
+                                                    <td>@item.mobile</td>
+                                                    <td>@item.FundRequest</td>
+                                                    <td>@item.Charges</td>
+                                                    <td>@item.Release</td>
+                                                    <td>@item.PointValue</td>
+                                                    <td>@item.Date</td>
+                                                </tr>
+                                                a = a + 1;
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>

@@ -1,0 +1,147 @@
+﻿
+@{
+    ViewData["Title"] = "guide";
+    Layout = "~/Views/Shared/_homeLayoutNew.cshtml";
+    ViewBag.Title = "Guide";
+    ViewBag.Description = "Guide for Puslepromote";
+    //ViewBag.Canonical = "http://localhost:17124/guide.html";
+    ViewBag.Canonical = "http://localhost:17124/guide";
+}
+
+
+<style>
+    .f-w {
+        color: #fff;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .text {
+        color: white;
+        border-right: 2px solid #000;
+        font-size: 48px;
+        font-family: "DM Serif Display";
+        color: rgb(255, 30, 0);
+    }
+
+    .card strong {
+        font-size: 17px;
+    }
+
+    p.ps {
+    }
+</style>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-BX22VEWT1J');
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const accordionItems = document.querySelectorAll('.accordion-item');
+
+        // Add click event listener to each accordion header
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.card-header button');
+            const collapse = item.querySelector('.accordion-collapse');
+
+            header.addEventListener('click', function () {
+                collapse.classList.toggle('show');
+            });
+        });
+    });
+</script>
+
+<!-- Your custom JavaScript -->
+<script>
+    var typing = new Typed(".text", {
+        strings: ["", "Online Presence", "Brand Building"],
+        typeSpeed: 100,
+        backSpeed: 40,
+        loop: true,
+    });
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const hamburgerButton = document.querySelector('.hamburger');
+        const offcanvasNav = document.querySelector('.offcanvas-nav');
+        const closeButton = document.querySelector('.close-bt.offcanvas-nav-btn');
+
+        hamburgerButton.addEventListener('click', function () {
+            offcanvasNav.classList.toggle('show');
+        });
+
+        closeButton.addEventListener('click', function () {
+            offcanvasNav.classList.remove('show');
+        });
+    });
+</script>
+<section class="wrapper bg-soft-primary">
+    <div class="container pt-10 pb-12 pt-md-14 pb-md-16 text-center">
+        <div class="row">
+            <div class="col-md-10 col-lg-8 col-xl-7 col-xxl-6 mx-auto">
+                <h1 class="display-1 mb-3" style="color:#fff;">How It Work</h1>
+                <!-- /nav -->
+            </div>
+            <!-- /column -->
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container -->
+</section>
+<!-- /section -->
+<div class="container">
+    <div class="row gx-0">
+        <!-- /column -->
+        <div class="col-xl-12">
+            <section id="terms-conditions" class="wrapper pt-5">
+                <div class="card">
+                    <div class="card-body p-10">
+                        <h2 class="mb-3">Step 1 </h2>
+                        <p class="lead fs-lg" style="text-align: justify">
+                            To perform the tasks, plese Login First.
+                        </p>
+                        <p>
+                            <img class="img-fluid" src="~/Website/assets/img/guide/step1.png" width="1024" height="510">
+                        </p>
+                        <br><br />
+                        <h2 class="mb-3">Step 2 </h2>
+                        <p class="lead fs-lg" style="text-align: justify">
+                            In the dashboard, select "YouTube Task Tracker".
+                        </p>
+                        <p>  <img class="img-fluid" src="~/Website/assets/img/guide/step2.png" width="1024" height="510"></p>
+                        <br><br /><h2 class="mb-3">Step 3 </h2>
+                        <p class="lead fs-lg" style="text-align: justify">
+                            Click on the "YouTube Like" Option.
+                        </p>
+                        <p>  <img class="img-fluid" src="~/Website/assets/img/guide/step3.png" width="1024" height="510"></p>
+                        <br><br /><h2 class="mb-3">Step 4 </h2>
+                        <p class="lead fs-lg" style="text-align: justify">
+                            Click on the like button to complete the task.
+                        </p>
+                        <p>  <img class="img-fluid" src="~/Website/assets/img/guide/step4.png" width="1024" height="510"></p>
+                        <br><br /><h2 class="mb-3">Step 5 </h2>
+                        <p class="lead fs-lg" style="text-align: justify">
+                            Now Continue with your Google Account.
+                        </p>
+                        <p>  <img class="img-fluid" src="~/Website/assets/img/guide/step5.png" width="1024" height="510"></p>
+                        <br><br /><h2 class="mb-3">Step 6 </h2>
+                        <p class="lead fs-lg" style="text-align: justify">
+                            Here PuslePromote Need YouTube Call Back API for completion the task.
+                        </p>
+                        <p>  <img class="img-fluid" src="~/Website/assets/img/guide/step6.png" width="1024" height="510"></p>
+                        <br><br />
+                    </div>    <!--/.card-body -->
+                </div>
+                <!--/.card -->
+            </section>
+        </div>
+        <!-- /column -->
+    </div>
+    <!-- /.row -->
+</div>

@@ -1,0 +1,279 @@
+﻿@model BussinessLogicLayer.UserModels.TaskMasterModelAnother
+@{
+    ViewData["Title"] = "TaskMasterUploadContent";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<style>
+    body.cke_editable.cke_editable_themed.cke_contents_ltr.cke_show_borders .cke_editable {
+        line-height: 0 !important;
+    }
+
+    .btn-success {
+        background-color: #198754 !important;
+        border-color: #198754 !important;
+    }
+
+    a {
+        color: #000000;
+        text-decoration: none;
+    }
+</style>
+
+<form enctype="multipart/form-data" asp-controller="UsaAdmin" asp-action="TaskMasterUploadContent" method="post">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="panel panel-bd lobidrag">
+                                <div class="panel-heading">
+                                    <div class="panel-title">
+                                        <h4>Manage Video Task</h4>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-lg-2"></div>
+                                            <div class="col-lg-6" id="myDropdown">
+                                                @Html.DropDownList("PackageName", (IEnumerable<SelectListItem>)TempData["TaskTypeList"], "Select Task Type", new { @class = "form-control", @required = true, onchange = "fnchangelevel(this.value)" })
+                                            </div>
+                                        </div>
+                                        <hr />
+                                    
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <labl>Points</labl>
+                                                <input type="text" asp-for="Points" name="Points" id="Points" class="form-control" placeholder="Enter Points" value="@Model.Points" onkeypress="return isNumberKey(event)" />
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <labl>No Of Words</labl>
+                                                <input type="text" asp-for="vseconds" name="vseconds" id="vseconds" class="form-control" placeholder="Enter Points" value="@Model.vseconds" onkeypress="return isNumberKey(event)" />
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <labl>Is Active</labl>
+                                                <input type="checkbox" asp-for="status" id="status" name="status" value="true" checked="checked" />
+                                            </div>
+                                        </div>
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <labl>Video_Description</labl>
+                                                <div ng-app="gaigDemo">
+                                                    <div class="with-bg" ng-controller="DemoCtrl as demo" class="demo">
+                                                        <div class="wrapper">
+                                                            <textarea asp-for="Remark" id="Remark" name="Remark" placeholder="Enter Remark" value="@Model.Remark" rows="4"></textarea>
+                                                            @*<textarea asp-for="PostTitle" id="PostTitle" name="PostTitle"  value="@Model.PostTitle" rows="4"></textarea>*@
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-2">
+                                            </div>
+                                            @if (Convert.ToInt32(Model.id) != 0)
+                                            {
+                                                <div class="col-lg-4">
+                                                    <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-primary"
+                                                            style="" id="btnwithdrawal" asp-action="TaskMasterUploadContent" asp-controller="UsaAdmin">
+                                                        Update
+                                                    </button>
+                                                    <a class="btn btn-primary" href="@Url.Action("TaskMasterUploadContent","UsaAdmin")">Refresh</a>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="col-lg-4">
+                                                    <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-success"
+                                                            style="" id="btnSaveandUpdate" asp-action="TaskMasterUploadContent" asp-controller="UsaAdmin">
+                                                        Submit
+                                                    </button>
+                                                    <a class="btn btn-primary" href="@Url.Action("TaskMasterUploadContent","UsaAdmin")">Refresh</a>
+                                                </div>
+                                            }
+                                            <br /><h4 style="color:orangered">@TempData["CategoryMessage"] </h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="divView">
+                            <div class="box box-primary">
+                                <div class="panel-body">
+                                    <div class="panel-heading">
+                                        <div class="panel-title">
+                                            <h4> Task Master Content List </h4>
+                                        </div>
+                                    </div>
+                                    <div class="panel-body" style="overflow:auto;">
+                                        <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                                            <thead>
+                                                <tr class="bg-pale-dark">
+                                                    <th style="text-align:center;width:10px">Sr.No.</th>
+                                                    <th style="text-align:center">Action</th>
+                                                    <th style="text-align:center">Task Tpye</th>
+                                                    <th style="text-align:center">Video_Description/Contents</th>
+                                                    <th style="text-align:center">Points</th>
+                                                    <th style="text-align:center">No Of words</th>
+                                                    <th style="text-align:center">Created Date</th>
+                                                    <th style="text-align:center">Status</th>
+                                                    <th style="text-align:center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+
+                                                @{
+                                                    int a = 1;
+                                                }
+                                                @if (Model.list != null)
+                                                {
+                                                    foreach (var item in Model.list)
+                                                    {
+                                                        <tr>
+                                                            <td style="text-align:center;width:10px">@a</td>
+                                                            <td style="text-align:center">
+                                                                <a class="btn btn-info btn-xs" onclick="fnEdit(@item.id )"><i class="fa fa-pencil"></i></a>
+
+                                                            </td>
+                                                            <td style="text-align:center"> @item.PackageName </td>
+                                                            <td>
+                                                                <p class="read-more-target">
+                                                                    @Html.Raw(item.Remark.Replace("\n", "<br>"))
+                                                                </p>
+                                                            </td>
+                                                            <td style="text-align:center"> @item.Points </td>
+                                                            <td style="text-align:center"> @item.vseconds </td>
+                                                            <td style="text-align:center"> @item.Entrydate </td>
+                                                            <td style="text-align:center"> @item.Status </td>
+
+                                                            <td style="text-align:center">
+                                                                <button style="margin-left: 13px;" type="button" id="catid_@item.id" class="btn btn-danger" onclick="fndelete(@item.id)"><i class="fa fa-trash-o"></i></button>
+                                                            </td>
+                                                        </tr>
+                                                        a++;
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+
+
+
+<script>
+    function fnEdit(Id) {
+        //alert(Id);
+        window.location.href = "/UsaAdmin/TaskMasterUploadVideo?Id=" + Id + "";
+    }
+</script>
+
+
+
+<script>
+    function fndelete(SId) {
+
+
+        var r = confirm("Are you sure for delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/DeleteTaskByIdAnotherContent?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task deleted successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'TaskMasterUploadContent'
+            },
+            error: function () {
+                alert('Some Error To Delete Task.');
+            }
+
+
+        });
+    }
+
+
+
+</script>
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<style>
+    tr.bg-pale-dark th {
+        white-space: nowrap;
+    }
+
+    .btn-success {
+        background-color: #198754 !important;
+        border-color: #198754 !important;
+    }
+
+    a {
+        color: #000000;
+        text-decoration: none;
+    }
+</style>
+<script src="https://cdn.ckeditor.com/4.12.1/full-all/ckeditor.js"></script>
+<script src="//cdn.gaic.com/cdn/ui-bootstrap/0.58.0/js/lib/jquery.min.js"></script>
+<script src="//cdn.gaic.com/cdn/ui-bootstrap/0.58.0/js/lib/angular.min.js"></script>
+<script src="//cdn.gaic.com/cdn/ui-bootstrap/0.58.0/js/gaig-ui-bootstrap.js"></script>
+
+<script>
+    function DemoCtrl() {
+
+        this.foo = 'foo';
+
+        CKEDITOR.editorConfig = function (config) {
+            config.extraPlugins = 'confighelper';
+            config.toolbarCanCollapse = true;
+        };
+        CKEDITOR.replace('Remark');
+
+    }
+    angular
+        .module('gaigDemo', ['gaigUiBootstrap'])
+        .controller('DemoCtrl', DemoCtrl);
+</script>

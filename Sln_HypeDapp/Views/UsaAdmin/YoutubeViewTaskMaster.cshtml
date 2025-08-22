@@ -1,0 +1,250 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "Youtube Task Master";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<form asp-controller="UsaAdmin" asp-action="YoutubeViewTaskMaster" method="post">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="panel panel-bd lobidrag">
+                                <div class="panel-heading">
+                                    <div class="panel-title">
+                                        <h4>Youtube View Task List</h4>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-lg-2"></div>
+                                            <div class="col-lg-6" id="myDropdown">
+                                                @Html.DropDownList("PackageName", (SelectList)TempData["TaskTypeList"], "Select Task Type", new { @class = "form-control", @required = true, onchange = "fnchangelevel(this.value)" })
+                                            </div>
+                                        </div>
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <labl> Title</labl>
+                                                <input type="text" asp-for="PostTitle" id="PostTitle" name="PostTitle" class="form-control" placeholder="Enter Post Title" value="@Model.PostTitle" />
+                                                <input type="hidden" asp-for="id" id="id" name="id" value="@Model.PackageId" />
+                                                <input type="hidden" asp-for="ids" id="ids" name="ids" value="@Model.id" />
+                                            </div>
+
+                                            <div class="col-lg-4">
+                                                <labl> Url</labl>
+                                                <input type="text" asp-for="Posturl" id="Posturl" name="Posturl" class="form-control" placeholder="Enter Post Url" value="@Model.Posturl" />
+                                            </div>
+
+                                            <div class="col-lg-4">
+                                                <labl>Id(i.e VideoId,Channel Id.)</labl>
+                                                <input type="text" asp-for="Postid" id="Postid" name="Postid" class="form-control" placeholder="Enter Post id" value="@Model.Postid" />
+
+                                            </div>
+                                        </div>
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-lg-4">
+                                                <labl>View Seconds</labl>
+                                                <input type="text" asp-for="vseconds" name="vseconds" id="vseconds" class="form-control" placeholder="Enter vseconds" value="@Model.vseconds" onkeypress="return isNumberKey(event)" />
+                                            </div>
+
+                                            <div class="col-lg-4">
+                                                <labl>Points</labl>
+                                                <input type="text" asp-for="Points" name="Points" id="Points" class="form-control" placeholder="Enter Points" value="@Model.Points" onkeypress="return isNumberKey(event)" />
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <labl>Stop Counter</labl>
+                                                <input type="text" asp-for="totaltask" name="totaltask" id="totaltask" class="form-control" placeholder="Stop Counter" value="@Model.totaltask" onkeypress="return isNumberKey(event)" />
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <labl>Stop Daily Counter</labl>
+                                                <input type="text" asp-for="Todaytask" name="Todaytask" id="Todaytask" class="form-control" placeholder="Stop Today Counter" value="@Model.Todaytask" onkeypress="return isNumberKey(event)" />
+                                            </div>
+                                            <div class="col-lg-8">
+                                                <labl>Channel Name</labl>
+                                                <input type="text" asp-for="Remark" required="required" id="Remark" name="Remark" class="form-control" placeholder="Enter Channel Name" value="@Model.Remark" rows="2" />
+                                                @*<textarea asp-for="Remark" id="Remark" name="Remark" class="form-control" placeholder="Enter Remark" value="@Model.Remark" rows="2"></textarea>*@
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4">
+                                            <labl>Is Active</labl>
+                                            <input type="checkbox" asp-for="status" id="status" name="status" value="true" checked="checked" />
+                                        </div>
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-lg-2">
+                                            </div>
+                                            @if (Convert.ToInt32(Model.id) != 0)
+                                            {
+                                                <div class="col-lg-4">
+                                                    <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-primary"
+                                                            style="" id="btnwithdrawal" asp-action="YoutubeViewTaskMaster" asp-controller="UsaAdmin">
+                                                        Update
+                                                    </button>
+                                                    <a class="btn btn-primary" href="@Url.Action("YoutubeViewTaskMaster","UsaAdmin")">Refresh</a>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="col-lg-4">
+                                                    <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-primary"
+                                                            style="" id="btnSaveandUpdate" asp-action="YoutubeViewTaskMaster" asp-controller="UsaAdmin">
+                                                        Submit
+                                                    </button>
+                                                    <a class="btn btn-warning" href="@Url.Action("YoutubeViewTaskMaster","UsaAdmin")">Refresh</a>
+                                                    @if (Model.list != null)
+                                                    {
+                                                        foreach (var item in Model.list)
+                                                        {
+                                                            <a class="btn btn-info btn-xs" onclick="fnEditexc(@item.PackageId )">Export TO Excell</a>
+                                                            break;
+                                                        }
+                                                    }
+                                                </div>
+                                                <div class="col-lg-4">
+                                                    <button onclick="fnClickOnApproved()" type="button" class="btn btn-danger"
+                                                            style="" id="btnwithdrawal">
+                                                        Delete Selected Task
+                                                    </button>
+                                                </div>
+                                            }
+
+                                            <br /><h4 style="color:orangered">@TempData["CategoryMessage"] </h4>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="divView">
+                            @Html.Partial("_YoutubeViewTaskMaster")
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+
+
+    <script>
+        function fnClickOnApproved() {
+            var result = $('input[type=checkbox]:checked:lt(5000)').map(function (_, el) {
+                return $(el).val();
+            }).get();
+
+            result = result.filter(function (value) {
+                return value !== "true";
+            });
+
+            if (result.length > 0) {
+                if (confirm("Are you sure you want to Delete the selected tasks?")) {
+                    $.ajax({
+                        url: '/UsaAdmin/Deleteyoutubealltaskmaster',
+                        type: "POST",
+                        data: { SofOrderList: result },
+                        dataType: "json",
+                        traditional: true,
+                        success: function (html) {
+                            location.reload();
+                            alert("Tasks Delete successfully");
+                        }
+                    });
+                }
+            }
+        }
+    </script>
+
+<script>
+    function fnchangelevel(selectedValue) {
+        // Call the server-side action using AJAX
+        $.ajax({
+            type: "GET",
+            url: "/UsaAdmin/YoutubeViewMasterDetails", // Replace YourController and YourAction with actual names
+            data: { selectedValue: selectedValue },
+            success: function (result) {
+                // Handle the server response if needed
+                $("#divView").html(result);
+                console.log(result);
+            },
+            error: function (error) {
+                // Handle errors if any
+                console.log(error);
+            }
+        });
+    }
+</script>
+
+<script>
+    function isNumberKey(evt) {
+        var charCode = (evt.which) ? evt.which : evt.keyCode;
+        if (charCode == 46 || charCode > 31 && (charCode < 48 || charCode > 57)) {
+            evt.preventDefault();
+            return false;
+        }
+        return true;
+    }
+</script>
+
+
+<script>
+    function fnEdit(Id) {
+        //alert(Id);
+        window.location.href = "/UsaAdmin/YoutubeViewTaskMaster?Id=" + Id + "";
+    }
+</script>
+
+<script>
+    function fnEditexc(PackageId) {
+        window.location.href = "/UsaAdmin/ExporttoexcelTaskMasterYoutube?PackageId=" + PackageId + "";
+    }
+</script>
+<style>
+    .btn-info {
+        background-color: #3a53e4;
+        border-color: #3a53e4;
+        height: 31px;
+    }
+</style>
+
+<script>
+    function fndelete(SId) {
+        var r = confirm("Are you sure for delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/DeleteTaskById?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task deleted successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'YoutubeViewTaskMaster'
+            },
+            error: function () {
+                alert('Some Error To Delete Task.');
+            }
+        });
+    }
+</script>

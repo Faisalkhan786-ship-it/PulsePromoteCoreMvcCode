@@ -1,0 +1,236 @@
+html{
+ scroll-behavior:smooth
+}
+body{
+ font-family:"Montserrat", sans-serif;
+ font-weight:500;
+ font-size: 16px;
+ color:#1e2125;
+ background-color:#fff;
+ line-height: 30px;
+}
+
+@media(max-width:991px){
+ body{
+  font-size: 1rem!important;
+ }
+}
+
+html {
+ scroll-behavior: smooth
+}
+
+a {
+ color: #0d67ee;
+ text-decoration: none
+}
+a:hover {
+ color: #ac0303;
+}
+
+.py-7{
+  padding-top: 5rem !important;
+  padding-bottom: 5rem !important;
+}
+@media (max-width: 991px) {
+  .py-7 {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+}
+
+.bg-grad{
+  background: linear-gradient(133deg, rgba(255, 255, 255) 8%, rgb(255 230 231 / 67%) 28%, rgba(234, 242, 254, .7) 36%);
+}
+
+.alert-blue{
+    background-color: #009ad61a;
+    border: 1px solid #0b66c2;
+    border-radius: 12px;
+}
+
+
+
+
+
+
+
+
+.subtitle{
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.text-main{
+  color: #0d67ee;
+}
+.bg-main{
+  background-color: #0d67ee;
+}
+
+.initial-caps{
+  text-transform: capitalize;
+}
+.radius-15{
+  border-radius: 15px;
+}
+.white-version{
+  background: linear-gradient(145deg, #e2e8ec, #ffffff);
+  box-shadow: 5px 5px 15px #D1D9E6, -5px -5px 15px #ffffff;
+  padding: 15px;
+  border-radius: 15px;
+  border: none;
+}
+.white-version a,.white-version.main a{
+  color: #0d67ee;
+}
+.white-version:hover.main a{
+  color: #fff;
+}
+.white-version.main svg{
+ color:#0d67ee
+}
+.white-version:hover.main{
+  color: #fff;
+  background:linear-gradient(145deg, #0d67ee, #d11414);
+}
+.white-version:hover.main svg{
+  color: #fff;
+}
+
+
+.social-share{
+  padding: 0;
+}
+.social-share li{
+  margin: 5px 20px 5px 0;
+  list-style: none;
+}
+.social-share li a{
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  text-align: center;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: 0.4s;
+  box-shadow: 5px 5px 15px #D1D9E6, -5px -5px 15px #ffffff;
+  background: linear-gradient(145deg, #e2e8ec, #ffffff);
+}
+.social-share li a:hover{
+  transform: translateY(-3px);
+  background: #0d67ee;
+}
+.social-share li a svg{
+  color: #3c3e41;
+}
+.social-share li a:hover svg{
+  color: #fff;
+}
+
+.box-services{
+
+}
+
+.carousel button{
+  border-radius: 50%;
+}
+.carousel-indicators [data-bs-target]{
+  width: 15px!important;
+  height: 15px!important;
+  background-color: #ced2d5;
+}
+.carousel-indicators .active{
+  background-color: #0d67ee;
+}
+
+.btn{
+  border-radius: 6px;
+  padding: 15px 35px;
+  transition: 0.4s;
+  font-weight: 600;
+}
+.btn:hover{
+transform: translateY(-3px);
+}
+
+.btn-white{
+   background: linear-gradient(145deg, #e2e8ec, #ffffff);
+  box-shadow: 5px 5px 15px #D1D9E6, -5px -5px 15px #ffffff;
+  color: #0d67ee;
+}
+.btn-white:hover{
+ background:linear-gradient(145deg, #0d67ee, #d11414);
+ color: #fff; 
+}
+
+.btn-main{
+  background:linear-gradient(145deg, #0d67ee, #d11414);
+  box-shadow: 5px 5px 15px #D1D9E6, -5px -5px 15px #ffffff;
+  color: #fff;
+}
+.btn-main:hover{
+ background:linear-gradient(145deg, #d11414, #0d67ee);
+ color: #fff; 
+}
+
+
+/*Start Navbar*/
+.navbar-nav .nav-item .nav-link{
+  margin: 5px 14px;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+/*End Navbar*/
+
+footer{
+  background-color: #e4e4e4;
+}
+
+.gotoTop{
+  position: fixed;
+  cursor: pointer;
+  bottom: 30px;
+  right: 30px;
+  font-size: 40px;
+  z-index: 999;
+  width: 50px;
+  height: 50px;
+  line-height: 0;
+  border-radius: 50%;
+  background-color: linear-gradient(145deg, #e2e8ec, #ffffff);;
+  text-align: center;
+  z-index: 999 !important;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.gotoTop:hover{
+  color: #fff;
+  background:linear-gradient(145deg, #0d67ee, #d11414);
+}
+
+
+
+.fadeinup{animation:fadeInUp 1s ease backwards;}
+@keyframes fadeInUp{
+  0%{transform:translate(0px, 100px); opacity: 0;}
+  100%{transform:translate(0px, 0); opacity: 1;}
+}
+
+
+
+
+.fadein {
+  opacity: 0;
+  transition: all 1.5s;
+  transform: translate(0, 100px);
+}
+
+.fadein.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}

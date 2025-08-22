@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Query Form - Reach Out to Our Marketing Team for Any Queries</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/media.css">
+    <link rel="stylesheet" href="css/mobilenav.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/owl.carousel.css">
+    <link rel="stylesheet" href="css/owl.theme.green.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style-head.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+	<style>
+        @media(max-width:996px){
+            .nav_____list {
+                margin-top: 80px;
+            }
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+	    #query_budget_sel{
+            display: none;
+        }
+    </style>
+</head>
+	
+<body>
+    <!----------------------NAV BAR----------------------------->
+
+    <div id="header"></div>
+
+    <!----------------------NAV BAR end----------------------------->
+    <!-- -----------------------------Contact Section------------------ -->
+    <!-- <div class="container-fluid contact_before" style="background-image: url(images/contact-image.jpg); background-size: cover; background-repeat: no-repeat; background-position: center center;">
+        <div class="container p-5">
+            <div class="contact_heading">
+                <div class="heading_cont_parent text-center">
+                    <span class="h1">
+                        Contact Information
+                    </span>
+                    <p class="text-center mt-2">
+                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Unde autem accusamus neque tempora, quaerat maiores recusandae repellat harum dicta, ducimus pariatur.
+                    </p>
+                    <button class="contact_button">Contact Us</button>
+                </div>
+
+            </div>
+        </div>
+    </div> -->
+    <div class="container-fluid" style="background-color: #1373c2;">
+        <div class="container">
+            <div class="parent_of_contact new_parent_width">
+                <div class="new-width mt-4 mb-4">
+                    <div class="contact_message">
+                        <span class="h5">Experts Are Waiting</span>
+                        <p>
+                            Fill the form below with your requirements and our experts will reach out to you with the solution.
+                        </p>
+                        <div class="form_design-contact">
+                            <form id="submit-contact-form">
+                                <div class="name_mail_div">
+                                    <input type="text" id="FirstName" name="FirstName" required="required" placeholder="Your Name*">
+                                    <input type="text" id="Email" name="Email" placeholder="Email Address*" required="required">
+                                </div>
+                                <div class="name_mail_div mt-3">
+                                    <!-- Company/Organization input -->
+                                    <input type="text" id="Organization" name="Organization" placeholder="Company/Organization*">
+
+                                    <!-- Mobile number input (auto-filled with query param) -->
+                                    <input type="text" id="mobile_no" name="mobile_no" maxlength="10" onkeypress="return isNumberKey(event)" placeholder="Phone Number*" required="required">
+                                </div>
+                                <div class="contact_select-div">
+                                    <input type="url" id="WebsiteName" name="WebsiteName" placeholder="Website" required="required">
+
+                                </div>
+                                <p class="mt-2 query-services">Services*</p>
+                                <div class="query_checkboxes" id="Services" required="required">
+                                    <div class="query-checkboxes_child">
+                                        <div class="form-check">
+                                            <input class="form-check-input myquery-check" type="checkbox" value="SEO">
+                                            <label class="form-check-label" for="flexCheckDefault">
+                                                SEO
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input myquery-check" type="checkbox" value=" Digital Marketing">
+                                            <label class="form-check-label" for="flexCheckDefault-3">
+                                                Digital Marketing
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input myquery-check" type="checkbox" value="ORM Services">
+                                            <label class="form-check-label" for="flexCheckDefault-4">
+                                                ORM Services
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="query-checkboxes_child">
+                                        <div class="form-check">
+                                            <input class="form-check-input myquery-check" type="checkbox" value=" SMO">
+                                            <label class="form-check-label" for="flexCheckDefault-1">
+                                                SMO
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input myquery-check" type="checkbox" value="Video Marketing">
+                                            <label class="form-check-label" for="flexCheckDefault-6">
+                                                Video Marketing
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input myquery-check" type="checkbox" value="Paid Marketing">
+                                            <label class="form-check-label" for="flexCheckDefault-7">
+                                                Paid Marketing
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="query-checkboxes_child">
+                                        <div class="form-check">
+                                            <input class="form-check-input myquery-check" type="checkbox" value="Google Reviews">
+                                            <label class="form-check-label" for="flexCheckDefault-2">
+                                                Google Reviews
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input myquery-check" type="checkbox" value="Content Marketing">
+                                            <label class="form-check-label" for="flexCheckDefault-8">
+                                                Content Marketing
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input myquery-check" type="checkbox" value="PPC Services">
+                                            <label class="form-check-label" for="flexCheckDefault-9">
+                                                PPC Services
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="contact_select-div">
+                                    <select name="query_budget_sel" id="query_budget_sel" required="required">
+                                        <option class="first_value" value="10,000 INR per months">Monthly Budget*</option>
+                                        <option class="select_option" value="10,000 INR to 20,000 INR  per months">10,000 INR to 20,000 INR per Months</option>
+                                        <option class="select_option" value="20,000 INR to 50,000 INR  per months">20,000 INR to 50,000 INR  per Months</option>
+                                        <option class="select_option" value="50,000 INR to 1 Lac per months">50,000 INR to 1 Lakh per Months</option>
+                                        <option class="select_option" value="1 Lack + per months">1 Lakh + per Months</option>
+                                    </select>
+                                </div>
+                                <div class="message_section-div">
+                                    <textarea name="Messgae" id="Messgae" rows="6" placeholder="Message" required=""></textarea>
+                                </div>
+                                <div class="submit_button">
+                                    <input type="submit" value="Send Message">
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="child_cc_1 new-width-1 mt-4 mb-4">
+                    <div class="ready-header">
+                        <a href=""><i class="fa-solid fa-arrow-left"></i></a>
+                        <div class="sub_p">
+                            <span class="h3 big_query_heading">
+                                Ready to Dominate Your Market?
+                            </span>
+                            <p>Jumpstart your digital marketing success in 3 easy steps:</p>
+                        </div>
+                    </div>
+                    <div class="tree_design_parent">
+                        <div class="tree_design_child-1">
+                            <div class="tree_design">
+                                <div class="h2">
+                                    Contact Us
+                                </div>
+                                <p class="mt-">
+                                    Fill out our brief contact form, and we’ll be in touch with you soon to learn more about your business.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="tree_design_child-2 mt-4">
+                            <div class="tree_design">
+                                <div class="h2">
+                                    Launch Targeted Campaigns
+                                </div>
+                                <p class="mt-">
+                                    Our digital marketing experts will work closely with you to implement data-driven strategies that drive business growth.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="tree_design_child-3 mt-4">
+                            <div class="tree_design">
+                                <div class="h2">
+                                    Achieve Lasting Growth
+                                </div>
+                                <p class="mt-">
+                                    Solidify your digital presence, expand your brand reach and see outstanding results month-over-month.
+                                </p>
+                            </div>
+                        </div>
+                        <hr style="color: antiquewhite;">
+
+                        <div class="office_design mt-5">
+                            <div class="headquater_">
+                                <div class="h5">
+                                    Headquarters:
+                                </div>
+                                <p class="mt-4">
+                                    C-21, Fourth Floor, <br> Sector-2, <br> <span style="font-weight: 550; ">Noida-201301</span>
+                                </p>
+                            </div>
+                            <div class="office_hours">
+                                <div class="h5">
+                                    Office Hours:
+                                </div>
+                                <p class="mt-4" style="margin-bottom: 0rem !important;">
+                                    Mon-sat, 9:00am – 6:30pm <br>
+                                    <span style="color: #fff; font-weight: 550;">Main Phone:</span>
+                                </p>
+                                <p>+91-9625392952</p>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <!-- <div class="grid_templete-parent">
+                        <div class="grid_templete-column">
+                            <div class="icon_left">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="call_info_right">
+                                <p>Phone Number</p>
+                                <span>+91-9625392952</span>
+                            </div>
+                        </div>
+                        <div class="grid_templete-column">
+                            <div class="icon_left">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="call_info_right">
+                                <p>Email</p>
+                                <span>contact@pulsepromote.world</span>
+                            </div>
+                        </div>
+                        <div class="grid_templete-column">
+                            <div class="icon_left">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="call_info_right">
+                                <p>Phone Number</p>
+                                <span>+91-9625392952</span>
+                            </div>
+                        </div>
+                        <div class="grid_templete-column">
+                            <div class="icon_left">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="call_info_right">
+                                <p>Location</p>
+                                <span>C-21, Fourth Floor, Sector-2, Noida-201301</span>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="container-fluid">
+        <div class="container">
+            <div class="heading_map text-center ps-5 pe-5 pt-5">
+                <span class="h3" style="font-size: 22px; font-weight: 600; font-family: 'Roboto',sans-serif;">Find Us on Google Map</span>
+                <p style="padding: 0px 20% 0px 20%; margin-top: 10px; font-size: 14px; font-weight: 400;">
+                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Provident accusamus quasi culpa tempora voluptatum ullam quibusdam aspernatur.
+                </p>
+            </div>
+            <div class="map_parent mb-4 mt-5">
+                <div class="map_child">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14014.08249322058!2d77.31388310177034!3d28.5841543751092!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce45f9689b48f%3A0x3099353215d49cf4!2sMetro%20Station%20Noida%20Sector%2015%2C%20A%20Block%2C%20Sector%2015%2C%20Noida%2C%20Uttar%20Pradesh%20201301!5e0!3m2!1sen!2sin!4v1721198704098!5m2!1sen!2sin" width="781" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <!-- <div class="row">
+        <div class="col-lg-8">
+            <div class="contact_us_section">
+                <div class="fname">
+                    <label for="">First Name*</label>
+                    <input type="text">
+                </div>
+                <div class="lname">
+                    <label for="">Last Name*</label>
+                    <input type="text">
+                </div>
+                <div class="email_box">
+                    <label for="">Email*</label>
+                    <input type="text">
+                </div>
+                <div class="tel_box">
+                    <label for="">Contact No*</label>
+                    <input type="text">
+                </div>
+                <div class="department_select">
+                    <label for="">Select a Department*</label>
+                    <select name="" id="">
+                        <option value="">Select a Department</option>
+                        <option value="">Sales</option>
+                        <option value="">Marketing</option>
+                        <option value="">Custumer Support</option>
+                    </select>
+                </div>
+                <div class="message_area">
+                    <label for="">Message*</label>
+                    <textarea name="" id="" rows="6"></textarea>
+                </div>
+            </div>
+            <div class="radio_condition">
+                <input class="form-check-input myquery-check" type="checkbox" value="" id="flexCheckDefault"><p>I agree to <a href="">terms and policy</a>.</p>
+            </div>
+            <div class="button_message mt-3">
+                <button>Send Message</button>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="phone_email mt-4">
+                <div class="phone_first">
+                    <div class="icon_phone"><i class="fa-solid fa-phone"></i></div>
+                    <div class="icon_des">
+                        <p class="bold_para">Phone</p>
+                        <p class="mt-1">9625392952</p>
+                    </div>
+                </div>
+                <div class="email_second">
+                    <div class="email_icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="email_des">
+                        <p class="bold_para">E-mail</p>
+                        <p class="mt-1">contact@pulsepromote.world</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <!--------------------Footer Section--------------------->
+
+    <div id="footer"></div>
+
+
+
+    <script>
+        let myquery_checks = document.querySelectorAll(".myquery-check");
+        let myselect = document.getElementById("query_budget_sel");
+        myquery_checks.forEach((myquery_check) => {
+            myquery_check.addEventListener('change', () => {
+                const isAnyChecked = Array.from(myquery_checks).some((myquery_check) => myquery_check.checked);
+                if (isAnyChecked) {
+                    myselect.style.display = "block";
+                }
+                else {
+                    myselect.style.display = "none";
+                }
+            });
+        });
+
+    </script>
+
+
+    <script src="script.js"></script>
+    <script src="bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(".dropdown__menu--1").hide();
+            $(".dropdown__menu--2").hide();
+            $(".dropdown__menu--3").hide();
+            $(".dropdown__hover_submenu").hide();
+            $(".listing_dropdown-3").click(function () {
+                $(".dropdown__menu--3").slideToggle(500);
+                $(".dropdown__menu--1").hide();
+                $(".dropdown__menu--2").hide();
+                $(".listing_dropdown-3 .fa-chevron-down").toggleClass("cursur-down");
+                if ($(".listing_dropdown-1 .fa-chevron-down").hasClass("cursur-down")) {
+                    $(".listing_dropdown-1 .fa-chevron-down").removeClass("cursur-down");
+                }
+                else if ($(".listing_dropdown-3 .fa-chevron-down").hasClass("cursur-down")) {
+                    $(".listing_dropdown-3 .fa-chevron-down").removeClass("cursur-down");
+                }
+
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_1").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            })
+            $(".listing_dropdown-2").click(function () {
+                $(".dropdown__menu--2").slideToggle(500);
+                $(".dropdown__menu--3").hide();
+                $(".dropdown__menu--1").hide();
+                $(".listing_dropdown-2 .fa-chevron-down").toggleClass("cursur-down");
+                if ($(".listing_dropdown-1 .fa-chevron-down").hasClass("cursur-down")) {
+                    $(".listing_dropdown-1 .fa-chevron-down").removeClass("cursur-down");
+                }
+                else if ($(".listing_dropdown-3 .fa-chevron-down").hasClass("cursur-down")) {
+                    $(".listing_dropdown-3 .fa-chevron-down").removeClass("cursur-down");
+                }
+
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_1").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            })
+            $(".listing_dropdown-1").click(function () {
+                $(".dropdown__menu--1").slideToggle(500);
+                $(".dropdown__menu--3").hide();
+                $(".dropdown__menu--2").hide();
+                $(".listing_dropdown-1 .fa-chevron-down").toggleClass("cursur-down");
+                if ($(".listing_dropdown-2 .fa-chevron-down").hasClass("cursur-down")) {
+                    $(".listing_dropdown-2 .fa-chevron-down").removeClass("cursur-down");
+                }
+                else if ($(".listing_dropdown-3 .fa-chevron-down").hasClass("cursur-down")) {
+                    $(".listing_dropdown-3 .fa-chevron-down").removeClass("cursur-down");
+                }
+
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_1").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            });
+            $(".menu_drop-4").click(function () {
+                $(".menu_child_drop_4").slideToggle(300);
+                $(".menu_child_drop_1").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            });
+            $(".menu_drop-3").click(function () {
+                $(".menu_child_drop_3").slideToggle(300);
+                $(".menu_child_drop_1").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            });
+            $(".menu_drop-2").click(function () {
+                $(".menu_child_drop_2").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_1").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            });
+            $(".menu_drop-1").click(function () {
+                $(".menu_child_drop_1").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+                $(".menu_child_drop_5").hide();
+            });
+            $(".menu_drop-5").click(function () {
+                $(".menu_child_drop_5").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+            });
+            $(".menu_drop-6").click(function () {
+                $(".menu_child_drop_6").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_5").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+            });
+            $(".menu_drop-7").click(function () {
+                $(".menu_child_drop_7").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_5").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+            });
+            $(".menu_drop-8").click(function () {
+                $(".menu_child_drop_8").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_5").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_9").hide();
+                $(".menu_child_drop_10").hide();
+            });
+            $(".menu_drop-9").click(function () {
+                $(".menu_child_drop_9").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_5").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_10").hide();
+            });
+            $(".menu_drop-10").click(function () {
+                $(".menu_child_drop_10").slideToggle(300);
+                $(".menu_child_drop_3").hide();
+                $(".menu_child_drop_2").hide();
+                $(".menu_child_drop_4").hide();
+                $(".menu_child_drop_5").hide();
+                $(".menu_child_drop_6").hide();
+                $(".menu_child_drop_7").hide();
+                $(".menu_child_drop_8").hide();
+                $(".menu_child_drop_9").hide();
+            });
+        });
+    </script>
+    <script>
+        window.addEventListener('scroll', function () {
+            const navigation_bar = document.getElementsByClassName("navigation_bar")[0];
+            const navigation_mobile = document.getElementsByClassName("nevigation_mobile")[0];
+            if (window.scrollY > 50) {
+                navigation_bar.classList.add('nav_header');
+            } else if (window.scrollY > 0) {
+                navigation_mobile.classList.add('nav_header');
+            } else {
+                navigation_bar.classList.remove('nav_header');
+                navigation_mobile.classList.remove('nav_header');
+            }
+        });
+
+    </script>
+
+    <!-- <script>
+        $(document).ready(function () {
+            $(".faq-show--").hide()
+            $(".slide-4-toogle").click(function () {
+                $(".content-4-faq").slideToggle(1000);
+                $(".slide-4-toogle i").toggleClass("down-angle-i");
+                // $(".slide-4-toogle i").addClass("fa-angle-up");
+            });
+            $(".slide-3-toogle").click(function () {
+                $(".content-3-faq").slideToggle(1000);
+                $(".slide-3-toogle i").toggleClass("down-angle-i");
+                // $(".slide-3-toogle i").addClass("fa-angle-up");
+            });
+            $(".slide-2-toogle").click(function () {
+                $(".content-2-faq").slideToggle(1000);
+                $(".slide-2-toogle i").toggleClass("down-angle-i");
+                // $(".slide-2-toogle i").addClass("fa-angle-up");
+            });
+            $(".slide-1-toogle").click(function () {
+                $(".content-1-faq").slideToggle(1000);
+                $(".slide-1-toogle i").toggleClass("down-angle-i");
+                // $(".slide-1-toogle i").addClass("fa-angle-up");
+            });
+        });
+    </script> -->
+
+    <script>
+        $(document).ready(function () {
+            $('#submit-contact-form').on('submit', function (e) {
+                e.preventDefault();
+
+                var selectedServices = [];
+                $('#Services input[type="checkbox"]:checked').each(function () {
+                    selectedServices.push($(this).val());
+                });
+                var contactData = {
+                    FirstName: $('#FirstName').val(),
+                    Email: $('#Email').val(),
+                    ContactNo: $('#ContactNo').val(),
+                    Organization: $('#Organization').val(),
+                    WebsiteName: $('#WebsiteName').val(),
+                    Messagae: $('#Messgae').val(),
+                    Userbudget: $('#query_budget_sel').val(),
+                    Services: selectedServices
+                };
+
+                console.log(contactData);  // Verify the collected data here
+                $.ajax({
+                    url: '/member/InsertUserQuery',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(contactData),
+                    success: function (response) {
+                        window.location.href = 'thank-you.html';
+                    },
+                    error: function (error) {
+                        console.log("Error: ", error);
+                        alert('Error saving contact information.');
+                    }
+                });
+            });
+        });
+    </script>
+    <script>
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : evt.keyCode;
+            if (charCode == 46 || charCode > 31 && (charCode < 48 || charCode > 57)) {
+                evt.preventDefault();
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+    <script>
+        // Function to load content from an HTML file
+        function loadHTML(elementId, url) {
+            fetch(url)
+                .then(response => response.text())
+                .then(data => document.getElementById(elementId).innerHTML = data)
+                .catch(error => console.error('Error loading HTML:', error));
+        }
+
+        // Load header and footer
+        loadHTML('header', 'header.html');
+        loadHTML('footer', 'footer.html');
+    </script>
+    <script>
+        // Function to handle auto-fill of mobile number from URL query parameter
+        window.onload = function () {
+            // Get URL query parameters
+            var urlParams = new URLSearchParams(window.location.search);
+
+            // Get the mobile number from URL if it exists
+            var mobileParam = urlParams.get('mobile');
+
+            // If mobile number exists in the query string, fill the mobile input field
+            if (mobileParam) {
+                document.getElementById('mobile_no').value = mobileParam;
+            }
+        };
+
+        // Function to restrict input to only numbers for the mobile number field
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>

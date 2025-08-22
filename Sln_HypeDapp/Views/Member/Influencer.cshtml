@@ -1,0 +1,455 @@
+﻿@model BussinessLogicLayer.UserModels.TaskModel
+@{ ViewData["Title"] = "Influencer";
+    Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sign-in</title>
+@*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />*@
+@*<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">*@
+<!-- <link rel="stylesheet" href="css/style.css"> -->
+<style>
+    * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .profile-middle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .inputBox {
+        position: relative;
+    }
+
+        .inputBox input,
+        .inputBox select {
+            padding: 12px 10px 12px 48px;
+            border: none;
+            width: 100%;
+            /* background: #d5d5d5; */
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: #000;
+            font-weight: 300;
+            border-radius: 9px;
+            font-size: 1em;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 5px;
+            transition: 0.5s;
+            outline: none;
+        }
+
+        .inputBox span {
+            position: absolute;
+            left: 5%;
+            top: 0%;
+            padding: 12px 10px 12px 48px;
+            pointer-events: none;
+            font-size: 1em;
+            font-weight: 400;
+            transition: 0.5s;
+            letter-spacing: 0.05em;
+            color: #365d8a;
+        }
+
+        .inputBox input:focus ~ span {
+            color: #2145f7;
+            border: 1px solid #2145f7;
+            background: #fff;
+            transform: translateX(25px) translateY(-7px);
+            font-size: 0.6em;
+            padding: 0 8px;
+            border-radius: 10px;
+            letter-spacing: 0.1em;
+        }
+
+
+        .inputBox input:valid ~ span {
+            color: #2145f7;
+            border: 1px solid #2145f7;
+            background: #fff;
+            transform: translateX(25px) translateY(-7px);
+            font-size: 0.6em;
+            padding: 0 8px;
+            border-radius: 10px;
+            letter-spacing: 0.1em;
+        }
+
+        .inputBox input:focus,
+        .inputBox input:valid {
+            border: 1px solid #2145f7;
+        }
+
+        .inputBox svg {
+            position: absolute;
+            top: 15px;
+            left: 25px;
+            width: 25px;
+            padding: 2px 0;
+            padding-right: 8px;
+            color: gray;
+            border-right: 1px solid #2145f7;
+            font-size: 18px;
+        }
+
+    .sign-up-wrapper {
+        display: flex;
+        justify-content: center;
+    }
+
+    .inputwrapper {
+        /*border: 1px solid #2145f7;*/
+        padding: 25px;
+        width: 50%;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    }
+
+    .inputBox.row .otp input:focus ~ span,
+    .inputBox.row .otp input:valid ~ span {
+        color: #2145f7;
+        border: 1px solid #2145f7;
+        background: #000;
+        transform: translateX(25px) translateY(-7px);
+        font-size: 0.6em;
+        padding: 0 8px;
+        border-radius: 10px;
+        letter-spacing: 0.1em;
+    }
+
+    .submit-btn {
+        width: 100%;
+        margin-top: 15px;
+        padding: 8px;
+        border: none;
+        font-size: 22px;
+        border-radius: 8px;
+        background-color: #2044f7;
+        color: #fff;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .lebelcheck {
+        display: block;
+        text-align: left;
+        font-size: 18px;
+        font-weight: 500;
+        width: 100%;
+        color: #2044f7;
+    }
+
+    .CheckBox {
+        background: none;
+        /* width: 100%; */
+    }
+
+        .CheckBox .CheckBox-child {
+            border-radius: 8px;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            background-color: #fff;
+            padding: 12px 10px 12px 16px;
+            text-align: left;
+        }
+
+    .CheckBox-grandson-parent {
+        display: inline-grid;
+        grid-template-columns: repeat(3,70px);
+        text-align: left;
+        grid-gap: 45px;
+    }
+
+    .CheckBox-grandson {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+        .CheckBox-grandson span {
+            font-size: 18px;
+        }
+
+        .CheckBox-grandson input {
+            -ms-transform: scale(1.5); /* IE */
+            -moz-transform: scale(1.5);
+            -webkit-transform: scale(1.5); /* Safari and Chrome */
+            -o-transform: scale(1.5); /* Opera */
+            transform: scale(1.5);
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+    .facebook-hide,
+    .insta-hide,
+    .youtube-hide {
+        display: none;
+    }
+
+    .facebook-foll-hide,
+    .youtube-subs-hide,
+    .insta-foll-hide {
+        display: none;
+    }
+
+    @@media only scree and (max-width:1299px) {
+        .table-scroll-container {
+            overflow-x: auto;
+        }
+    }
+
+    @@media only screen and (min-width:1300px) {
+        .table-padding {
+            padding-left: 20%;
+        }
+
+        .table-padding-col {
+            overflow-x: auto;
+        }
+    }
+
+    @@media only screen and (max-width:992px) {
+        .inputwrapper {
+            width: 80%;
+        }
+
+        .CheckBox-grandson-parent {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+</style>
+
+<form asp-controller="Member" method="post" asp-action="Influencer" enctype="multipart/form-data">
+    <div class="container-fluid profile-middle mt-5">
+
+        <div class="container mt-5">
+            <div class="sign-up-wrapper text-center">
+                <div class="inputwrapper card">
+                    <div class="row">
+                        <div class="inputBox mt-2 col-lg-6">
+                            <input type="text" asp-for="Name" required="required">
+                            <input type="hidden" asp-for="Id" />
+                            <i class="fa-regular fa-user"></i>
+                            <span>Enter Your Name</span>
+                        </div>
+                        <div class="inputBox mt-2 col-lg-6">
+                            <input type="text" asp-for="Email" required="required">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>Email*</span>
+                        </div>
+                        <div class="inputBox mt-2 col-lg-6">
+                            @Html.DropDownListFor(m => m.CountryId, (IEnumerable<SelectListItem>)TempData["TaskTypeList"], "Select Country", new { @style = "line-height: 1;", @class = "form-control", @required = true })
+
+                            @*<input type="text" required="required">*@
+                            <i class="fa-solid fa-globe"></i>
+                            @* <span>Country*</span>*@
+                        </div>
+                        <div class="inputBox mt-2 col-lg-6">
+                            <input type="text" asp-for="Phoneno" required="required">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Mobile*</span>
+                        </div>
+                        <div class="inputBox mt-2 col-lg-6">
+                            <input type="text" asp-for="Yourinterest" required="required">
+                            <i class="fa-solid fa-face-smile"></i>
+                            <span>Your Interest*</span>
+                        </div>
+                        <div class="inputBox mt-2 col-lg-6">
+                            <input type="text" asp-for="Desccribechannel" required="required">
+                            <i class="fa-solid fa-face-smile"></i>
+                            <span>Describe Channel*</span>
+                        </div>
+                        <div class="CheckBox mt-2 col-lg-12">
+                            <div class="CheckBox-child">
+                                <label for="" class="lebelcheck">Select Channel*</label>
+                                <div class="CheckBox-grandson-parent">
+                                    <div class="CheckBox-grandson"><span>YouTube</span><input type="checkbox" class="youtube-show" onclick="ischeckboxCheck();"></div>
+                                    <div class="CheckBox-grandson"><span>Facebook</span><input type="checkbox" class="facebook-show" onclick="ischeckboxCheck();"></div>
+                                    <div class="CheckBox-grandson"><span>Instagram</span><input type="checkbox" class="instagram-show" onclick="ischeckboxCheck();"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="inputBox mt-2 col-lg-6 youtube-hide">
+                            <input type="text" asp-for="Youtubelink">
+                            <i class="fa-brands fa-youtube" style="color: rgb(205, 32, 31);"></i>
+                            <span>YouTube Link*</span>
+                        </div>
+                        <div class="inputBox mt-2 col-lg-6 youtube-subs-hide">
+                            <input type="text" asp-for="youtubeSubscriber">
+                            <i class="fa-brands fa-youtube" style="color: rgb(205, 32, 31);"></i>
+                            <span>YouTube Subscriber*</span>
+                        </div>
+                        <div class="inputBox mt-2 col-lg-6 facebook-hide">
+                            <input type="text" asp-for="FBlink">
+                            <i class="fa-brands fa-facebook" style="color: #1877F2;"></i>
+                            <span>Facebook Link*</span>
+                        </div>
+                        <div class="inputBox mt-2 col-lg-6 facebook-foll-hide">
+                            <input type="text" asp-for="FbFollwers">
+                            <i class="fa-brands fa-facebook" style="color: #1877F2;"></i>
+                            <span>Facebook Followers*</span>
+                        </div>
+                        <div class="inputBox mt-2 col-lg-6 insta-hide">
+                            <input type="text" asp-for="Instalink">
+                            <i class="fa-brands fa-instagram" style="color:  #DD2A7B;"></i>
+                            <span>Instagram Link*</span>
+                        </div>
+                        <div class="inputBox mt-2 col-lg-6 insta-foll-hide">
+                            <input type="text" asp-for="InstaFollowers">
+                            <i class="fa-brands fa-instagram" style="color: #1877F2;"></i>
+                            <span>Instagram Followers*</span>
+                        </div>
+
+                        <div class="inputBox mt-2 col-lg-6">
+                            <input type="text" asp-for="Audience" required="required">
+                            <i class="fa-solid fa-face-smile"></i>
+                            <span>Audience*</span>
+                        </div>
+                        @*<div class="col-lg-6 inputBox mt-2">
+                                <div class="row">
+                                    <div class="col-sm-6 otp">
+                                        <input type="text" required="required">
+                                        <i class="fa-solid fa-share"></i>
+                                        <span>OTP*</span>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <button class="btn btn-primary mt-2">Send OTP</button>
+                                    </div>
+                                </div>
+                            </div>*@
+                        <div class="col-lg-12">
+                            <button type="submit" class="submit-btn">Submit</button>
+                            <h5 style="color:red">@TempData["Registeredreg"]</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid mt-5">
+        <div class="container table-scroll-container">
+            <div class="table-padding">
+                <div class="table-padding-col">
+                    <table class="table table-bordered table-hover" id="dataTables-example2" style="width:100%">
+                        <thead class="thead-primary">
+                            <tr class="table-primary">
+                                <th scope="col">S.No</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email_Id</th>
+                                <th scope="col">Phone_No</th>
+                                <th scope="col" style="white-space:nowrap;">Your Interest</th>
+                                <th scope="col" style="white-space:nowrap;">Describe Channel</th>
+                                <th scope="col" style="white-space:nowrap;">Created Date</th>
+                                <th scope="col" style="white-space:nowrap;">YouTube Link</th>
+                                <th scope="col" style="white-space:nowrap;">Facebook Link</th>
+                                <th scope="col" style="white-space:nowrap;">Instagram Link</th>
+                                <th scope="col" style="white-space:nowrap;">Edit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{ int b = 1; }
+                            @if (Model.list != null)
+                            {
+                @foreach (var item in Model.list)
+                {
+<tr>
+    <td>
+        @b
+    </td>
+    <td align="left">
+        @item.Name
+    </td>
+    <td align="left">
+        @item.Email
+    </td>
+    <td align="left">
+        @item.Phoneno
+    </td>
+    <td align="center">
+        @item.Yourinterest
+    </td>
+    <td align="center">
+        @item.Desccribechannel
+    </td>
+    <td align="center">
+        @item.CreateDate
+    </td>
+    <td align="center">
+        @item.Youtubelink
+    </td>
+    <td align="center">
+        @item.FBlink
+    </td>
+    <td align="center">
+        @item.Instalink
+    </td>
+    <td>
+        <a class="btn btn-warning" onclick="fnEdit(@item.Id)">Edit</a>
+    </td>
+</tr>b = b + 1;
+                }}
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</form>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/jquery.min.js"></script>
+<script>
+    function ischeckboxCheck() {
+
+        const youtube_show = document.querySelector(".youtube-show");
+        const facebook = document.querySelector(".facebook-show");
+        const instagram_show = document.querySelector(".instagram-show");
+        let youtube_hide = document.querySelector(".youtube-hide");
+        let insta_hide = document.querySelector(".insta-hide");
+        let facebook_hide = document.querySelector(".facebook-hide");
+        let insta_foll_hide = document.querySelector(".insta-foll-hide");
+        let facebook_foll_hide = document.querySelector(".facebook-foll-hide");
+        let youtube_subs_hide = document.querySelector(".youtube-subs-hide");
+        if (youtube_show.checked) {
+            youtube_hide.style.display = "block";
+            youtube_subs_hide.style.display = "block";
+        }
+        else {
+            youtube_hide.style.display = "none";
+            youtube_subs_hide.style.display = "none";
+        }
+        if (facebook.checked) {
+            facebook_hide.style.display = "block";
+            facebook_foll_hide.style.display = "block";
+        }
+        else {
+            facebook_hide.style.display = "none";
+            facebook_foll_hide.style.display = "none";
+        }
+        if (instagram_show.checked) {
+            insta_hide.style.display = "block";
+            insta_foll_hide.style.display = "block";
+        }
+        else {
+            insta_hide.style.display = "none";
+            insta_foll_hide.style.display = "none";
+        }
+
+    }
+</script>
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example2').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+<script>
+    function fnEdit(Id) {
+        window.location.href = "/Member/Influencer?Id=" + Id + "";
+    }
+</script>

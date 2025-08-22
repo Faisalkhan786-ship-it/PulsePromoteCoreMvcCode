@@ -1,0 +1,173 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "UserDetails";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+<style>
+    .form-group button {
+        margin-top: 10px;
+    }
+
+
+    .form-group .form-control {
+        margin-bottom: 10px;
+    }
+</style>
+@*<script>
+        $(document).ready(function () {
+            $('#dataTables-example').DataTable({
+                responsive: true
+            });
+        });
+    </script>*@
+
+<form asp-controller="UsaAdmin" asp-action="UserDetails">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel-title">
+                        <h4>Users Details list </h4>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4" style="margin-bottom:10px">
+                            @Html.DropDownList("PacakageId", (IEnumerable<SelectListItem>)TempData["TaskTypeList"], "Select Task Type", new { @class = "form-control", style = "width:100%; ", @required = true, onchange = "fnchangelevel(this.value)" })
+                            <input type="hidden" asp-for="PacakageId" name="PacakageId" value="@Model.PacakageId" />
+                        </div>
+                    </div>
+                    <div id="divView">
+                        @Html.Partial("_UserDetails")
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+
+<script>
+    function fnchangelevel(selectedValue) {
+        // Call the server-side action using AJAX
+        $.ajax({
+            type: "GET",
+            url: "/UsaAdmin/TaskMasterUsersDetails",
+            data: { selectedValue: selectedValue },
+            success: function (result) {
+                // Handle the server response if needed
+                $("#divView").html(result);
+                console.log(result);
+            },
+            error: function (error) {
+                // Handle errors if any
+                console.log(error);
+            }
+        });
+    }
+</script>
+
+
+<script>
+    function fnAproved(SId, PacakageId) {       
+        var r = confirm("Are you sure for Aproved this records ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/ApprovedContact?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Approved Record successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'UserDetails'
+            },
+            error: function () {
+                alert('Some Error To Approved Task.');
+            }
+        });
+    }
+</script>
+
+
+<script>
+    function fnAprovedQuery(SId, PacakageId) {
+        var r = confirm("Are you sure for Aproved this records ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            //url: '/UsaAdmin/ApprovedQuery?Id=' + SId + PacakageId + '',
+            url: '/UsaAdmin/ApprovedQuery?Id=' + SId + '&PacakageId=' + PacakageId,
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Approved Record successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'UserDetails'
+            },
+            error: function () {
+                alert('Some Error To Approved Task.');
+            }
+        });
+    }
+</script>
+
+
+<script>
+    function fndeletequery(SId) {
+        var r = confirm("Are you sure for delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/DeleteTaskByIdQuey?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task deleted successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'UserDetails'
+            },
+            error: function () {
+                alert('Some Error To Delete Task.');
+            }
+        });
+    }
+</script>
+
+<script>
+    function fndeleteContact(SId) {
+        var r = confirm("Are you sure for delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/DeleteTaskByContact?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task deleted successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'UserDetails'
+            },
+            error: function () {
+                alert('Some Error To Delete Task.');
+            }
+        });
+    }
+</script>
+

@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "OTP";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+
+<section class="offer-dedicated-body mt-4 mb-4 pt-2 pb-2">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 text-center pt-5 pb-5">
+                <img class="img-fluid mb-5" style="width: 129px;" src="~/images/thanks.png" alt="404">
+                <h1 class="mt-2 mb-2 text-success">Congratulations!</h1>
+                <p class="mb-5">You have successfully registered </p>
+                <a class="btn btn-primary btn-lg" href="@Url.Action("signin","Home")">Login Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section pt-5 pb-5 text-center bg-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <h5 class="m-0">Your Login Id --  @TempData["Email"]</h5>
+                <h5 class="m-0">Your Password --  @TempData["Password"]</h5>
+            </div>
+        </div>
+    </div>
+</section>
+
+

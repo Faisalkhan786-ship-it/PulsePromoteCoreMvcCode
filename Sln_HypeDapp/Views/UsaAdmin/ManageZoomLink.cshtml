@@ -1,0 +1,188 @@
+﻿@model BussinessLogicLayer.UserModels.ManageZoomLinkModel
+@{
+    ViewData["Title"] = "ManageZoomLink";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+<div class="content-wrapper">
+    <section class="content">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12">
+                <div class="panel panel-bd lobidrag">
+                    <div class="panel-heading">
+                        <div class="panel-title">
+                            <h4>Manage Zoom</h4>
+                        </div>
+                    </div>
+                    <form method="post">
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <div class="panel-title">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Select Date :</label>
+                                                @Html.TextBoxFor(m => m.ZoomDate, new { @class = "form-control", @type = "date", @placeholder = "Select Date", @required = "required" })
+                                                @Html.HiddenFor(m => m.ID, new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Zoom Time : </label>
+                                                <input type="time" id="Timex" asp-for="Timex" name="Timex" class="form-control" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Subject : </label>
+                                                @Html.TextBoxFor(m => m.Subject, new { @class = "form-control", @placeholder = "Enter Subject ", @required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Meeting Type</label>
+                                                <select name="Mtype" asp-for="Mtype" class="form-control" id="ordertype" required>
+                                                    <option value="1">Course Session</option>
+                                                    <option value="2">Weekly Live Session</option>
+                                                    <option value="3">Webinar</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Enter Meeting Session Link</label>
+                                                @Html.TextBoxFor(m => m.ZoomLink, new { @class = "form-control", @placeholder = "Enter Zoom Link", @required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Enter Zoom Meeting Id</label>
+                                                @Html.TextBoxFor(m => m.MeetingId, new { @class = "form-control", @placeholder = "Enter Zoom Meeting ID", @required = "required" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="exampleInputEmail1">Enter Zoom Meeting Password</label>
+                                                @Html.TextBoxFor(m => m.MeetingPwd, new { @class = "form-control", @placeholder = "Enter Zoom Meeting Password", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="emailID">Description </label>
+                                                @Html.TextAreaFor(m => m.Description, new { @class = "form-control", @placeholder = "Enter Zoom Video Session Link", maxlength = "40", @required = "required" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <input type="submit" value="submit" Style="background-color: #0047d8;" class="btn btn-success" />
+                                            <br />
+                                            <p class="temp" style="font-size:15px; color:red"> @TempData["Message"] </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="panel-body" style="overflow:auto">
+                        <div class="panel-body" style="overflow:auto">
+                            <table class="table table-bordered my-table" id="dataTables-example" style="overflow:auto">
+                                <thead>
+                                    <tr class="bg-pale-dark">
+                                        <th style="text-align:center">Sr.No.</th>
+                                        <th style="text-align:center">Action</th>
+                                        <th style="text-align:center">Action</th>
+                                        <th style="text-align:center">Zoom Date</th>
+                                        <th style="text-align:center">Time</th>
+                                        <th style="text-align:center">Subject</th>
+                                        <th style="text-align:center">Zoom Link</th>
+                                        <th style="text-align:center">Meeting ID</th>
+                                        <th style="text-align:center">Meeting Password</th>
+                                        <th style="text-align:center">Zoom VideoSession Link</th>
+                                        <th style="text-align:center">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    @{ int a = 1;}
+                                    @if (Model.list != null)
+                                    {
+                                        @foreach (var item in Model.list)
+                                        {
+                                            <tr>
+                                                <td style="text-align:center">@a</td>
+                                                <td style="text-align:center">
+
+                                                    <button style="font-size: 10px;" type="button" class="btn btn-primary btn-sm" onclick="fnEditmanagezoomlink(@item.ID);">Edit </button>
+
+                                                </td>
+                                                <td style="text-align:center">
+
+                                                    <button type="button" class="btn btn-primary btn-sm" onclick="fnDeletmanagezoomlink(@item.ID);">Delete</button>
+
+                                                </td>
+                                                <td style="text-align:center">@item.ZoomDate</td>
+                                                <td style="text-align:center">@item.Timex</td>
+                                                <td style="text-align:center"> @item.Subject  </td>
+                                                <td style="text-align:center">@item.ZoomLink</td>
+                                                <td style="text-align:center">@item.MeetingId</td>
+                                                <td style="text-align:center">@item.MeetingPwd</td>
+                                                <td style="text-align:center"> @item.ZoomVideoSessionLink  </td>
+                                                <td style="text-align:center"> @item.Description  </td>
+
+                                            </tr>
+                                            a++;
+                                        }}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- /.row -->
+    </section>
+
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    function fnEditmanagezoomlink(ID) {
+        window.location.href = "/UsaAdmin/ManageZoomLink?ID=" + ID + "";
+        window.location.href = "/Member/AccStatementCoin?TransType=" + transtype + "";
+    }
+    function fnDeletmanagezoomlink(ID) {
+        window.location.href = "/UsaAdmin/ManageZoomLinkDelete?ID=" + ID + "";
+    }
+
+</script>
+
+<script>
+    function fnValidate() {
+
+        var type = $("#Mtype option:selected").val();
+        if (type == "" || type == undefined || type == 0) {
+            alert("Please select Meeting Type");
+            $("#Mtype").focus();
+            return false;
+        }
+        return true
+</script>
+
+
+

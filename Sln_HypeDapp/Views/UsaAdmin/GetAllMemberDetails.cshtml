@@ -1,0 +1,126 @@
+﻿@model Sln_HypeDapp.Controllers.UsaAdminController.TaskMasterModel
+@{
+    ViewData["Title"] = "Task Master";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+
+<style>
+    .btn-success {
+        background-color: #e1e6ef;
+        border-color: #ed1a21;
+    }
+    
+</style>
+<style>
+    a {
+        color: #000000;
+        text-decoration: none;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+
+<form asp-controller="UsaAdmin" asp-action="GetAllMemberDetails" method="post">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="panel panel-bd lobidrag">
+                                <div class="panel-heading">
+                                    <div class="panel-title">
+                                        <h4>All Members Records</h4>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-lg-3" id="myDropdown">
+                                                @Html.DropDownList("RegDate", (IEnumerable<SelectListItem>)TempData["TaskTypeLists"], "Select Reg Date", new { @class = "form-control", @required = true, onchange = "fnchangelevel(this.value)" })
+                                            </div>
+                                                <a class="btn btn-warning">Total Record : @TempData["lblAllrecord"]</a>
+                                                <a class="btn btn-primary" href="@Url.Action("GetAllMemberDetails","UsaAdmin")">Refresh</a>
+                                                    <a class="btn btn-green" href="@Url.Action("Exporttoexcel","UsaAdmin")">Export TO Excell</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="divView">
+                            @Html.Partial("_AllDateWiseRecords")
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+
+
+<script>
+    function fnchangelevel(selectedValue) {
+        // Call the server-side action using AJAX
+        $.ajax({
+            type: "GET",
+            url: "/UsaAdmin/TaskMasterAllDetails", // Replace YourController and YourAction with actual names
+            data: { selectedValue: selectedValue },
+            success: function (result) {
+                // Handle the server response if needed
+                $("#divView").html(result);
+                console.log(result);
+            },
+            error: function (error) {
+                // Handle errors if any
+                console.log(error);
+            }
+        });
+    }
+</script>
+
+<script>
+    function isNumberKey(evt) {
+        var charCode = (evt.which) ? evt.which : evt.keyCode;
+        if (charCode == 46 || charCode > 31 && (charCode < 48 || charCode > 57)) {
+            evt.preventDefault();
+            return false;
+        }
+        return true;
+    }
+</script>
+
+<script>
+    function fnComment(Id) {
+        window.location.href = "/UsaAdmin/CommentMaster?TaskId=" + Id + "";
+    }
+</script>
+
+<script>
+    function fnEdit(Id) {
+        //alert(Id);
+        window.location.href = "/UsaAdmin/TaskMaster?Id=" + Id + "";
+
+
+    }
+
+
+</script>
+
+
+
+

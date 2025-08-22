@@ -1,0 +1,566 @@
+﻿@model BussinessLogicLayer.UserModels.TaskModel
+@{
+    ViewData["Title"] = "BuyPacakage";
+}
+<!DOCTYPE html>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage User Order</title>
+<link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<script src="js/jquery.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+<style>
+
+    body {
+        background: linear-gradient(90deg, #fff,#84a0e9);
+    }
+
+    .manage-order-design {
+        display: flex;
+        gap: 20px;
+    }
+
+    .manage-order-design_left {
+        width: 40%;
+        background-color: #fff;
+        box-shadow: rgba(0, 0, 0,0.4) 0px 5px 10px;
+        border-radius: 10px;
+        padding: 15px 15px 15px 15px;
+    }
+
+    .manage-order-design_right {
+        width: 60%;
+        background-color: #fff;
+        box-shadow: rgba(0, 0, 0,0.4) 0px 5px 10px;
+        border-radius: 10px;
+    }
+
+    .common_class label {
+        display: block;
+        margin-top: 10px;
+        font-family: "Roboto", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .common_class select,
+    .common_class input {
+        width: 100%;
+        margin-top: 10px;
+        padding: 7px;
+        border: 1px solid #ccc;
+        outline: none;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .common_class select {
+        font-weight: 600;
+    }
+
+    ._submit-button input {
+        padding: 5px 40px;
+        background: #4b86de;
+        border: none;
+        border-radius: 6px;
+        color: #fff;
+        font-size: 18px;
+        text-transform: uppercase;
+        font-weight: 500;
+    }
+
+    .edit_button,
+    .delete_button {
+        border: none;
+        padding: 10px 25px;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: "Roboto", sans-serif;
+        color: #fff;
+    }
+
+    .edit_button {
+        background: #1da71d;
+    }
+
+    .delete_button {
+        background: #ff004f;
+    }
+
+    .proceed_button- {
+        width: 100%;
+    }
+
+    .grand_button input {
+        padding: 7px;
+        font-size: 14px;
+        font-weight: 500;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .grand_button label {
+        font-size: 18px;
+        font-weight: 600;
+        font-family: "Roboto", sans-serif;
+    }
+
+    .proceed_button- .my_buttons {
+        float: right;
+    }
+
+    .next_button {
+        margin-top: 10px;
+    }
+
+        .next_button button {
+            float: right;
+            border: none;
+            padding: 8px 20px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 6px;
+            background: #1f5dd4;
+            color: #fff;
+        }
+
+    ._name_parent {
+        display: flex;
+        gap: 10%;
+    }
+
+    .fname_ {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .fname_notice {
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+    }
+
+    ._type-select {
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+    }
+
+    ._category-select {
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+    }
+
+    @@media only screen and (min-width:1200px) {
+        .my-container.container {
+            max-width: 100% !important;
+        }
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+
+
+
+
+<div class="container-fluid" style="background-color: #fff; border-bottom: 1px solid #396df2;">
+    <div class="container">
+        <div class="header-logo-pulse">
+            <h1 style="color:red">Manage Order</h1>
+        </div>
+    </div>
+</div>
+<div class="container-fluid mt-5">
+    <div class="container my-container">
+        <div class="manage-order-design">
+            <div class="manage-order-design_left pe-2 ps-2">
+                <form asp-controller="Member" asp-action="ManageOrder" method="post">
+                    <div class="_name-f common_class">
+                        <div class="_name_parent">
+                            <div class="fname_">
+                                <label>Name*</label>
+                                <input type="text" asp-for="Name" name="Name" value="@Model.Name" required="required" />
+                                <input type="hidden" asp-for="Id" name="Id" value="@Model.Id" />
+                                <input type="hidden" asp-for="SystemId" name="SystemId" value="@Model.SystemId" />
+                            </div>
+                            <div class="fname_notice">
+                                <label>Mobile No*</label>
+                                <input type="text" asp-for="MobileNo" name="MobileNo" value="@Model.MobileNo" required="required" maxlength="10" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="_price common_class">
+                        <label>Email*</label>
+                        <input type="text" asp-for="Emailid" name="Emailid" value="@Model.Emailid" required="required" />
+                    </div>
+                    <div class="_quantity common_class">
+                        <label>Address*</label>
+                        <input type="text" asp-for="Address" name="Address" value="@Model.Address" required="required" />
+                    </div>
+
+                    <div class="_name-f common_class">
+                        <div class="_name_parent">
+                            <div class="fname_">
+                                <label>Url-1*</label>
+                                <input type="text" asp-for="URL1" name="URL1" value="@Model.URL1" required="required" />
+                            </div>
+                            <div class="fname_notice">
+                                <label>Url-2*</label>
+                                <input type="text" asp-for="URL2" name="URL2" value="@Model.URL2" required="required" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="_name-f common_class">
+                        <div class="_name_parent">
+                            <div class="_category-select common_class">
+
+                                @if (Model.Services != null)
+                                {
+                                    <label>
+                                        Servic*
+                                    </label>
+                                    <div class="_type-select common_class">
+                                        <input value="@Model.Services" readonly />
+                                    </div>
+                                }
+                                else
+                                {
+                                    <label>
+                                        Select Services*
+                                    </label>
+                                    <div>
+                                        <select id="categories" name="CategoryName" required="required">
+                                            <option value="@Model.servicetype" required="required">Select Category</option>
+                                        </select>
+                                    </div>
+                                }
+
+                            </div>
+                            @if (Model.Views != null)
+                            {
+                                <div class="_type-select common_class">
+                                    <label> Services Type*</label>
+                                    <input readonly value="@Model.Views" required="required" />
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="_type-select common_class">
+                                    <label>
+                                        Select Type*
+                                    </label>
+                                    <div>
+                                        <select id="packages" name="PID" disabled required="required">
+                                            <option value="@Model.Service" required="required">Select Package</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                    <div class="_name-f common_class">
+                        <div class="_name_parent">
+                            <div class="fname_notice">
+                                <label>Total Amount*</label>
+                                <input type="text" asp-for="TotalAmount" name="TotalAmount" value="@Model.TotalAmount" required="required" />
+                            </div>
+                            <div class="_total-amount fname_">
+                                <div class="_name-f common_class">
+                                    <div class="_name_parent">
+                                        @if (Model.YoutubeServicesCharge != null)
+
+                                        {
+                                            <div id="packageDetails">
+                                                <label for="packagePrice">Price*</label>
+                                                <input value="@Model.YoutubeServicesCharge" readonly>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div id="packageDetails">
+                                                <label for="packagePrice">Price*</label>
+                                                <input type="text" asp-for="Price" name="Price" value="@Model.Price" required="required" id="packagePrice" readonly>
+                                            </div>
+                                        }
+                                        <div class="fname_notice">
+                                            <label>Quantity*</label>
+                                            <input type="text" asp-for="Quantity" name="Quantity" value="@Model.Quantity" required="required" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="_submit-button mt-2">
+                        <input type="submit" value="Add" />
+                        <a class="btn btn-warning" style="margin-left:10px; margin-top:10px" href="@Url.Action("ManageOrder","member")">Refresh</a>
+                    </div>
+                </form>
+
+            </div>
+            <div class="manage-order-design_right pe-2 ps-2">
+                <h3 style="color:red">Enter Email Check previous Order Details</h3>
+                <form asp-action="ManageOrder" asp-controller="Member" method="post">
+                    <div class="fname_" style="display:flex;">
+                        Email* <input type="text" asp-for="EmailidChcek" name="EmailidChcek" value="@Model.EmailidChcek" required="required" />
+                        <div class="_submit-button mt-2">
+                            <input type="submit" value="Add" />
+                        </div>
+                    </div>
+                </form>
+                <table class="table table-bordered table-hover" id="dataTables-example" style="width:100%">
+
+
+                    <thead>
+                        <tr>
+                            <th scope="col">SR</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Mobile No</th>
+                            <th scope="col">Service</th>
+                            <th scope="col">URL</th>
+                            <th scope="col">TotalAmount</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Action</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int a = 1;}
+                        @if (Model.tasklist != null)
+                        {
+                            foreach (var item in Model.tasklist)
+                            {
+                                <tr>
+                                    <td>
+                                        <label>@a</label>
+                                    </td>
+                                    <td>@item.Name</td>
+                                    <td>@item.Emailid</td>
+                                    <td>@item.MobileNo</td>
+                                    <td>@item.Service</td>
+                                    <td>@item.URL1</td>
+                                    <td>@item.TotalAmount</td>
+                                    <td>@item.CreateDate</td>
+                                    <td>
+                                        <a class="btn btn-warning" onclick="fnEdit(@item.Id)">Edit</a>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-danger" onclick="fnDelete(@item.Id)">Delete</a>
+                                    </td>
+                                </tr>
+                                a = a + 1;
+                            }
+                        }
+
+                    </tbody>
+                </table>
+                <div class="proceed_button- mt-2">
+                    <div class="my_buttons">
+                        <div class="grand_button">
+                            <label>Grand Total:</label>
+                            <input type="text" value="4000" readonly />
+                        </div>
+                        <div class="text-center mt-5">
+                            <button id="rzp-button1" class="btn btn-success">Click to Pay</button>
+                        </div>
+                        @*</form>*@
+                        <form action="/Member/PaymentSuccess" method="post" name="razorpayForm">
+                            <input id="razorpay_payment_id" type="hidden" name="razorpay_payment_id" />
+                            <input id="razorpay_order_id" type="hidden" name="razorpay_order_id" />
+                            <input id="razorpay_signature" type="hidden" name="razorpay_signature" />
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+        document.getElementById('rzp-button1').onclick = function (e) {
+            e.preventDefault();
+
+            // Fetch the order details from the server
+            fetch('/Member/CreateOrder')
+                .then(response => response.json())
+                .then(data => {
+                    var options = {
+                        "key": "rzp_test_ZY3DEVp6Zz5dYT", // Enter the Key ID generated from the Dashboard
+                        //"key": "rzp_live_mVLMxX0DelutgO", // Enter the Key ID generated from the Dashboard
+                        "amount": data.Amount, // Amount is in currency subunits. Default currency is INR.
+                        "currency": "INR",
+                        "name": "pulse Promote",
+                        "description": "Buy Package",
+                        "order_id": data.OrderId,
+                        "handler": function (response) {
+                            document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+                            document.getElementById('razorpay_order_id').value = response.razorpay_order_id;
+                            document.getElementById('razorpay_signature').value = response.razorpay_signature;
+                            document.razorpayForm.submit();
+                        },
+                        "prefill": {
+                            "name": "@Html.DisplayFor(model => model.Name)",
+                            "email": "@Html.DisplayFor(model => model.EmaiId)",
+                            "contact": "@Html.DisplayFor(model => model.Mobile)"
+                        },
+                        "notes": {
+                            "address": "Customer Address"
+                        },
+                        "theme": {
+                            "color": "#3399cc"
+                        }
+                    };
+                    var rzp1 = new Razorpay(options);
+                    rzp1.open();
+                })
+                .catch(error => {
+                    console.error('Error fetching order:', error);
+                });
+        };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.min.js"></script>
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+<script src="~/datatables/js/dataTables.responsive.js"></script>
+
+
+<script>
+    function fnchangelevel(selectedValue) {
+        $.ajax({
+            type: "GET",
+            url: "/Member/TaskMasterDetails",
+            data: { selectedValue: selectedValue },
+            success: function (result) {
+                $("#divView").html(result);
+                console.log(result);
+            },
+            error: function (error) {
+                // Handle errors if any
+                console.log(error);
+            }
+        });
+    }
+</script>
+
+<script>
+    function fnchangelevelSub(selectedValue) {
+        $.ajax({
+            type: "GET",
+            url: "/Member/TaskMasterDetailsSub",
+            data: { selectedValue: selectedValue },
+            success: function (result) {
+                $("#divView").html(result);
+                console.log(result);
+            },
+            error: function (error) {
+                // Handle errors if any
+                console.log(error);
+            }
+        });
+    }
+</script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function () {
+        // Load categories
+        $.getJSON('/Member/GetCategories', function (data) {
+            $.each(data, function (index, item) {
+                $('#categories').append($('<option>', {
+                    value: item.CatID,
+                    text: item.CategoryName
+                }));
+            });
+        });
+
+        // Load packages based on selected category
+        $('#categories').change(function () {
+            var catID = $(this).val();
+            $('#packages').empty().append('<option value="">Select Package</option>').prop('disabled', true);
+            if (catID) {
+                $.getJSON('/Member/GetPackages', { catid: catID }, function (data) {
+                    $.each(data, function (index, item) {
+                        $('#packages').append($('<option>', {
+                            value: item.PID,
+                            text: item.Name
+                        }));
+                    });
+                    $('#packages').prop('disabled', false);
+                });
+            }
+        });
+
+        // Show package details on package selection
+        $('#packages').change(function () {
+            var packageID = $(this).val();
+            if (packageID) {
+                $.getJSON('/Member/GetPackageById', { id: packageID }, function (data) {
+                    if (data) {
+                        $('#packageDetails').show();
+                        $('#packageName').val(data.Name);
+                        $('#packagePrice').val(data.Price);
+                    } else {
+                        $('#packageDetails').hide();
+                    }
+                });
+            } else {
+                $('#packageDetails').hide();
+            }
+        });
+    });
+</script>
+<script>
+    function fnEdit(Id) {
+        window.location.href = "/Member/ManageOrder?Id=" + Id + "";
+    }
+</script>
+
+
+<script>
+    function fnDelete(SId) {
+        var r = confirm("Are you sure for delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/Member/DeleteTaskById?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task deleted successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'ManageOrder'
+            },
+            error: function () {
+                alert('Some Error To Delete Task.');
+            }
+
+
+        });
+    }
+</script>

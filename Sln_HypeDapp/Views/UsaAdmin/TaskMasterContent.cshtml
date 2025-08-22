@@ -1,0 +1,679 @@
+﻿@model BussinessLogicLayer.UserModels.ContentModel
+@{
+    ViewData["Title"] = "TaskMasterContent";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<style>
+
+
+    tr.bg-pale-dark th {
+        white-space: nowrap;
+    }
+
+    .btn-success {
+        background-color: #198754 !important;
+        border-color: #198754 !important;
+    }
+
+    a {
+        color: #000000;
+        text-decoration: none;
+    }
+
+    .from-container {
+        padding: 15px;
+        border-radius: 4px;
+        background-color: #edf2f8;
+        /* background-color: #fff; */
+    }
+
+    .selection select {
+        width: 50%;
+        padding: 8px 15px;
+        outline: none;
+        border: 1px solid #3f81e5;
+        border-radius: 4px;
+        color: #626262;
+    }
+
+    .image_upload {
+        width: 100%;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .uploaded_image {
+        width: 49%;
+    }
+
+        .uploaded_image input,
+        .uploaded_image textarea {
+            width: 100%;
+            padding: 8px 15px;
+            outline: none;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            color: #626262;
+            margin-top: 5px;
+        }
+
+            .uploaded_image input[type="file"] {
+                background-color: #fff;
+            }
+
+        .uploaded_image label {
+            display: block;
+            width: 50%;
+        }
+
+    .textareal_select {
+        display: flex;
+        gap: 10px;
+        flex-direction: column;
+        margin-top: 10px;
+    }
+
+        .textareal_select textarea {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            color: #626262;
+            padding: 8px 15px;
+            outline: none;
+            width: 99.5%;
+        }
+
+    label {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .box-design {
+        padding: 15px;
+        /* box-shadow: rgba(0, 0, 0, 0.4) 0px 5px 10px; */
+        background-color: #fff;
+        border-radius: 8px;
+    }
+
+    .submit-fresh {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-top: 15px
+    }
+
+        .submit-fresh input {
+            width: 150px;
+            padding: 7px 10px;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            color: #fff;
+            background-color: #3f81e5;
+            border-radius: 5px;
+        }
+
+            .submit-fresh input[type="button"] {
+                background-color: rgb(41 181 95);
+            }
+</style>
+
+
+<div class="content-wrapper">
+    <section class="content">
+        <div class="form-heading-form" style="border:1px solid #ccc; border-radius:6px;">
+            <form enctype="multipart/form-data" asp-controller="UsaAdmin" asp-action="TaskMasterContent" method="post">
+                <div class="heading-in" style="padding: 10px 5px 10px 5px; background: #f4f9f3; color: #000; border-radius: 6px 6px 0px 0px; border-bottom: 1px solid #ccc;">
+                    <h4>Add User Youtube Content</h4>
+                </div>
+                <div class="from-container">
+                    <div class="selection">
+                        @Html.DropDownList("PackageName", (IEnumerable<SelectListItem>)TempData["TaskTypeList"], "Select Task Type", new { @class = "form-control", @required = true, onchange = "fnchangelevel(this.value)" })
+                    </div>
+                    <hr>
+                    <div class="image_upload">
+                        <div class="uploaded_image">
+                            <label for="">Upload Social Media Image</label>
+                            <input type="file" class="floating-input form-control " style=" line-height: 1; padding: 6px;" asp-for="ImageBase64" name="ImageBase64" id="proffileUpload">
+                            <input type="hidden" asp-for="Image" id="Image" name="Image" value="@Model.Image" />
+                        </div>
+                        <div class="uploaded_image">
+                            <label for="">Content Heading-1</label>
+                            <input type="text" asp-for="ContentHeading1" value="@Model.ContentHeading1" name="ContentHeading1" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                        </div>
+                    </div>
+                    <div class="textareal_select">
+                        <label for="">Content-1</label>
+                        <textarea asp-for="Content1" value="@Model.Content1" name="Content1" id="Content1" class="form-control" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                    </div>
+                    <hr>
+                    @*ek aur heading ayega yaha per heading-2*@
+
+                    <div class="textareal_select">
+                        <label for="">Content Heading</label>
+                        <textarea asp-for="ContentHeading2" value="@Model.ContentHeading2" name="ContentHeading2" rows="1"></textarea>
+                    </div>
+                    <hr>
+                    <div class="image_upload box-design">
+                        <div class="uploaded_image">
+                            <label for="">Content Heading-1</label>
+                            <input type="text" asp-for="ContentHeading3" value="@Model.ContentHeading3" name="ContentHeading3" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                            <label for="">Content-1</label>
+                            <textarea asp-for="Content2" value="@Model.Content2" name="Content2" class="form-control" id="Content2" placeholder="Enter Content" rows="3" cols="4"></textarea>
+
+                        </div>
+                        <div class="uploaded_image">
+                            <label for="">Content Heading-2</label>
+                            <input type="text" asp-for="ContentHeading4" value="@Model.ContentHeading4" name="ContentHeading4" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                            <label for="">Content-2</label>
+                            <textarea asp-for="Content3" value="@Model.Content3" id="Content3" name="Content3" class="form-control" placeholder="Enter Content" rows="3" cols="4"></textarea>
+                        </div>
+                        <div class="uploaded_image">
+                            <label for="">Content Heading-3</label>
+                            <input type="text" asp-for="ContentHeading5" value="@Model.ContentHeading5" name="ContentHeading5" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                            <label for="">Content-3</label>
+                            <textarea asp-for="Content4" id="Content4" name="Content4" value="@Model.Content4" class="form-control" placeholder="Enter Content" rows="3" cols="4"></textarea>
+                        </div>
+                        <div class="uploaded_image">
+                            <label for="">Content Heading-4</label>
+                            <input type="text" asp-for="ContentHeading6" value="@Model.ContentHeading6" name="ContentHeading6" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                            <label for="">Content-4</label>
+                            <textarea asp-for="Content5" id="Content5" value="@Model.Content5" name="Content5" class="form-control" placeholder="Enter Content" rows="3" cols="4"></textarea>
+                        </div>
+                        <div class="uploaded_image">
+                            <label for="">Content Heading-5</label>
+                            <input type="text" asp-for="ContentHeading7" value="@Model.ContentHeading7" name="ContentHeading7" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                            <label for="">Content-5</label>
+                            <textarea asp-for="Content6" value="@Model.Content6" id="Content6" name="Content6" class="form-control" placeholder="Enter Content" rows="3" cols="4"></textarea>
+                        </div>
+                        <div class="uploaded_image">
+                            <label for="">Content Heading-6</label>
+                            <input type="text" asp-for="ContentHeading8" value="@Model.ContentHeading8" name="ContentHeading8" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                            <label for="">Content-6</label>
+                            <textarea asp-for="Content7" id="Content1" value="@Model.Content7" name="Content7" class="form-control" placeholder="Enter Content" rows="3" cols="4"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="from-container mt-5">
+                    <div class="textareal_select">
+                        <label for="">Content Heading</label>
+                        <textarea asp-for="ContentHeading9" value="@Model.ContentHeading9" name="ContentHeading9" rows="1"></textarea>
+                    </div>
+                    <hr>
+                    <div class="image_upload box-design">
+                        <div class="uploaded_image">
+                            <label for="">Content Heading-1</label>
+                            <input type="text" asp-for="ContentHeading10" value="@Model.ContentHeading10" name="ContentHeading10" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                            <label for="">Content-1</label>
+                            <textarea asp-for="Content8" id="Content8" value="@Model.Content8" name="Content8" class="form-control" placeholder="Enter Content" rows="3" cols="4"></textarea>
+                        </div>
+                        <div class="uploaded_image">
+                            <label for="">Content Heading-2</label>
+                            <input type="text" asp-for="ContentHeading11" value="@Model.ContentHeading11" name="ContentHeading11" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+
+                            <label for="">Content-2</label>
+                            <textarea asp-for="Content9" id="Content9" value="@Model.Content9" name="Content9" class="form-control" placeholder="Enter Content" rows="3" cols="4"></textarea>
+                        </div>
+                        <div class="uploaded_image">
+                            <label for="">Content Heading-3</label>
+                            <input type="text" asp-for="ContentHeading12" value="@Model.ContentHeading12" name="ContentHeading12" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+
+                            <label for="">Content-3</label>
+                            <textarea asp-for="Content10" id="Content10" value="@Model.Content10" name="Content10" class="form-control" placeholder="Enter Content" rows="3" cols="4"></textarea>
+                        </div>
+                        <div class="uploaded_image">
+                            <label for="">Content Heading-4</label>
+                            <input type="text" asp-for="ContentHeading13" value="@Model.ContentHeading13" name="ContentHeading13" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+
+                            <label for="">Content-4</label>
+                            <textarea asp-for="Content11" id="Content11" name="Content11" value="@Model.Content11" class="form-control" placeholder="Enter Content" rows="3" cols="4"></textarea>
+
+                        </div>
+                        <div class="uploaded_image">
+                            <label for="">Content Heading-5</label>
+                            <input type="text" asp-for="ContentHeading14" value="@Model.ContentHeading14" name="ContentHeading14" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                            <label for="">Content-5</label>
+                            <textarea asp-for="Content12" id="Content1" name="Content12" value="@Model.Content12" class="form-control" placeholder="Enter Content" rows="3" cols="4"></textarea>
+                            <input type="hidden" asp-for="Id" id="Id" name="Id" value="@Model.Id" />
+                        </div>                    
+                    </div>
+                    @if (Convert.ToInt32(Model.Id) != 0)
+                    {
+                        <div class="submit-fresh mt-3">
+                            <input type="submit" value="Update" formmethod="post" asp-action="TaskMasterContent" asp-controller="UsaAdmin">
+                            <a class="btn btn-primary" href="@Url.Action("TaskMasterContent","UsaAdmin")">Refresh</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="submit-fresh mt-3">
+                            <input type="submit" value="Submit" formmethod="post" asp-action="TaskMasterContent" asp-controller="UsaAdmin">
+                            <a class="btn btn-primary" href="@Url.Action("TaskMasterContent","UsaAdmin")">Refresh</a>
+                        </div>
+                    }
+                </div>
+
+            </form>
+            <div id="divView mt-3">
+                <div class="box box-primary">
+                    <div class="panel-body">
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <h4> Ads Contents List </h4>
+                            </div>
+                        </div>
+                        <div class="panel-body" style="overflow:auto;">
+                            <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                                <thead>
+                                    <tr class="bg-pale-dark">
+                                        <th style="text-align:center;width:10px">Sr.No.</th>
+                                        <th style="text-align:center">Action</th>
+                                        <th style="text-align:center">Pacakage Name</th>
+                                        <th style="text-align:center">Entrydate</th>
+                                        <th style="text-align:center">ContentHeading1</th>
+                                        <th style="text-align:center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    @{
+                                        int a = 1;
+                                    }
+                                    @if (Model.list != null)
+                                    {
+                                        foreach (var item in Model.list)
+                                        {
+                                            <tr>
+                                                <td style="text-align:center;width:10px">@a</td>
+                                                <td style="text-align:center">
+                                                    <a class="btn btn-info btn-xs" onclick="fnEdit(@item.Id )"><i class="fa fa-pencil"></i></a>
+                                                </td>
+                                                <td style="text-align:center"> @item.ContentPacakageName</td>
+                                                <td style="text-align:center">@item.CreatedDate</td>
+                                                <td style="text-align:center">@item.ContentHeading1</td>
+                                                <td style="text-align:center">
+                                                    <button style="margin-left: 13px;" type="button" id="catid_@item.Id" class="btn btn-danger" onclick="fndelete(@item.Id)"><i class="fa fa-trash-o"></i></button>
+                                                </td>
+                                            </tr>
+                                            a++;
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--<div class="row">
+        <div class="col-xs-12 col-sm-12">
+            <div class="panel panel-bd lobidrag">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="panel-heading">
+                            <div class="panel-title">
+                                <h4>Add User Content</h4>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="panel-body">-->
+        @*ist row*@
+        <!--<div class="row">
+            <div class="col-lg-6" id="myDropdown">
+                @Html.DropDownList("PackageName", (IEnumerable<SelectListItem>)TempData["TaskTypeList"], "Select Task Type", new { @class = "form-control", @required = true, onchange = "fnchangelevel(this.value)" })
+            </div>
+        </div>
+        <hr />
+        <div class="col-lg-4">
+            <label>Upload Social Media Image</label>
+            <input type="file" class="floating-input form-control " style=" line-height: 1; padding: 6px;" asp-for="ImageBase64" name="ImageBase64" id="proffileUpload">
+            <input type="hidden" asp-for="Image" id="Image" name="Image" value="@Model.Image" />
+        </div>
+        <div class="col-lg-6">
+            <label>Content Heading-1</label>
+            <input type="text" asp-for="ContentHeading1" value="@Model.ContentHeading1" name="ContentHeading1" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+        </div>
+        <div class="row">
+            <div class="card" style="width:100%;">
+                <div class="col-lg-6">
+                    <labl>Content-1</labl>
+                    <textarea asp-for="Content1" value="@Model.Content1" name="Content1" id="Content1" class="form-control" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                </div>
+            </div>
+        </div>-->
+        @*start new heading*@
+        <!--<hr style="color:red" />
+        <hr style="color:red" />
+        <div class="row">
+            <div class="col-lg-12" id="myDropdown">
+                <label>Content Heading</label>
+                <input type="text" asp-for="ContentHeading2" value="@Model.ContentHeading2" name="ContentHeading2" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="ContentHeading2">
+            </div>
+        </div>
+        <hr style="color:red" />
+
+        <div class="col-lg-6">
+            <label>Content Heading-1</label>
+            <input type="text" asp-for="ContentHeading3" value="@Model.ContentHeading3" name="ContentHeading3" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+        </div>
+        <div class="row">
+            <div class="card" style="width:100%;">
+                <div class="col-lg-6">
+                    <labl>Content-1</labl>
+                    <textarea asp-for="Content2" value="@Model.Content2" name="Content2" class="form-control" id="Content2" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <label>Content Heading-2</label>
+            <input type="text" asp-for="ContentHeading4" value="@Model.ContentHeading4" name="ContentHeading4" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+        </div>
+        <div class="row">
+            <div class="card" style="width:100%;">
+                <div class="col-lg-6">
+                    <labl>Content-2</labl>
+                    <textarea asp-for="Content3" value="@Model.Content3" id="Content3" name="Content3" class="form-control" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <label>Content Heading-3</label>
+            <input type="text" asp-for="ContentHeading5" value="@Model.ContentHeading5" name="ContentHeading5" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+        </div>
+        <div class="row">
+            <div class="card" style="width:100%;">
+                <div class="col-lg-6">
+                    <labl>Content-3</labl>
+                    <textarea asp-for="Content4" id="Content4" name="Content4" value="@Model.Content4" class="form-control" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <label>Content Heading-4</label>
+            <input type="text" asp-for="ContentHeading6" value="@Model.ContentHeading6" name="ContentHeading6" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+        </div>
+        <div class="row">
+            <div class="card" style="width:100%;">
+                <div class="col-lg-6">
+                    <labl>Content-4</labl>
+                    <textarea asp-for="Content5" id="Content5" value="@Model.Content5" name="Content5" class="form-control" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <label>Content Heading-5</label>
+            <input type="text" asp-for="ContentHeading7" value="@Model.ContentHeading7" name="ContentHeading7" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+        </div>
+        <div class="row">
+            <div class="card" style="width:100%;">
+                <div class="col-lg-6">
+                    <labl>Content-5</labl>
+                    <textarea asp-for="Content6" value="@Model.Content6" id="Content6" name="Content6" class="form-control" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <label>Content Heading-6</label>
+            <input type="text" asp-for="ContentHeading8" value="@Model.ContentHeading8" name="ContentHeading8" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+        </div>
+        <div class="row">
+            <div class="card" style="width:100%;">
+                <div class="col-lg-6">
+                    <labl>Content-6</labl>
+                    <textarea asp-for="Content7" id="Content1" value="@Model.Content7" name="Content7" class="form-control" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <hr />-->
+        @*//start*@
+        <!--<div class="row">
+                                        <div class="col-lg-12" id="myDropdown">
+                                            <label>Content Heading</label>
+                                            <input type="text" asp-for="ContentHeading9" value="@Model.ContentHeading9" name="ContentHeading9" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                                        </div>
+                                    </div>
+                                    <hr style="color:red" />
+
+
+                                    <div class="col-lg-6">
+                                        <label>Content Heading-1</label>
+                                        <input type="text" asp-for="ContentHeading10" value="@Model.ContentHeading10" name="ContentHeading10" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                                    </div>
+                                    <div class="row">
+                                        <div class="card" style="width:100%;">
+                                            <div class="col-lg-6">
+                                                <labl>Content-1</labl>
+                                                <textarea asp-for="Content8" id="Content8" value="@Model.Content8" name="Content8" class="form-control" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <label>Content Heading-2</label>
+                                        <input type="text" asp-for="ContentHeading11" value="@Model.ContentHeading11" name="ContentHeading11" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                                    </div>
+                                    <div class="row">
+                                        <div class="card" style="width:100%;">
+                                            <div class="col-lg-6">
+                                                <labl>Content-2</labl>
+                                                <textarea asp-for="Content9" id="Content9" value="@Model.Content9" name="Content9" class="form-control" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <label>Content Heading-3</label>
+                                        <input type="text" asp-for="ContentHeading12" value="@Model.ContentHeading12" name="ContentHeading12" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                                    </div>
+                                    <div class="row">
+                                        <div class="card" style="width:100%;">
+                                            <div class="col-lg-6">
+                                                <labl>Content-3</labl>
+                                                <textarea asp-for="Content10" id="Content10" value="@Model.Content10" name="Content10" class="form-control" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <label>Content Heading-4</label>
+                                        <input type="text" asp-for="ContentHeading13" value="@Model.ContentHeading13" name="ContentHeading13" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                                    </div>
+                                    <div class="row">
+                                        <div class="card" style="width:100%;">
+                                            <div class="col-lg-6">
+                                                <labl>Content-4</labl>
+                                                <textarea asp-for="Content11" id="Content11" name="Content11" value="@Model.Content11" class="form-control" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <label>Content Heading-5</label>
+                                        <input type="text" asp-for="ContentHeading14" value="@Model.ContentHeading14" name="ContentHeading14" class="floating-input form-control " style=" line-height: 1; padding: 6px;" id="proffileUpload">
+                                    </div>
+                                    <div class="row">
+                                        <div class="card" style="width:100%;">
+                                            <div class="col-lg-6">
+                                                <labl>Content-5</labl>
+                                                <textarea asp-for="Content12" id="Content1" name="Content12" value="@Model.Content12" class="form-control" placeholder="Enter Content" rows="4" cols="4"></textarea>
+                                                <input type="hidden" asp-for="Id" id="Id" name="Id" value="@Model.Id" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr />
+                                    <hr />
+                                    <div class="row">
+                                        <div class="col-lg-2">
+                                        </div>
+                                        @if (Convert.ToInt32(Model.Id) != 0)
+                                        {
+                                            <div class="col-lg-4">
+                                                <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-primary"
+                                                        style="" id="btnwithdrawal" asp-action="TaskMasterContent" asp-controller="UsaAdmin">
+                                                    Update
+                                                </button>
+                                                <a class="btn btn-primary" href="@Url.Action("TaskMasterContent","UsaAdmin")">Refresh</a>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="col-lg-4">
+                                                <button type="submit" formmethod="post" class="btn btn-primary"
+                                                        style="" id="btnwithdrawal" asp-action="TaskMasterContent" asp-controller="UsaAdmin">
+                                                    Submit
+                                                </button>
+                                                <a class="btn btn-primary" href="@Url.Action("TaskMasterContent","UsaAdmin")">Refresh</a>
+                                            </div>
+
+                                        }
+                                    </div>
+                                    <br /><h4 style="color:orangered">@TempData["CategoryMessage"] </h4>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <div id="divView">
+                        <div class="box box-primary">
+                            <div class="panel-body">
+                                <div class="panel-heading">
+                                    <div class="panel-title">
+                                        <h4> Ads Contents List </h4>
+                                    </div>
+                                </div>
+                                <div class="panel-body" style="overflow:auto;">
+                                    <table class="table table-bordered table-hover" id="dataTables-example" style="width:100%">
+                                        <thead>
+                                            <tr class="bg-pale-dark">
+                                                <th style="text-align:center;width:10px">Sr.No.</th>
+                                                <th style="text-align:center">Action</th>
+                                                <th style="text-align:center">Pacakage Name</th>
+                                                <th style="text-align:center">Entrydate</th>
+                                                <th style="text-align:center">ContentHeading1</th>
+                                                <th style="text-align:center">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            @{
+                                                //int a = 1;
+                                            }
+                                            @if (Model.list != null)
+                                            {
+                                                foreach (var item in Model.list)
+                                                {
+                                                    <tr>
+                                                        <td style="text-align:center;width:10px">@a</td>
+                                                        <td style="text-align:center">
+                                                            <a class="btn btn-info btn-xs" onclick="fnEdit(@item.Id )"><i class="fa fa-pencil"></i></a>
+                                                        </td>
+                                                        <td style="text-align:center"> @item.ContentPacakageName</td>
+                                                        <td style="text-align:center">@item.CreatedDate</td>
+                                                        <td style="text-align:center">@item.ContentHeading1</td>
+                                                        <td style="text-align:center">
+                                                            <button style="margin-left: 13px;" type="button" id="catid_@item.Id" class="btn btn-danger" onclick="fndelete(@item.Id)"><i class="fa fa-trash-o"></i></button>
+                                                        </td>
+                                                    </tr>
+                                                    a++;
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>-->
+    </section>
+</div>
+
+
+<script>
+    function fnEdit(Id) {
+        window.location.href = "/UsaAdmin/TaskMasterContent?Id=" + Id + "";
+    }
+</script>
+<script>
+    function fndelete(SId) {
+        var r = confirm("Are you sure for delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/DeleteTaskMasterContent?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task deleted successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'TaskMasterContent'
+            },
+            error: function () {
+                alert('Some Error To Delete Task.');
+            }
+        });
+    }
+</script>
+@*<script src="~/ckeditor/ckeditor.js"></script>*@
+@*<script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/ckeditor/ckeditor.js"></script>
+    <script>
+        $(document).ready(function () {
+            CKEDITOR.replace('Content', {
+                height: 300,
+                width: 700,
+            });
+        })
+    </script>*@
+<script src="https://cdn.ckeditor.com/4.12.1/full-all/ckeditor.js"></script>
+<script src="//cdn.gaic.com/cdn/ui-bootstrap/0.58.0/js/lib/jquery.min.js"></script>
+<script src="//cdn.gaic.com/cdn/ui-bootstrap/0.58.0/js/lib/angular.min.js"></script>
+<script src="//cdn.gaic.com/cdn/ui-bootstrap/0.58.0/js/gaig-ui-bootstrap.js"></script>
+
+<script>
+    function DemoCtrl() {
+
+        this.foo = 'foo';
+
+        CKEDITOR.editorConfig = function (config) {
+            config.extraPlugins = 'confighelper';
+            config.toolbarCanCollapse = true;
+        };
+        CKEDITOR.replace('Content');
+
+    }
+    angular
+        .module('gaigDemo', ['gaigUiBootstrap'])
+        .controller('DemoCtrl', DemoCtrl);
+</script>

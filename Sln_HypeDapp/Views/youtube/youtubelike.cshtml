@@ -1,0 +1,1031 @@
+﻿@{
+    ViewData["Title"] = "YoutubeLike";
+    Layout = "~/Views/Shared/_Layoutyoutubeview.cshtml";
+    ViewData["Title"] = "Importance of Likes on YouTube - What Are YouTube Likes & Dislikes?";
+    ViewData["Description"] = "Are YouTube likes important for YouTube? Learn more about YouTube likes and dislikes. Know why YouTube likes are important and their benefits";
+    ViewData["Keywords"] = "youtube video likes, benefits of likes on youtube, what do youtube likes do, why are likes important on youtube, why are youtube likes important, why do likes matter on youtube, does likes matter on youtube";
+    ViewData["CanonicalUrl"] = "https://pulsepromote.world/youtube/youtube-like";
+    ViewData["Robots"] = "index, follow, all";
+    ViewData["Author"] = "PulsePromote";
+    ViewData["Copyright"] = "PulsePromote";
+}
+
+<script src="../AwesomeMenu/jquery.dataTables.min.js"></script>
+<script src="../AwesomeMenu/dataTables.rowReorder.min.js"></script>
+<script src="../AwesomeMenu/dataTables.responsive.min.js"></script>
+
+<link rel="stylesheet" href="../AwesomeMenu/jquery.dataTables.min.css" />
+<link rel="stylesheet" href="../AwesomeMenu/rowReorder.dataTables.min.css" />
+<link rel="stylesheet" href="../AwesomeMenu/responsive.dataTables.min.css" />
+<style>
+    img {
+        vertical-align: middle;
+        border-style: none;
+        height: 400px;
+    }
+</style>
+<script type="text/javascript" charset="utf-8">
+    $(document).ready(function () {
+        var table = $('#example').DataTable({
+            rowReorder: {
+                selector: 'td:nth-child(0)'
+            },
+            responsive: true
+        });
+    });
+</script>
+<link href="~/user-panel/assets/css/css-js/style.css" rel="stylesheet" />
+<style>
+
+    main .content {
+        background-color: #fff;
+        border-radius: 0px 0px 5px 5px;
+        padding: 25px 34px 10px;
+        position: relative;
+        overflow: auto;
+        height: 140px;
+    }
+
+        main .content .line {
+            position: absolute;
+            top: 0;
+            left: 21px;
+            width: 3px;
+            height: 100%;
+            background-color: #ebebeb;
+        }
+
+        main .content .box:nth-child(3) {
+            margin: 30px 0;
+        }
+
+        main .content .box {
+            transition: 0.2s;
+        }
+
+            main .content .box:hover {
+                color: #5f98cd;
+                cursor: pointer;
+            }
+
+            main .content .box .circle {
+                width: 11px;
+                height: 11px;
+                border-radius: 50%;
+                border: 2px solid #5f98cd;
+                z-index: 2;
+                background-color: #fff;
+                position: absolute;
+                left: 17px;
+                box-shadow: 0 0 0 3px #fff;
+            }
+
+            main .content .box .info time {
+                display: block;
+                font-size: 11px;
+                margin-bottom: 3px;
+            }
+
+    .menu-list {
+        position: absolute;
+        top: 50%;
+        transform: translate(30px, -50%);
+        background-color: #43627d;
+        width: 200px;
+        height: calc(298.8px - 25px);
+        color: #93b2cd;
+        padding: 13px 0;
+        z-index: -1;
+        border-radius: 5px;
+        pointer-events: none;
+        opacity: 0;
+        transition: 0.6s;
+    }
+
+        .menu-list.active {
+            transform: translate(-10px, -50%);
+            box-shadow: 7px 7px 10px rgb(0 0 0 / 20%);
+            pointer-events: all;
+            opacity: 1;
+        }
+
+        .menu-list ul li {
+            font-size: 14px;
+            padding: 16px;
+            Upload Command letter-spacing: 1px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+            .menu-list ul li i {
+                width: 20px;
+            }
+
+            .menu-list ul li:hover {
+                color: #fff;
+                background: #385269;
+            }
+
+
+
+    .iconshere {
+        padding: 10px;
+        background: #007bff;
+        border-radius: 4px;
+        margin-right: 4px;
+        margin-left: 5px;
+        color: #fff;
+    }
+
+
+    .star-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(180deg);
+        margin-top: 10px;
+    }
+
+    .star-check {
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        -o-appearance: none !important;
+        -ms-appearance: none !important;
+        appearance: none !important;
+        width: 24px;
+        height: 24px;
+        background-image: url('https://www.worthschools.net/userfiles/197/my%20files/4-stars.jpg?id=29736');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: right 0;
+        cursor: pointer;
+        outline: 0;
+        transform: rotate(180deg);
+    }
+
+        .star-check:checked, .star-check:checked ~ input {
+            background-position: left 0;
+        }
+</style>
+<style>
+    #playerContainer {
+        position: relative;
+        pointer-events: none;
+    }
+
+    #overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1;
+        pointer-events: auto;
+        display: none;
+    }
+</style>
+
+<style>
+    .cta span,
+    .contact p {
+        margin-top: 20px;
+    }
+
+    .theme-container .contact-con {
+        margin: 50px auto;
+    }
+
+    .bs-example {
+        margin: 20px;
+    }
+
+    .dark-skin .modal-content {
+        background-color: #fff;
+    }
+
+    .modal-open .modal {
+        opacity: 1;
+    }
+
+    .modal-confirm {
+        color: #636363;
+        width: 100%;
+    }
+
+        .modal-confirm .modal-content {
+            padding: 20px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .modal-confirm .modal-header {
+            border-bottom: none;
+            position: relative;
+        }
+
+        .modal-confirm h4 {
+            text-align: center;
+            font-size: 26px;
+            margin: 30px 0 -15px;
+        }
+
+        .modal-confirm .form-control, .modal-confirm .btn {
+            min-height: 40px;
+            border-radius: 3px;
+        }
+
+        .modal-confirm .close {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        .modal-confirm .modal-footer {
+            border: none;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .modal-confirm .icon-box {
+            color: #fff;
+            position: absolute;
+            margin: 0 auto;
+            left: 0;
+            right: 0;
+            top: -70px;
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            z-index: 9;
+            background: #f1f4fb;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);
+        }
+
+            .modal-confirm .icon-box i {
+                font-size: 58px;
+                position: relative;
+                top: 3px;
+            }
+
+
+        .modal-confirm.modal-dialog {
+            margin-top: 80px;
+        }
+
+        .modal-confirm .btn {
+            color: #fff;
+            border-radius: 4px;
+            background: #1b55e2;
+            text-decoration: none;
+            transition: all 0.4s;
+            line-height: normal;
+            border: none;
+        }
+
+            .modal-confirm .btn:hover, .modal-confirm .btn:focus {
+                background: #e2ca1b;
+                outline: none;
+            }
+
+    .trigger-btn {
+        display: inline-block;
+        margin: 100px auto;
+    }
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<!-- Google Tag Manager -->
+<script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || []; w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        }); var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KSVVLP7Q');</script>
+<div class="content-page">
+    <div class="container-fluid">
+        <div class="banner-img"
+             style="background-image: url(images/banner/banner_bg.png); background-size:cover; background-position:right; background-repeat:no-repeat">
+            <div class="container-fluid mt-1"
+                 style=" background: linear-gradient(133deg, rgba(255, 255, 255) 8%, rgb(255 230 231 / 67%) 28%, rgba(234, 242, 254, .7) 36%); padding:50px 0px ">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="heading-1 mt-5">
+                                <h1>
+                                    <span class="text-red">@Html.Raw(ViewBag.ContentHeading1)</span>
+                                    @*<span class="text-red">@ViewBag.ContentHeading1</span>*@
+                                </h1>
+                            </div>
+                            <div class="paragraph">
+                                <p>
+                                    @ViewBag.Content1
+                                </p>
+                            </div>
+                            <br />
+                            <div class="start-button">
+                                <a class="btn btn-primary text-white" href="#task_scroller">Task List</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="images">
+                                <img src="@ViewBag.SocialImage" alt="Comment Image" loop muted x5-video-player-type="h5" x5-playsinline
+                                     webkit-playsinline autoplay playsinline="true" poster="" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid" style="background-color: #ffffff;">
+            <div class="container pt-5 pb-5">
+                <div class="firset_header text-center">
+                    <h2>@ViewBag.ContentHeading2</h2>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-lg-6 p-3">
+                        <div class="box_left_right">
+                            <div class="box_left_right_heading">
+                                <h3>@ViewBag.ContentHeading3</h3>
+
+                            </div>
+                            <div class="box_left_right_paragraph">
+                                <p>
+                                    @ViewBag.Content2
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 p-3">
+                        <div class="box_left_right">
+                            <div class="box_left_right_heading">
+                                <h3>@ViewBag.ContentHeading4</h3>
+
+                            </div>
+                            <div class="box_left_right_paragraph">
+                                <p>
+                                    @ViewBag.Content3
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 p-3">
+                        <div class="box_left_right">
+                            <div class="box_left_right_heading">
+                                <h3>@ViewBag.ContentHeading5</h3>
+
+                            </div>
+                            <div class="box_left_right_paragraph">
+                                <p>
+                                    @ViewBag.Content4
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 p-3">
+                        <div class="box_left_right">
+                            <div class="box_left_right_heading">
+                                <h3>@ViewBag.ContentHeading6</h3>
+
+                            </div>
+                            <div class="box_left_right_paragraph">
+                                <p>
+                                    @ViewBag.Content5
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 p-3">
+                        <div class="box_left_right">
+                            <div class="box_left_right_heading">
+                                <h3>@ViewBag.ContentHeading7</h3>
+
+                            </div>
+                            <div class="box_left_right_paragraph">
+                                <p>
+                                    @ViewBag.Content6
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 p-3">
+                        <div class="box_left_right">
+                            <div class="box_left_right_heading">
+                                <h3>@ViewBag.ContentHeading8</h3>
+
+                            </div>
+                            <div class="box_left_right_paragraph">
+                                <p>
+                                    @ViewBag.Content7
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="container-fluid" style="background-color: #f0f4f8;">
+            <div class="container p-4">
+                <div class="heading_icon text-center">
+                    <h3>
+                        @ViewBag.ContentHeading9
+                    </h3>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-lg-4">
+                        <div class="two_div_first_side">
+                            <div class="icon-heading">
+                                <!--<img src="images/preview-icon.png" alt="marketing agency"> -->
+                            </div>
+                            <div class="icon_heading_1 mt-3">
+                                <h3>
+                                    @ViewBag.ContentHeading10
+                                </h3>
+                            </div>
+                            <div class="icon_paragraph">
+                                <p>
+                                    @ViewBag.Content8
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="two_div_first_side">
+                            <div class="icon-heading">
+                                <!--<img src="images/attachments-icon.png" alt="Digital marketing company">-->
+
+                            </div>
+                            <div class="icon_heading_1 mt-3">
+                                <h3>
+                                    @ViewBag.ContentHeading11
+                                </h3>
+                            </div>
+                            <div class="icon_paragraph">
+                                <p>
+                                    @ViewBag.Content9
+                                </p>
+                            </div>
+                        </div>
+                        <div class="two_div_second_side mt-3">
+                            <div class="icon-heading">
+                                <!--<img src="images/attachments-icon.png" alt="technical agency">-->
+
+                            </div>
+                            <div class="icon_heading_1 mt-3">
+                                <h3>
+                                    @ViewBag.ContentHeading12
+                                </h3>
+                            </div>
+                            <div class="icon_paragraph">
+                                <p>
+                                    @ViewBag.Content10
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="two_div_first_side">
+                            <div class="icon-heading">
+                                <!--<img src="images/attachments-icon.png" alt="choose best">-->
+
+                            </div>
+                            <div class="icon_heading_1 mt-3">
+                                <h3>
+                                    @ViewBag.ContentHeading13
+                                </h3>
+                            </div>
+                            <div class="icon_paragraph">
+                                <p>
+                                    @ViewBag.Content11
+                                </p>
+                            </div>
+                        </div>
+                        <div class="two_div_second_side mt-3">
+                            <div class="icon-heading">
+                                <!--<img src="images/attachments-icon.png" alt="agency run on trust">-->
+
+                            </div>
+                            <div class="icon_heading_1 mt-3">
+                                <h3>
+                                    @ViewBag.ContentHeading14
+                                </h3>
+                            </div>
+                            <div class="icon_paragraph">
+                                <p>
+                                    @ViewBag.Content12
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="content-page">
+    <div class="container-fluid">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card" id="task_scroller_2">
+                    <div class="card-header d-flex justify-content-between">
+                        <div class="header-title">
+                            <h4 class="card-title">
+                                <i class="fa-brands fa-youtube" style="color: #CD201F;"></i> Task Tracker
+                            </h4>
+                            @*<h4 style="color: dodgerblue">1- Koi bhi user pulse promote ki photo upload nahi karega Instagram aur Facebook par.</h4>
+                            <h4 style="color: dodgerblue">2- Koi bhi user Instagram aur Facebook ID ka name fake nahi rakhega aur apni real profile picture lagayega.</h4>
+                            <h4 style="color: dodgerblue">3- Har pulse promote user apne Facebook aur Instagram par 4 se 5 apni original pics aur reels upload karega, tabhi unki ID approve hogi.</h4>*@
+                        </div>
+                    </div>
+                    <div class="card-body" style="overflow:auto;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row" style="border-top: 1px solid #80808052;">
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered table-hover mytable_2" id="dataTables-example2" style="width:100%">
+
+                                                <thead>
+                                                    <tr class="bg-primary">
+                                                        <th style="font-size: 12pt; width: 30px;">
+                                                            S.No.
+                                                        </th>
+                                                        <th scope="col">URL</th>
+                                                        <th scope="col"> Points</th>
+                                                        <th scope="col"> Action</th>
+
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                    @{
+                                                        int a = 1;
+                                                    }
+                                                    @if (Model.pendingTaskList != null)
+                                                    {
+                                                        foreach (var item in Model.pendingTaskList)
+                                                        {
+                                                            <tr class="input_noborder">
+                                                                <td>
+                                                                    @a
+                                                                </td>
+
+                                                                <td align="left">
+                                                                    @item.Taskurl
+                                                                </td>
+                                                                <td align="center">
+                                                                    @item.Points
+                                                                </td>
+                                                                <td align="center">
+
+                                                                    <input type="hidden" id="hdnVideoId_@item.Id" value="@item.VideoId">
+                                                                    <input type="hidden" id="hdnVSecond_@item.Id" value="@item.VSeconds">
+                                                                    <input type="hidden" id="TaskUrl_@item.Id" value="@item.Taskurl">
+                                                                    <input type="hidden" id="PackageId_@item.Id" value="@item.PackageId">
+                                                                    <input type="hidden" id="AssigneeId_@item.Id" value="@item.AssigneeId">
+                                                                    <input type="button" id="btnLike_@item.Id" class="btn btn-primary" value="Like" onclick="fnYoutubeLike(@item.Id)">
+                                                                    <input type="button" style="display:none" id="btnCinfirmLike_@item.Id" class="btn btn-primary" value="Like Confirmation" onclick="return fnUpdateLikePoints(@item.Id);">
+                                                                    <h6 style="display: none" id="hdngSeconds_@item.Id"><span id="countdown_@item.Id" style="color:rebeccapurple"></span> Seconds.</h6>
+                                                                </td>
+                                                            </tr>
+                                                            a = a + 1;
+                                                        }
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card" id="task_scroller">
+                                <div class="card-header">
+                                    <div class="d-sm-flex align-items-center justify-content-between mb-2 container-fluid">
+                                        <h1 class="h5 mb-0 text-gray-900"> Youtube Like Completed Task List.</h1>
+                                    </div>
+                                </div>
+                                <div class="card-body with-border" style="overflow-x: auto; width: 100%;">
+                                    <div class="table-responsive">
+                                        <table width="100%" class="table table-striped table-bordered table-hover my-table" id="example">
+                                            <thead>
+                                                <tr class="bg-primary">
+                                                    <th style="font-size: 12pt; width: 30px;">
+                                                        S.No.
+                                                    </th>
+                                                    <th scope="col">Date</th>
+                                                    <th scope="col">Package</th>
+                                                    <th scope="col">URL</th>
+                                                    <th scope="col">Points</th>
+                                                    <th scope="col">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                                    int b = 1;
+                                                }
+                                                @if (Model.tasklist != null)
+                                                {
+                                                    @foreach (var item in Model.tasklist)
+                                                    {
+                                                        <tr>
+                                                            <td>
+                                                                @b
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.Date
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.PackagName
+                                                            </td>
+                                                            <td align="left">
+                                                                @item.Taskurl
+                                                            </td>
+                                                            <td align="center">
+                                                                @item.Points
+                                                            </td>
+                                                            <td align="center">
+                                                                <b style="color:darkgreen"> @item.TaskStatus</b>
+                                                            </td>
+                                                        </tr>
+                                                        b = b + 1;
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KSVVLP7Q"
+            height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<script>
+    $(document).ready(function () {
+
+        $('#RefreshPage').click(function () {
+            location.reload();
+        });
+    });
+</script>
+
+<script>
+    function fnChekTimer(id) {
+        debugger;
+        var timeleft = "15"
+        var downloadTimer = setInterval(function () {
+            if (timeleft <= 0) {
+                // clearInterval(downloadTimer);
+                $('#hdngSeconds_' + id + '').hide();
+                $('#btnLike_' + id + '').hide();
+                $('#btnCinfirmLike_' + id + '').show();
+            } else {
+
+                $('#btnLike').hide();
+                //$("#btnCinfirmLike").show();
+                //  $("#hdngSeconds").show();
+                $('#hdngSeconds_' + id + '').show();
+                $('#btnLike_' + id + '').hide();
+                document.getElementById('countdown_' + id + '').innerHTML = timeleft;
+            }
+            timeleft -= 1;
+        }, 1000);
+    }
+
+</script>
+@if (TempData["Message"] != null)
+{
+    <script>
+        $(document).ready(function () {
+            $("#myModal2").modal('show');
+        });
+    </script>
+}
+
+<div id="myModal2" class="modal fade" tabindex="-1">
+    <div class="modal-dialog modal-confirm  text-center">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="icon-box" style="height: 100px; width: 100px;">
+                    <img alt="logo" src="~/user-panel/assets/images/logo-blk.png"  style="width: 100px !important; position: relative; top: 10px; height: 50px; ">
+                </div>
+            </div>
+            <div>
+                <div class="layout-spacing">
+                    <div class="widget widget-activity-three" style="padding: 0 10px; margin-top: 20px;">
+                        <div class="widget-heading">
+                            <label id="lblmessageInfo2" style=" font-size: 20px; color: #3131bb;" class="text-center">@TempData["Message"]</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="margin-top: 20px; padding: 0;">
+                <button style="margin: 0 auto; width: 219px; background-color: #1b55e2;"
+                        class="btn btn-info btn-block" data-dismiss="modal">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade youtube-video" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="background:#fff !important;">
+            <div class="modal-body">
+                <div id="video-container" class="video-container">
+                    <div id="playerContainer">
+                        <div id="player"></div>
+                        <div id="overlay" style="display:none"></div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <h6 id="hdngCountdown" style="color:blue;display:none;">Please Wait for <span id="countdown" style="color:rebeccapurple">10</span> Seconds.</h6>
+                <input type="button" id="playButton" class="btn btn-primary" value="Play Video" onclick="return playVideo();">
+
+                <input type="hidden" id="hdnurl" value="@ViewBag.VideoUrl" />
+                <input type="hidden" id="hdnvideoId" value="@ViewBag.VideoId" />
+
+                <button id="close-video" type="button" class="button btn btn-default" data-dismiss="modal"><i class="fas fa-times" aria-hidden="true" '></i></button>
+                <div class="ratings-container">
+                    <div class="modal-footer" style="margin: 0 auto;">
+                        <h6 id="lblmessage" style="color:orange"></h6>
+                        <div id="divreviewnclose" style="display:none">
+                            <label for="one-star">How many stars do you give to this product?</label>
+                            <div class="star-container">
+                                <input type="radio" name="star-check" onclick="fnUpdateRating(5)" id="one-star" class="star-check" title="5">
+                                <input type="radio" name="star-check" onclick="fnUpdateRating(4)" id="two-star" class="star-check" title="4">
+                                <input type="radio" name="star-check" onclick="fnUpdateRating(3)" id="three-star" class="star-check" title="3">
+                                <input type="radio" name="star-check" onclick="fnUpdateRating(2)" id="four-star" class="star-check" title="2">
+                                <input type="radio" name="star-check" onclick="fnUpdateRating(1)" id="five-star" class="star-check" title="1">
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.slim.js" integrity="sha256-UgvvN8vBkgO0luPSUl2s8TIlOSYRoGFAX4jlCIm9Adc=" crossorigin="anonymous"></script>
+<input type="hidden" id="hdngSingleVideoId">
+<input type="hidden" id="hdngSingleVSeconds">
+<input type="hidden" id="hdngSingleTaskURL">
+<input type="hidden" id="hdngSinglePackage">
+<input type="hidden" id="hdngTaskId">
+<script>
+    function fnShowYouTubeModel(id) {
+        var VideoId = $("#hdnVideoId_" + id + "").val();
+        var VideoSecond = $("#hdnVSecond_" + id + "").val();
+        var VideoURL = $("#TaskUrl_" + id + "").val();
+        var PackageId = $("#PackageId_" + id + "").val();
+        var TaskId = id;
+        $("#hdngSingleVideoId").val(VideoId);
+        $("#hdngSingleVSeconds").val(VideoSecond);
+        $("#hdngSingleTaskURL").val(VideoURL);
+        $("#hdngSinglePackage").val(PackageId);
+        $("#hdngTaskId").val(TaskId);
+        $("#lblmessage").html("");
+        var vid = $("#hdngSingleVideoId").val();
+        var vsecond = $("#hdngSingleVSeconds").val();
+        $("#myModal").modal('show');
+    }
+</script>
+
+<script>
+    function fnShowYouTubeModel2() {
+        $("#myModal2").modal('show');
+        $("#lblmessageInfo2").html("You have already rated current video ,Please wait for next task.");
+    }
+</script>
+
+<script>
+    function myFunction() {
+        // Get the text field
+        var copyText = document.getElementById("myInput");
+
+        // Select the text field
+        copyText.select();
+        copyText.setSelectionRange(0, 99999); // For mobile devices
+
+        // Copy the text inside the text field
+        navigator.clipboard.writeText(copyText.value);
+
+        // Alert the copied text
+        alert("Copied the text: " + copyText.value);
+    }
+</script>
+
+<script>
+    function fnYoutubeLike(id) {
+        var refferalId = "like";
+        var VideoId = $("#hdnVideoId_" + id + "").val();
+        var VideoURL = $("#TaskUrl_" + id + "").val();
+        var PackageId = $("#PackageId_" + id + "").val();
+        var TaskId = id;
+        var videourl = $("#hdnurl").val();
+        var videoid = $("#hdnvideoId").val();
+        var AssigneeId = $("#AssigneeId_" + id + "").val();
+
+        var objRegisterRequest = {};
+        objRegisterRequest.RAddress = refferalId;
+        objRegisterRequest.videourl = VideoURL;
+        objRegisterRequest.videoid = VideoId;
+        objRegisterRequest.PackageId = PackageId;
+        objRegisterRequest.TaskId = TaskId;
+        objRegisterRequest.AssigneeId = AssigneeId;
+
+        jQuery.ajax({
+            type: "POST",
+            url: "/youtube/YoutubeLikeInitiaization",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+                fnChekTimer(id);
+                window.open(VideoURL, '_blank');
+            },
+            error: function (d) {
+            }
+        });
+        return false;
+    }
+
+    function fnUpdateLikePoints(id) {
+        var refferalId = "like";
+        var VideoId = $("#hdnVideoId_" + id + "").val();
+        var VideoURL = $("#TaskUrl_" + id + "").val();
+        var PackageId = $("#PackageId_" + id + "").val();
+        var TaskId = id;
+
+        var AssigneeId = $("#AssigneeId_" + id + "").val();
+
+        var objRegisterRequest = {};
+
+        objRegisterRequest.videourl = VideoURL;
+        objRegisterRequest.videoid = VideoId;
+        objRegisterRequest.PackageId = PackageId;
+        objRegisterRequest.TaskId = TaskId;
+        objRegisterRequest.AssigneeId = AssigneeId;
+
+        jQuery.ajax({
+            type: "POST",
+            url: "/youtube/UpdateYoutubelikeLikePoints",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+                //fnChekTimer();
+                window.location.href = "/youtube/youtube-like";
+            },
+            error: function (d) {
+            }
+        });
+        return false;
+    }
+</script>
+
+<script>
+    function fnGenerateuserCodeForLike(id) {
+        var refferalId = "like";
+        var VideoId = $("#hdnVideoId_" + id + "").val();
+        var VideoURL = $("#TaskUrl_" + id + "").val();
+        var PackageId = $("#PackageId_" + id + "").val();
+        var TaskId = id;
+        var videourl = $("#hdnurl").val();
+        var videoid = $("#hdnvideoId").val();
+        var AssigneeId = $("#AssigneeId_" + id + "").val();
+
+        var objRegisterRequest = {};
+        objRegisterRequest.RAddress = refferalId;
+        objRegisterRequest.videourl = VideoURL;
+        objRegisterRequest.videoid = VideoId;
+        objRegisterRequest.PackageId = PackageId;
+        objRegisterRequest.TaskId = TaskId;
+        objRegisterRequest.AssigneeId = AssigneeId;
+
+        jQuery.ajax({
+            type: "POST",
+            url: "/youtube/GenerateuserCodeForLike",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+                window.location.href = Result.message;
+            },
+            error: function (d) {
+            }
+        });
+        return false;
+    }
+</script>
+
+<script>
+    function fnGenerateuserCodeForSubscription() {
+        var refferalId = "subscribe"; //$("#UserId").val();
+        var videourl = $("#hdnurl").val();
+        var videoid = "UCjJKg01HAP01xCLVhDmnLhw"; //$("#hdnvideoId").val();
+        var objRegisterRequest = {};
+        objRegisterRequest.RAddress = refferalId;
+        var videourl = $("#hdnurl").val();
+        var videoid = $("#hdnvideoId").val();
+        jQuery.ajax({
+            type: "POST",
+            url: "/youtube/GenerateuserCodeForSubscription",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+                //alert(Result.message);
+                window.location.href = Result.message;
+            },
+            error: function (d) {
+            }
+        });
+        return false;
+    }
+
+    function fnGenerateuserCodeForComment() {
+        var refferalId = "comment"; //$("#UserId").val();
+        var objRegisterRequest = {};
+        objRegisterRequest.RAddress = refferalId;
+        jQuery.ajax({
+            type: "POST",
+            url: "/youtube/GenerateuserCodeForComment",
+            data: objRegisterRequest,
+            contentType: "application/x-www-form-urlencoded",
+            dataType: "json",
+            success: function (Result) {
+                window.location.href = "https://accounts.google.com/o/oauth2/v2/auth?client_id=357069194593-alqhfcs572c71bs4qrcodatqbbkq8fm4.apps.googleusercontent.com&redirect_uri=https://pulsepromote.com&response_type=code&scope=https://www.googleapis.com/auth/youtube.force-ssl";
+            },
+            error: function (d) {
+            }
+        });
+        return false;
+    }
+</script>
+
+@*<script>
+        document.onkeydown = (e) => {
+            if (e.key == 123) {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && e.shiftKey && e.key == 'I') {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && e.shiftKey && e.key == 'C') {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && e.shiftKey && e.key == 'J') {
+                e.preventDefault();
+            }
+            if (e.ctrlKey && e.key == 'U') {
+                e.preventDefault();
+            }
+        };
+        // Disable inspect element
+        $(document).bind("contextmenu", function (e) {
+            e.preventDefault();
+        });
+        $(document).keydown(function (e) {
+            if (e.which === 123) {
+                return false;
+            }
+        });
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+    </script>*@

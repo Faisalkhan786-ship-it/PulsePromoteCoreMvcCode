@@ -1,0 +1,627 @@
+﻿@model BussinessLogicLayer.UserModels.MobilePlanModel
+@{
+
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<style>
+    @@media (max-width: 768px) {
+        .col-md-8 {
+            flex: 0 0 auto;
+            width: 100%;
+        }
+    }
+
+    .fa-whatsapp:before {
+        content: "\f232";
+        font-family: 'FontAwesome';
+    }
+
+    .form_re-wrap {
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 5px 8px;
+        background-color: #ffff;
+        margin: 20px 0px;
+    }
+
+    .same_input input {
+        border: none;
+        border-bottom: 1px solid #ccc;
+        position: relative;
+    }
+
+    .same_input input,
+    .same_input select {
+        width: 100%;
+        padding: 8px;
+        outline: none;
+        display: block;
+    }
+
+    .mobile_drop_re select {
+        border: none;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .mobile_drop_re label {
+        font-weight: 500;
+    }
+
+    .mobile_am_re input {
+        outline: none;
+    }
+
+    .hover-input label {
+        position: absolute;
+        z-index: 99;
+        left: 145px;
+    }
+
+    .mobile_am_re label {
+        top: 190px;
+    }
+
+    .pro_mob input {
+        padding: 6px 15px;
+        color: #fff;
+        border: none;
+        background: #2d8cdf;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    .same_input input::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 100%;
+        width: 100%;
+        background-color: #2d8cdf;
+    }
+
+    .brouse_plan_wrap {
+        padding: 15px;
+        background-color: #fff;
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 5px 8px;
+        border-radius: 10px;
+    }
+
+    .plan_heading {
+        border: none;
+        border-bottom: 1px solid #ccc;
+        margin-top: 10px;
+    }
+
+    .paln_brand_heading h4 {
+        font-size: 1.2rem;
+    }
+
+    .plan_nav {
+        background-color: #f8f8f8;
+    }
+
+        .plan_nav ul {
+            list-style-type: none;
+            padding: 5px;
+            margin: 20px 0px 10px 0px;
+            display: flex;
+            flex-direction: row;
+            background: #c1c1c191;
+            border-radius: 4px;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+            .plan_nav ul li {
+                /* width: 20%; */
+                list-style: none;
+            }
+
+                .plan_nav ul li a {
+                    padding-bottom: 5px;
+                    text-decoration: none;
+                    color: #000;
+                    text-wrap: nowrap;
+                }
+
+                    .plan_nav ul li a.active {
+                        background-color: transparent;
+                        border-bottom: 0px;
+                    }
+
+    table.table thead tr th {
+        text-wrap: nowrap;
+    }
+
+    table.table tbody tr td {
+        text-wrap: wrap;
+    }
+
+        table.table tbody tr td a {
+            text-wrap: nowrap;
+            padding: 5px;
+            border: 1px solid #2d8cdf;
+            color: #2d8cdf;
+        }
+
+            table.table tbody tr td a:hover {
+                background-color: #2d8cdf;
+                color: #fff;
+            }
+
+    .plan_nav li {
+        margin-right: 10px;
+    }
+
+    .plan_nav a {
+        text-decoration: none;
+        color: #000;
+        padding: 10px;
+    }
+
+    .plan_nav .active {
+        font-weight: bold;
+    }
+</style>
+<style>
+    .header-text {
+        font-size: 16px;
+        font-weight: bold;
+        color: #000;
+        text-align: center
+    }
+
+    .notification {
+        background: red;
+        text-align: center;
+        padding: 10px;
+        color: #fff;
+        font-size: 15px;
+    }
+    /* The popup (hidden by default) */
+    .popup {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
+    }
+
+    /* Popup content */
+    .popup-content {
+        background-color: white;
+        margin: 15% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 300px;
+        text-align: center;
+    }
+
+    /* Close button */
+    .close {
+        color: red;
+        float: right;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="card" style=" margin: 10px 0px; background: #fbecec;">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-6" style="text-align:center">
+                    <span class="contact-header" style="font-size: 16px; font-weight: bold; color: #000;">Pulspromote <span>&#10084</span><span>UPI</span></span>
+                </div>
+                <div class="col-lg-6">
+                    <div class="header-text">
+                        <span>
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </span>
+                        <span>+91-9625392952</span>
+
+                        <span>
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <span>contact@pulsepromote.world</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<h1 class="notification">
+    No KYC Required
+    😊
+    to pay using UPI on PulsPromote.
+    Learn more.
+</h1>
+
+
+<div class="container-fluid">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="form_re-wrap">
+                    <form>
+                        <label style=" font-size: 17px; font-weight: 600; margin-bottom: 10px;">
+                            Mobile Recharge
+                        </label>
+                        <div class="mobile_num_re same_input hover-input">
+                            <input type="text" id="mobileNumberInput" required="required" maxlength="10" class="" placeholder="Mobile Number" />
+                        </div>
+
+                        <!-- Hidden field to store the selected operator -->
+                        <input type="hidden" id="hiddenSelectedOperator" value="" />
+
+                        <div class="mobile_drop_re same_input mt-3">
+                            @Html.DropDownList("OperatorName", ViewBag.TaskTypeList, "Select Operator Name",
+                                new { @class = "form-control", @required = true, @id = "OperatorName", onchange = "fnchangelevelss(this.value)" })
+                        </div>
+
+                        <div class="mobile_drop_re same_input mt-3">
+                            @Html.DropDownList("CircleName", ViewBag.TaskTypeLists, "Select City Name",
+                                new { @class = "form-control", @required = true, @id = "CircleName", onchange = "fnchangelevel()" })
+                        </div>
+
+                        <div class="mobile_am_re same_input hover-input mt-3">
+                            <input type="text" id="amountInput" required="required" class="" placeholder="Amount">                      
+                        </div>
+
+                        <div class="pro_mob mt-3">
+                            <input type="button" style="width:100%" value="Proceed to Recharge" onclick="validateAndShowPopup()">
+                        </div>
+
+                        @*<div class="pro_mob mt-3">
+                                <input type="button" style="width:100%" value="Proceed to Recharge" onclick="validateAndShowPopup()">
+                            </div>*@
+                    </form>
+                </div>
+            </div>
+            <div class="col-md-8" style="margin-top:20px">
+                @Html.Partial("_rechargemm")
+            </div>
+        </div>
+    </div>
+</div>
+
+@*-------------------------------------popup div*@
+
+<!--<div class="popup-content">
+    <span class="close" onclick="closePopup()">&times;</span>
+    <h3>Recharge Details</h3>
+    <img src="~\Member\logo_2 png.png" alt="Success Image" class="success-image">
+
+    <div class="details">
+        <p id="savedMobile"><strong>Mobile Number:</strong> </p>
+        <p id="savedOperator"><strong>Operator:</strong> </p>
+        <p id="savedCircle"><strong>City:</strong> </p>
+        <p id="savedAmount"><strong>Recharge Amount:</strong> </p>
+    </div>-->
+    <!-- Confirmation and Cancel Buttons -->
+    <!--<div class="popup-buttons">
+        <button onclick="confirmRecharge()" class="confirm-button">Confirm</button>
+        <button onclick="closePopup()" class="cancel-button">Cancel</button>
+    </div>
+</div>-->
+
+ @*Popup*@ 
+<div id="popup" class="popup" style="display:none;">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup()">&times;</span>
+        <h3>Recharge Details</h3>
+        <img src="~\Member\logo_2 png.png" alt="Success Image" class="success-image">
+        <div class="details">
+            <p id="savedMobile"><strong>Mobile Number:</strong> </p>
+            <p id="savedOperator"><strong>Operator:</strong> </p>
+            <p id="savedCircle"><strong>City:</strong> </p>
+            <p id="savedAmount"><strong>Recharge Amount:</strong> </p>
+        </div>
+        <div class="popup-buttons">
+            <button onclick="confirmRecharge()" class="confirm-button">Confirm</button>
+            <button onclick="closePopup()" class="c
+                    ancel-button">Cancel</button>
+        </div>
+    </div>
+</div>
+<script>
+    // Function to handle the confirm button click
+    function confirmRecharge() {
+        // Get values from the popup content (Assuming they are populated with actual data)
+        var mobile = $('#savedMobile').text().replace("Mobile Number: ", "");
+        var operator = $('#savedOperator').text().replace("Operator: ", "");
+        var circle = $('#savedCircle').text().replace("City: ", "");
+        var amount = $('#savedAmount').text().replace("Recharge Amount: ", "");
+
+        // Make an AJAX call to the server with these values
+        $.ajax({
+            type: "POST",
+            url: "/member/ConfirmRecharge", // Replace with your actual controller and action method
+            data: {
+                MobileNumber: mobile,
+                OperatorName: operator,
+                CircleName: circle,
+                RechargeAmount: amount
+            },
+            success: function (response) {
+                if (response.success) {
+                    alert("Recharge confirmed successfully!");
+                    closePopup();
+                } else {
+                    alert("Recharge failed. Please try again.");
+                }
+            },
+            error: function () {
+                alert("An error occurred while confirming the recharge.");
+            }
+        });
+    }
+
+    // Function to close the popup
+    function closePopup() {
+        // Code to hide or close the popup
+        $('.popup-content').hide();
+    }
+</script>
+
+
+
+
+<style>
+    /* Popup Background */
+    .popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000; /* Ensure it's on top */
+    }
+
+    /* Popup Content */
+    .popup-content {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        width: 80%;
+        max-width: 400px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        position: relative;
+        animation: slideIn 0.5s ease;
+    }
+
+        /* Popup Heading */
+        .popup-content h3 {
+            color: #4CAF50; /* Green color */
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+    /* Success Image */
+    .success-image {
+        margin-bottom: 15px;
+        border-radius: 10px;
+        width: 100px;
+        height: 100px;
+    }
+
+    /* Close Button */
+    .close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 20px;
+        cursor: pointer;
+        color: #333;
+    }
+
+        .close:hover {
+            color: red;
+        }
+
+    /* Details Section */
+    .details p {
+        font-size: 16px;
+        margin: 8px 0;
+        color: #333;
+        text-align: left;
+    }
+
+        .details p strong {
+            color: #000;
+        }
+
+    /* Button */
+    .btn-close {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 16px;
+        color: #fff;
+        background-color: #4CAF50; /* Green button */
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-close:hover {
+            background-color: #45a049; /* Darker green */
+        }
+
+    /* Animation */
+    @@keyframes slideIn {
+        from {
+            transform: translateY(-50%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+</style>
+
+
+
+@*---------------------------popup javascrip code validation*@
+
+<script>
+    function validateAndShowPopup() {
+        // Collect form data
+        var mobileNumber = document.getElementById("mobileNumberInput").value;
+        var operatorDropdown = document.getElementById("OperatorName");
+        var circleDropdown = document.getElementById("CircleName");
+        var amount = document.getElementById("amountInput").value;
+
+        // Get selected value (id) and text (name) from the dropdowns
+        var operatorId = operatorDropdown.value;
+        var operatorName = operatorDropdown.options[operatorDropdown.selectedIndex].text;
+
+        var circleId = circleDropdown.value;
+        var circleName = circleDropdown.options[circleDropdown.selectedIndex].text;
+
+        // Validation
+        if (mobileNumber === "" || amount === "") {
+            alert("Please enter Mobile Number and Amount");
+            return;
+        }
+
+        // Perform AJAX POST request to save data
+        $.ajax({
+            type: "POST",
+            url: "/rechargemm", // Your Action method URL
+            data: {
+                MobileNumber: mobileNumber,
+                OperatorId: operatorId,
+                OperatorName: operatorName,
+                CircleId: circleId,
+                CircleName: circleName,
+                Amount: amount
+            },
+            success: function (response) {
+                // Show saved data in popup
+                document.getElementById("savedMobile").textContent = "Mobile Number: " + response.mobileNumber;
+                document.getElementById("savedOperator").textContent = "Operator: " + response.operatorName;
+                document.getElementById("savedCircle").textContent = "City: " + response.circleName;
+                document.getElementById("savedAmount").textContent = "Amount: " + response.amount;
+
+                // Show popup
+                document.getElementById("popup").style.display = "block";
+            },
+            error: function () {
+                alert("An error occurred while saving the data.");
+            }
+        });
+    }
+
+    function closePopup() {
+        document.getElementById("popup").style.display = "none";
+    }
+</script>
+
+
+@*-------------------------show amount in text box after Click*@
+
+<script type="text/javascript">
+    function setAmountToInput(amount) {
+        // Set the clicked amount into the input field
+        document.getElementById('amountInput').value = amount;
+    }
+</script>
+
+
+@*-----------------------------show header*@
+<script>
+    const anchorTags = document.querySelectorAll('a.add_active');
+    anchorTags[0].classList.add('active');
+    anchorTags.forEach(anchor => {
+        anchor.addEventListener('click', function (event) {
+            event.preventDefault();
+            anchorTags.forEach(a => a.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+
+
+@*----------------call ExporttoexcelTaskMasterFacebookmm action*@
+<script type="text/javascript">
+    function fnchangelevelss() {
+        var ddl = document.getElementById("OperatorName");
+        var selectedText = ddl.options[ddl.selectedIndex].text;
+        document.getElementById("hiddenSelectedOperator").value = selectedText;
+
+        document.getElementById("selectedOperator").innerHTML = selectedText ? "Selected Operator: " + selectedText : "No Operator Selected";
+    }
+
+    function fnchangelevel() {
+        var packageId = document.getElementById("OperatorName").value;
+        var id = document.getElementById("CircleName").value;
+
+        var hiddenSelectedOperator = document.getElementById("hiddenSelectedOperator").value;
+        document.getElementById("selectedOperator").innerHTML = hiddenSelectedOperator ? "Selected Operator: " + hiddenSelectedOperator : "No Operator Selected";
+
+        $.ajax({
+            type: "GET",
+            url: "/Member/ExporttoexcelTaskMasterFacebookmm",
+            data: { PackageId: packageId, Id: id },
+            success: function (result) {
+                $("#divView").html(result);
+            },
+            error: function (error) {
+                console.log(error);
+            }
+        });
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Dropdown -->
+<input type="hidden" id="hiddenSelectedOperator">
+
+
+<script>
+    function getRechargeTypeId(RechargeId) {
+        // Get the RechargeTypeId from the data attribute
+        var RechargeId = RechargeId;
+        // Get the selected values from the dropdowns
+        var selectedOperatorName = $('#OperatorName').val();
+        var selectedCircleName = $('#CircleName').val();
+
+        // Make an AJAX call to the controller to process the selected RechargeTypeId and dropdown values
+        $.ajax({
+            type: "POST",
+            url: "/member/Export", // Replace with your actual controller and action method
+            data: {
+                RechargeId: RechargeId,
+                OperatorName: selectedOperatorName,
+                CircleName: selectedCircleName
+            },
+            success: function (response) {
+                $("#divView").html(response);
+            },
+            error: function () {
+                alert("An error occurred while sending the Recharge Type ID and selected dropdown values.");
+            }
+        });
+    }
+</script>
+

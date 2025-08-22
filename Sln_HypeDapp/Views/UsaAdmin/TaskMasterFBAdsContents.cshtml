@@ -1,0 +1,251 @@
+﻿@model BussinessLogicLayer.UserModels.TaskMasterModelAnother
+@{
+    ViewData["Title"] = "TaskMasterFBAdsContents";
+    Layout = "~/Views/Shared/_adminLayout.cshtml";
+}
+
+
+<link href="~/datatables/css/dataTables.bootstrap.css" rel="stylesheet" />
+@*<link href="~/datatables/css/dataTables.responsive.css" rel="stylesheet" />*@
+<script src="~/datatables/js/jquery.js"></script>
+<script src="~/datatables/js/jquery.dataTables.min.js"></script>
+<script src="~/datatables/js/dataTables.bootstrap.min.js"></script>
+@*<script src="~/datatables/js/dataTables.responsive.js"></script>*@
+<script>
+    $(document).ready(function () {
+        $('#dataTables-example').DataTable({
+            responsive: true
+        });
+    });
+</script>
+<style>
+    tr.bg-pale-dark th {
+        white-space: nowrap;
+    }
+
+    .btn-success {
+        background-color: #198754 !important;
+        border-color: #198754 !important;
+    }
+
+    a {
+        color: #000000;
+        text-decoration: none;
+    }
+</style>
+<form enctype="multipart/form-data" asp-action="TaskMasterFBAdsContents" asp-controller="UsaAdmin" method="post">
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                    <div class="panel panel-bd lobidrag">
+                        <div class="col-xs-12 col-sm-12">
+                            <div class="panel panel-bd lobidrag">
+                                <div class="panel-heading">
+                                    <div class="panel-title">
+                                        <h4>Manage Dashboard Ads Task</h4>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-lg-2"></div>
+                                            <div class="col-lg-6" id="myDropdown">
+                                                @Html.DropDownList("PackageName", (IEnumerable<SelectListItem>)TempData["TaskTypeList"], "Select Task Type", new { @class = "form-control", @required = true, onchange = "fnchangelevel(this.value)" })
+                                            </div>
+                                        </div>
+                                        <hr />
+                                        <div class="row">
+                                            @*ArticalImage*@
+                                            @if (Model.ArticalImage != null)
+                                            {
+                                                <div class="col-lg-4">
+                                                    <label>Upload Content Image</label>
+                                                    <input type="file" class="floating-input form-control " style=" line-height: 1; padding: 6px;" asp-for="ImageBase64" name="ImageBase64" id="proffileUpload">
+                                                    <input type="hidden" asp-for="ArticalImage" id="ArticalImage" name="ArticalImage" value="@Model.ArticalImage" />
+                                                </div>
+                                                <div class="col-lg-12">
+                                                    <img src="~/YoutubeFbInstaCaptimg/@Model.ArticalImage"
+                                                         class="rounded-square"
+                                                         height="50" width="75"
+                                                         style="border:1px;"
+                                                         asp-append-version="true" accept="image/*" />
+                                                    <span><a href="@Model.ArticalImage"></a></span>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="col-lg-4">
+                                                    <label>Content Image</label>
+                                                    <input type="hidden" asp-for="id" id="id" name="id" value="@Model.PackageId" />
+                                                    <input type="hidden" asp-for="ids" id="ids" name="ids" value="@Model.id" />
+                                                    <input type="file" class="floating-input form-control " style=" line-height: 1; padding: 6px;" asp-for="ImageBase64" name="ImageBase64" id="proffileUpload">
+                                                    <input type="hidden" asp-for="ArticalImage" id="ArticalImage" name="ArticalImage" value="@Model.ArticalImage" />
+                                                </div>
+                                            }
+                                        </div>
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <labl>Ads Content Remarks</labl>
+                                                <div ng-app="gaigDemo">
+                                                    <div class="with-bg" ng-controller="DemoCtrl as demo" class="demo">
+                                                        <div class="wrapper">
+                                                            <textarea asp-for="Remark" id="Remark" name="Remark" placeholder="Enter Remark" value="@Model.Remark" rows="4"></textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <labl>Is Active</labl>
+                                            <input type="checkbox" asp-for="status" id="status" name="status" value="true" checked="checked" />
+                                        </div>
+                                        <hr />
+                                        <hr />
+                                        <div class="row">
+                                            <div class="col-lg-2">
+                                            </div>
+                                            @if (Convert.ToInt32(Model.id) != 0)
+                                            {
+                                                <div class="col-lg-4">
+                                                    <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-primary"
+                                                            style="" id="btnwithdrawal" asp-action="TaskMasterFBAdsContents" asp-controller="UsaAdmin">
+                                                        Update
+                                                    </button>
+                                                    <a class="btn btn-primary" href="@Url.Action("TaskMasterFBAdsContents","UsaAdmin")">Refresh</a>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="col-lg-4">
+                                                    <button onclick="return fnValidateForm()" type="submit" formmethod="post" class="btn btn-success"
+                                                            style="" id="btnSaveandUpdate" asp-action="TaskMasterFBAdsContents" asp-controller="UsaAdmin">
+                                                        Submit
+                                                    </button>
+                                                    <a class="btn btn-primary" href="@Url.Action("TaskMasterFBAdsContents","UsaAdmin")">Refresh</a>
+                                                </div>
+                                            }
+                                            <br /><h4 style="color:orangered">@TempData["CategoryMessage"] </h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="divView">
+                            <div class="box box-primary">
+                                <div class="panel-body">
+                                    <div class="panel-heading">
+                                        <div class="panel-title">
+                                            <h4> Ads Contents List </h4>
+                                        </div>
+                                    </div>
+                                    <div class="panel-body" style="overflow:auto;">
+                                        <table class="table table-bordered table-hover my-table" id="dataTables-example" style="width:100%">
+                                            <thead>
+                                                <tr class="bg-pale-dark">
+                                                    <th style="text-align:center;width:10px">Sr.No.</th>
+                                                    <th style="text-align:center">Action</th>
+                                                    <th style="text-align:center">Pacakage Name</th>
+                                                    <th style="text-align:center">Entrydate</th>
+                                                    <th style="text-align:center">Status</th>
+                                                    <th style="text-align:center">Ads Content</th>
+                                                    <th style="text-align:center">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+
+                                                @{
+                                                    int a = 1;
+                                                }
+                                                @if (Model.list != null)
+                                                {
+                                                    foreach (var item in Model.list)
+                                                    {
+                                                        <tr>
+                                                            <td style="text-align:center;width:10px">@a</td>
+                                                            <td style="text-align:center">
+                                                                <a class="btn btn-info btn-xs" onclick="fnEdit(@item.id )"><i class="fa fa-pencil"></i></a>
+
+                                                            </td>
+                                                            <td style="text-align:center"> @item.Pacakagename</td>
+
+                                                            <td style="text-align:center">@item.Entrydate</td>
+                                                            <td style="text-align:center"> @item.Status</td>
+                                                            @if (item.Remark != null)
+                                                            {
+                                                                <td>
+                                                                    <p class="read-more-target">
+                                                                        @Html.Raw(item.Remark.Replace("\n", "<br>"))
+                                                                    </p>
+                                                                </td>
+                                                            }
+
+
+                                                            <td style="text-align:center">
+                                                                <button style="margin-left: 13px;" type="button" id="catid_@item.id" class="btn btn-danger" onclick="fndelete(@item.id)"><i class="fa fa-trash-o"></i></button>
+                                                            </td>
+                                                        </tr>
+                                                        a++;
+                                                    }
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</form>
+<script>
+    function fnEdit(Id) {
+        window.location.href = "/UsaAdmin/TaskMasterFBAdsContents?Id=" + Id + "";
+    }
+</script>
+<script>
+    function fndelete(SId) {
+        var r = confirm("Are you sure for delete this Task ?.")
+        if (r != true) {
+            return false;
+        }
+        $.ajax({
+            type: 'Get',
+            url: '/UsaAdmin/DeleteTaskMasterDashboardAdsContent?Id=' + SId + '',
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'Json',
+            success: function (response) {
+                alert("Task deleted successfully.");
+                $("#catid_" + SId + "").css("display", "none");
+                window.location.href = 'TaskMasterFBAdsContents'
+            },
+            error: function () {
+                alert('Some Error To Delete Task.');
+            }
+        });
+    }
+</script>
+<script src="https://cdn.ckeditor.com/4.12.1/full-all/ckeditor.js"></script>
+<script src="//cdn.gaic.com/cdn/ui-bootstrap/0.58.0/js/lib/jquery.min.js"></script>
+<script src="//cdn.gaic.com/cdn/ui-bootstrap/0.58.0/js/lib/angular.min.js"></script>
+<script src="//cdn.gaic.com/cdn/ui-bootstrap/0.58.0/js/gaig-ui-bootstrap.js"></script>
+
+<script>
+    function DemoCtrl() {
+
+        this.foo = 'foo';
+
+        CKEDITOR.editorConfig = function (config) {
+            config.extraPlugins = 'confighelper';
+            config.toolbarCanCollapse = true;
+        };
+        CKEDITOR.replace('Remark');
+
+    }
+    angular
+        .module('gaigDemo', ['gaigUiBootstrap'])
+        .controller('DemoCtrl', DemoCtrl);
+</script>
